@@ -1,0 +1,860 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2029 Expansion Draft — Detroit</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--ink:#e8eaf0;--dim:#9aa3b2;
+--accent:#4da3ff;--good:#6ee7b7;--star:#7c4dff;--starter:#2f81f7;--rot:#4a5262;--fringe:#3a3f4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:29px;margin:0 0 5px;letter-spacing:-.02em}
+h2{font-size:21px;margin:0 0 10px}
+h3{font-size:19px;margin:0}
+.sub1{color:var(--dim);margin:0 0 16px}
+.banner{background:#1c1408;border:1px solid #4a3a12;border-left:3px solid #c99a2e;
+padding:12px 15px;border-radius:8px;margin:0 0 14px;font-size:13.5px;color:#e8d9b8}
+.banner b{color:#f5c451}
+.err{background:#2a1414;border:1px solid #5c2626;border-left:3px solid #c04a4a;
+padding:12px 15px;border-radius:8px;margin:0 0 14px;font-size:13.5px;color:#f0b4b4}
+.how{background:#0d1b2a;border:1px solid #1f3a52;border-left:3px solid var(--accent);
+padding:12px 15px;border-radius:8px;margin:0 0 16px;font-size:13.5px;color:#cfe0f0}
+.how ol{margin:7px 0 0;padding-left:19px}.how li{margin:3px 0}
+.steps{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.step{flex:1;min-width:120px;background:#141821;border:1px solid var(--line);border-radius:9px;
+padding:9px 12px;font-size:12.5px;color:var(--dim)}
+.step b{display:block;color:#7b8393;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.step.on{border-color:var(--accent);background:#111c2b;color:var(--ink)}
+.step.on b{color:var(--accent)}
+.step.done{border-color:#2f6f4e;color:#9fd8bb}.step.done b{color:var(--good)}
+.bar{position:sticky;top:0;z-index:30;background:#12151c;border:1px solid var(--line);
+border-radius:10px;padding:10px 13px;margin:0 0 16px;display:flex;gap:10px;
+align-items:center;flex-wrap:wrap}
+.prog{flex:1;min-width:170px}
+.prog .track{height:7px;background:#252a35;border-radius:4px;overflow:hidden;margin-top:5px}
+.prog .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f81f7,#6ee7b7);transition:width .2s}
+.prog span{font-size:12.5px;color:var(--dim)}
+button,select,input{background:#212632;color:var(--ink);border:1px solid var(--line);border-radius:7px;
+padding:7px 11px;font-size:13px;font-family:inherit}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button.primary{background:#1c3d6b;border-color:#2f6cb5}
+button.go{background:#1c5b3f;border-color:#2f8f63}
+button.warn{border-color:#5c2626}
+button:disabled{opacity:.4;cursor:not-allowed}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:none;border-radius:0;background:#1a1e26}
+.seg button.on{background:#1c3d6b;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;
+padding:15px 17px 9px;margin:0 0 15px}
+.card.done{border-color:#2f6f4e}
+.card.mine{border-left:3px solid var(--accent)}
+.card header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.meta{color:var(--dim);font-size:12.5px;margin-top:2px}
+.owner{font-size:11px;background:#1c2b3d;color:#9ec9f0;border:1px solid #2f5a80;
+padding:1px 7px;border-radius:20px;margin-left:7px}
+.cnt{text-align:center;background:#20252f;border:1px solid var(--line);border-radius:8px;
+padding:5px 13px;min-width:74px}
+.cnt b{display:block;font-size:20px}.cnt span{color:var(--dim);font-size:11px}
+.cnt.full{background:#123a2a;border-color:#2f6f4e}.cnt.full b{color:var(--good)}
+.cnt.over{background:#3d1a1a;border-color:#5c2626}.cnt.over b{color:#f0a0a0}
+.note{color:#c3cad6;font-size:13.5px;margin:10px 0 0;padding-left:11px;border-left:2px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+th{text-align:left;color:var(--dim);font-weight:600;font-size:11px;text-transform:uppercase;
+letter-spacing:.06em;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;
+cursor:pointer;user-select:none}
+th:hover{color:var(--ink)}th.sorted{color:var(--accent)}
+th .ar{opacity:.55;font-size:9px;margin-left:3px}
+td{padding:7px 8px;border-bottom:1px solid #1e222b;vertical-align:top}
+tr.pick{cursor:pointer}tr.pick:hover{background:#1c202a}
+tr.on{background:#132a1f!important}
+tr.on td:first-child{box-shadow:inset 3px 0 0 var(--good)}
+tr.taken{background:#2a1f0c!important}
+tr.taken td:first-child{box-shadow:inset 3px 0 0 #f0c078}
+tr.unlikely{opacity:.5}
+tr.sep td{background:#1d2029;color:#8fe3b4;font-size:10.5px;font-weight:700;
+letter-spacing:.09em;padding:5px 8px;border-bottom:none}
+tr.sep.dim td{color:#7b8393}
+.box{width:15px;height:15px;border:1.5px solid #4a5262;border-radius:4px;display:inline-block;vertical-align:-2px}
+tr.on .box{background:var(--good);border-color:var(--good);position:relative}
+tr.on .box:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;
+border:solid #0f1115;border-width:0 2px 2px 0;transform:rotate(45deg)}
+tr.taken .box{background:#f0c078;border-color:#f0c078}
+.nm{font-weight:600;min-width:150px}
+.sub{font-weight:400;color:var(--dim);font-size:11.5px;margin-top:2px;max-width:400px}
+.num{white-space:nowrap}
+.tier{font-size:10.5px;padding:2px 7px;border-radius:20px;font-weight:700}
+.tSTAR{background:var(--star);color:#fff}.tSTARTER{background:var(--starter);color:#fff}
+.tROTATION{background:var(--rot);color:#dbe0e8}.tFRINGE{background:var(--fringe);color:#a8b0bd}
+.tag{font-size:10px;padding:1px 6px;border-radius:4px;margin-left:5px;font-weight:600}
+.tag.lock{background:#123a2a;color:#6ee7b7;border:1px solid #2f6f4e}
+.tag.core{background:#2a1f3d;color:#c4a3ff;border:1px solid #4d3a75}
+.tag.draft{background:#0e2c3a;color:#7fd0e8;border:1px solid #2a5f75}
+.tag.sug{background:#2b2b14;color:#e3e08f;border:1px solid #5c5a26}
+.tag.fa{background:#301a2e;color:#e8a5dd;border:1px solid #6b3a63}
+.tag.car{background:#12232e;color:#8fd0f0;border:1px solid #2f5a75}
+.tag.pufa{background:#3d2a0e;color:#f0c078;border:1px solid #75552a}
+.pill{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:600}
+.conf-high{background:#123a2a;color:#6ee7b7}.conf-medium{background:#3a3012;color:#f0cf7a}
+.conf-low{background:#3d1a1a;color:#f0a0a0}
+.pbar{display:inline-block;width:44px;height:5px;background:#2a2f3a;border-radius:3px;
+overflow:hidden;margin-right:6px;vertical-align:middle}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#2f81f7,#6ee7b7)}
+.warnbox{background:#2a1414;border:1px solid #5c2626;color:#f0b4b4;font-size:13px;
+padding:8px 11px;border-radius:7px;margin-top:10px}
+.okbox{background:#0f2a1c;border:1px solid #2f6f4e;color:#9fd8bb;font-size:13px;
+padding:8px 11px;border-radius:7px;margin-top:10px}
+.lgwrap{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:6px 16px 14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:11px 0 3px}
+.filters label{color:var(--dim);font-size:12.5px}
+.tm{color:var(--dim);font-size:12.5px;white-space:nowrap}
+.full5{color:#f0a0a0}
+.setup{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 20px}
+.setup .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.plist{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.chip{background:#1c2b3d;border:1px solid #2f5a80;color:#cfe4f7;border-radius:20px;
+padding:4px 10px;font-size:12.5px;display:flex;gap:7px;align-items:center}
+.chip button{background:none;border:none;color:#8ab4dd;padding:0;font-size:14px;line-height:1}
+.assigntbl td{padding:5px 8px}
+.assigntbl select{padding:4px 8px;font-size:12.5px}
+.roster{background:#12181f;border:1px solid var(--line);border-radius:9px;padding:12px 14px;
+margin:0 0 14px}
+.roster ol{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+.roster li{margin:3px 0}
+.roster .empty{color:var(--dim);font-style:italic;font-size:13px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+padding:20px;max-width:680px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+textarea{width:100%;height:200px;background:#0d1013;color:var(--ink);border:1px solid var(--line);
+border-radius:8px;padding:11px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.hide{display:none}
+footer{color:var(--dim);font-size:12.5px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:640px){.sub{max-width:170px}.card{padding:12px 10px 6px}}
+</style></head><body><div class="wrap">
+
+<h1>2029 Expansion Draft — Detroit</h1>
+<p class="sub1" id="subline"></p>
+
+<div id="errbox"></div>
+
+<div class="steps">
+  <div class="step" data-p="setup"><b>Step 1</b>Set up the room</div>
+  <div class="step" data-p="protect"><b>Step 2</b>Protect — blind</div>
+  <div class="step" data-p="reveal"><b>Step 3</b>Reveal</div>
+  <div class="step" data-p="draft"><b>Step 4</b>Draft Detroit</div>
+  <div class="step" data-p="compare"><b>Step 5</b>Compare rosters</div>
+  <div class="step" data-p="done"><b>Step 6</b>Export results</div>
+</div>
+
+<div class="banner"><b>These are assumptions, not rules.</b> THE MAIN EVENT. Detroit selects one player from each of 16 teams, Cleveland now among them. The WNBA has published
+nothing about this draft — no rules, no dates, no protection number. This board assumes
+<b>5 protections per team</b>, the 2026 precedent. Protect whoever you want.</div>
+
+<!-- ============ SETUP ============ -->
+<div id="p-setup">
+<div class="how"><b>Blind protection round.</b> Add everyone playing, split the 16 teams
+between you, then each person sets protections for their own teams without seeing anyone else's.
+Working on one machine? Just hand it round — the board only ever shows the current person's teams.
+Working separately? Each person exports their code and you merge them at reveal.</div>
+
+<div class="setup">
+  <h2>Who's playing?</h2>
+  <div class="row">
+    <input id="pname" placeholder="Name" style="min-width:170px">
+    <button id="padd" class="primary">Add person</button>
+    <button id="psolo">Just me</button>
+  </div>
+  <div class="plist" id="plist"></div>
+
+  <h2 style="margin-top:18px">Team assignments</h2>
+  <div class="row">
+    <button id="autosplit">Split evenly</button>
+    <button id="clearsplit" class="warn">Clear</button>
+    <span class="tm" id="asum"></span>
+  </div>
+  <table class="assigntbl" id="assigntbl"></table>
+
+  <div class="row" style="margin-top:16px">
+    <button id="startprotect" class="go">Start protecting</button>
+    <button id="impsetup">Import a code instead</button>
+  </div>
+</div>
+</div>
+
+<!-- ============ PROTECT / REVEAL ============ -->
+<div id="p-protect" class="hide">
+<div class="how" id="protecthow"></div>
+<div class="bar">
+  <div class="prog"><span id="ptxt"></span><div class="track"><i id="pfill"></i></div></div>
+  <label class="tm">Acting as
+    <select id="whoami"></select></label>
+  <div class="seg"><button id="vteam" class="on">By team</button><button id="vlg">League-wide</button></div>
+  <button id="sug">Fill with model picks</button>
+  <button id="clr" class="warn">Clear mine</button>
+  <button id="imp">Import</button>
+  <button id="exp">Export</button>
+  <button id="toreveal" class="go">Reveal all</button>
+</div>
+
+<div id="teamview"></div>
+<div id="lgview" class="hide"><div class="lgwrap">
+  <div class="filters">
+    <label>Team <select id="fteam"></select></label>
+    <label>Tier <select id="ftier"><option value="">All</option><option>STAR</option>
+      <option>STARTER</option><option>ROTATION</option><option>FRINGE</option></select></label>
+    <label>Show <select id="fstat"><option value="">Everyone</option>
+      <option value="likely">Projected on a roster</option>
+      <option value="gone">Model expects gone</option>
+      <option value="prot">Protected only</option>
+      <option value="exp">Exposed only</option></select></label>
+    <span class="tm" id="lgcount"></span>
+  </div>
+  <table id="lgtable"><thead></thead><tbody></tbody></table>
+</div></div>
+</div>
+
+<!-- ============ DRAFT ============ -->
+<div id="p-draft" class="hide">
+<div class="how" id="drafthow"></div>
+
+<div class="bar">
+  <div class="prog"><span id="dtxt"></span><div class="track"><i id="dfill"></i></div></div>
+  <label class="tm">Drafting as <select id="whodrafts"></select></label>
+  <button id="backprot">Back to protections</button>
+  <button id="clrdraft" class="warn">Clear my picks</button>
+  <button id="tocompare" class="go">Compare rosters</button>
+</div>
+
+<div class="roster" id="rosterbox"></div>
+<div id="draftview"></div>
+</div>
+
+<!-- ============ COMPARE ============ -->
+<div id="p-compare" class="hide">
+<div class="how"><b>Side by side.</b> Everyone drafted from the same exposed pool, so overlaps are
+where you agreed and gaps are where somebody saw something the others didn't. Pick one roster as
+<b>canonical</b> — that's the one that becomes Detroit's real roster and carries into the
+next draft.</div>
+
+<div class="bar">
+  <div class="prog"><span id="ctxt"></span><div class="track"><i id="cfill"></i></div></div>
+  <button id="backdraft">Back to drafting</button>
+  <button id="expresults" class="go">Export results</button>
+</div>
+
+<div id="compareview"></div>
+</div>
+
+<dialog id="dlg"><h3 id="dtitle">Export</h3>
+<p class="meta" id="dmsg"></p>
+<textarea id="dtext" spellcheck="false"></textarea>
+<div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+<button id="dcopy">Copy</button><button id="dok" class="primary">Done</button></div></dialog>
+
+<footer>Generated from <code>detroit-2029-expansion-draft.xlsx</code>. Value = tier weight x age
+curve x probability the player is on a 2029 roster. Nothing saves automatically — export
+before you close the tab. Not affiliated with the WNBA.</footer>
+</div>
+<script>
+const YEAR = 2029, PROT = 5, EXPANSION = "Detroit";
+const DATA = {"Atlanta": [{"name": "Angel Reese", "pos": "F", "age": 27, "tier": "STAR", "thru": "2027", "final": 0.805, "value": 84.5, "conf": "High", "svc": 2, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Atlanta traded two firsts for her.", "likely": true, "suggest": true}, {"name": "Rhyne Howard", "pos": "G", "age": 29, "tier": "STAR", "thru": "2028", "final": 0.7, "value": 73.5, "conf": "High", "svc": 4, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": true}, {"name": "Naz Hillmon", "pos": "F", "age": 29, "tier": "STARTER", "thru": "2028", "final": 0.7, "value": 50.0, "conf": "Medium", "svc": 4, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Salary back-derived", "likely": true, "suggest": true}, {"name": "Allisha Gray", "pos": "G", "age": 34, "tier": "STAR", "thru": "2028", "final": 0.801, "value": 48.1, "conf": "High", "svc": 9, "team": "Atlanta", "cored": true, "draftee": false, "fa": false, "carried": false, "note": "Cored 2026, then 3yr/$3.7M", "likely": true, "suggest": true}, {"name": "Madina Okot", "pos": "C", "age": 25, "tier": "ROTATION", "thru": "2029", "final": 0.99, "value": 43.3, "conf": "High", "svc": 0, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "EXPOSED PRIZE \u2014 signed thru 2029, age 25", "likely": true, "suggest": true}, {"name": "Cecilia Zandalasini", "pos": "F", "age": 33, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 24.9, "conf": "High", "svc": 4, "team": "Atlanta", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Golden State in free agency. Signed by Atlanta (contender, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Kia Nurse", "pos": "G", "age": 33, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 24.9, "conf": "Low", "svc": 7, "team": "Atlanta", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Toronto in free agency. Signed by Atlanta (contender, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Brionna Jones", "pos": "F/C", "age": 34, "tier": "STARTER", "thru": "2028", "final": 0.56, "value": 22.8, "conf": "Medium", "svc": 9, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Salary back-derived; meniscus tear Jan 2026", "likely": true, "suggest": false}, {"name": "Jordin Canada", "pos": "G", "age": 34, "tier": "STARTER", "thru": "2027", "final": 0.56, "value": 22.8, "conf": "High", "svc": 8, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Te-Hina Paopao", "pos": "G", "age": 27, "tier": "ROTATION", "thru": "2027 or 2028", "final": 0.45, "value": 18.0, "conf": "Low", "svc": 1, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract expiry unresolved", "likely": true, "suggest": false}, {"name": "Taylor Thierry", "pos": "F", "age": 26, "tier": "FRINGE", "thru": "2026", "final": 0.82, "value": 13.2, "conf": "Low", "svc": 1, "team": "Atlanta", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Seattle in free agency. Signed by Atlanta (contender, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Isobel Borlase", "pos": "G", "age": 25, "tier": "FRINGE", "thru": "2028", "final": 0.45, "value": 7.2, "conf": "High", "svc": 0, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Sika Kone", "pos": "F", "age": 27, "tier": "FRINGE", "thru": "2026", "final": 0.203, "value": 3.0, "conf": "Medium", "svc": 3, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Qualifying offer", "likely": false, "suggest": false}, {"name": "Aaliyah Nye", "pos": "G", "age": 27, "tier": "FRINGE", "thru": "?", "final": 0.203, "value": 3.0, "conf": "Low", "svc": 1, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Waiver claim 5/9; birth year unconfirmed", "likely": false, "suggest": false}, {"name": "Indya Nivar", "pos": "G", "age": 25, "tier": "FRINGE", "thru": "2026", "final": 0.121, "value": 2.0, "conf": "Medium", "svc": 0, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Waived 7/8/2026.", "likely": false, "suggest": false}, {"name": "Amy Okonkwo", "pos": "F", "age": 33, "tier": "FRINGE", "thru": "2026", "final": 0.13, "value": 1.5, "conf": "Low", "svc": 0, "team": "Atlanta", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev contract, birth year unconfirmed.", "likely": false, "suggest": false}], "Chicago": [{"name": "Madison Booker", "pos": "SF", "age": 24, "tier": "STAR", "thru": "2030", "final": 0.99, "value": 113.8, "conf": "Medium", "svc": 0, "team": "Chicago", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Texas, 2027 draft, pick 3. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Elite mid-range pull-up scorer.", "likely": true, "suggest": true}, {"name": "Kamilla Cardoso", "pos": "C", "age": 28, "tier": "STAR", "thru": "2027", "final": 0.805, "value": 84.5, "conf": "High", "svc": 2, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Chicago's best player and rebuild anchor.", "likely": true, "suggest": true}, {"name": "Jacy Sheldon", "pos": "G", "age": 29, "tier": "STARTER", "thru": "2027", "final": 0.7, "value": 50.0, "conf": "High", "svc": 2, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Acquired from WAS Apr 2026", "likely": true, "suggest": true}, {"name": "Rickea Jackson", "pos": "F", "age": 28, "tier": "STARTER", "thru": "2027", "final": 0.63, "value": 45.0, "conf": "High", "svc": 2, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Torn ACL, out for 2026.", "likely": true, "suggest": true}, {"name": "Gabriela Jaquez", "pos": "G", "age": 26, "tier": "ROTATION", "thru": "2029", "final": 0.99, "value": 43.3, "conf": "Medium", "svc": 0, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Yr-4 option status unresolved", "likely": true, "suggest": true}, {"name": "Khamil Pierre", "pos": "PF", "age": 24, "tier": "ROTATION", "thru": "2030", "final": 0.99, "value": 43.3, "conf": "Medium", "svc": 0, "team": "Chicago", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. NC State, 2027 draft, pick 9. Acquired from Atlanta. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. 16.7 pts / 11.9 reb", "likely": true, "suggest": false}, {"name": "2028 R1 pick #11 (unnamed)", "pos": "?", "age": 23, "tier": "ROTATION", "thru": "2031", "final": 0.99, "value": 43.3, "conf": "Low", "svc": 0, "team": "Chicago", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. \u2014, 2028 draft, pick 11. Acquired from Atlanta. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. No credible prospect name", "likely": true, "suggest": false}, {"name": "Azura Stevens", "pos": "F/C", "age": 33, "tier": "STARTER", "thru": "2028", "final": 0.644, "value": 35.0, "conf": "Medium", "svc": 8, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "3yr/$3.15M", "likely": true, "suggest": false}, {"name": "Raquel Carrera", "pos": "F/C", "age": 28, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "Medium", "svc": 0, "team": "Chicago", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left New York in free agency. Signed by Chicago (rebuilding, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Haley Jones", "pos": "G", "age": 28, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 32.7, "conf": "Low", "svc": 3, "team": "Chicago", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Portland in free agency. Signed by Chicago (rebuilding, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Raegan Beers", "pos": "F/C", "age": 26, "tier": "FRINGE", "thru": "2026", "final": 0.82, "value": 13.2, "conf": "High", "svc": 0, "team": "Chicago", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Houston in free agency. Signed by Chicago (rebuilding, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Skylar Diggins", "pos": "G", "age": 39, "tier": "STARTER", "thru": "2027", "final": 0.461, "value": 12.5, "conf": "High", "svc": 11, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "2yr/$1.86M", "likely": true, "suggest": false}, {"name": "Sydney Taylor", "pos": "G", "age": 28, "tier": "FRINGE", "thru": "2026", "final": 0.203, "value": 3.0, "conf": "Medium", "svc": 0, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Aicha Coulibaly", "pos": "G", "age": 28, "tier": "FRINGE", "thru": "2026", "final": 0.203, "value": 3.0, "conf": "Medium", "svc": 0, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Converted rest-of-season 6/28", "likely": false, "suggest": false}, {"name": "Maddy Westbeld", "pos": "F", "age": 27, "tier": "FRINGE", "thru": "2026", "final": 0.203, "value": 3.0, "conf": "Medium", "svc": 1, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev contract", "likely": false, "suggest": false}, {"name": "Chloe Bibby", "pos": "F", "age": 31, "tier": "FRINGE", "thru": "2026", "final": 0.196, "value": 2.6, "conf": "Medium", "svc": 1, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev contract 6/30; was POR expansion pick", "likely": false, "suggest": false}, {"name": "Rachel Banham", "pos": "G", "age": 36, "tier": "FRINGE", "thru": "2026", "final": 0.085, "value": 0.5, "conf": "High", "svc": 10, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Courtney Vandersloot", "pos": "G", "age": 40, "tier": "ROTATION", "thru": "2027", "final": 0.0, "value": 0.0, "conf": "High", "svc": 15, "team": "Chicago", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Returned June 2026 from ACL", "likely": false, "suggest": false}], "Houston": [{"name": "Hannah Hidalgo", "pos": "PG", "age": 24, "tier": "STAR", "thru": "2030", "final": 0.99, "value": 113.8, "conf": "Medium", "svc": 0, "team": "Houston", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Notre Dame, 2027 draft, pick 2. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Best guard defensive prospect on record.", "likely": true, "suggest": true}, {"name": "Joyce Edwards", "pos": "PF", "age": 23, "tier": "STARTER", "thru": "2031", "final": 0.99, "value": 77.4, "conf": "Low", "svc": 0, "team": "Houston", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. South Carolina, 2028 draft, pick 4. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. 19.2 pts / 6.8 reb per 36.", "likely": true, "suggest": true}, {"name": "Saniya Rivers", "pos": "G", "age": 26, "tier": "STARTER", "thru": "2028", "final": 0.7, "value": 54.7, "conf": "Medium", "svc": 1, "team": "Houston", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Pick number unverified", "likely": true, "suggest": true}, {"name": "Leila Lacan", "pos": "G", "age": 25, "tier": "STARTER", "thru": "2028", "final": 0.7, "value": 54.7, "conf": "Medium", "svc": 1, "team": "Houston", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Pick number unverified", "likely": true, "suggest": true}, {"name": "Gianna Kneepkens", "pos": "G", "age": 26, "tier": "ROTATION", "thru": "2029", "final": 0.99, "value": 43.3, "conf": "High", "svc": 0, "team": "Houston", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": true}, {"name": "Jordan Horston", "pos": "F", "age": 28, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "Medium", "svc": 2, "team": "Houston", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Seattle in free agency. Signed by Houston (rebuilding, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Li Yueru", "pos": "C", "age": 30, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 29.6, "conf": "High", "svc": 3, "team": "Houston", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Dallas in free agency. Signed by Houston (rebuilding, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Aaliyah Edwards", "pos": "F", "age": 27, "tier": "ROTATION", "thru": "2027", "final": 0.45, "value": 18.0, "conf": "Medium", "svc": 2, "team": "Houston", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Pick number unverified", "likely": true, "suggest": false}, {"name": "Olivia Nelson-Ododa", "pos": "C", "age": 29, "tier": "ROTATION", "thru": "2027", "final": 0.45, "value": 18.0, "conf": "High", "svc": 4, "team": "Houston", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "2yr extension", "likely": true, "suggest": false}, {"name": "Nell Angloma", "pos": "F", "age": 23, "tier": "FRINGE", "thru": "2029", "final": 0.99, "value": 15.9, "conf": "High", "svc": 0, "team": "Houston", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Charlisse Leger-Walker", "pos": "G", "age": 28, "tier": "FRINGE", "thru": "2029", "final": 0.99, "value": 14.6, "conf": "High", "svc": 0, "team": "Houston", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Grace VanSlooten", "pos": "F", "age": 25, "tier": "FRINGE", "thru": "2026", "final": 0.82, "value": 13.2, "conf": "Medium", "svc": 0, "team": "Houston", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Indiana in free agency. Signed by Houston (rebuilding, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Hailey Van Lith", "pos": "G", "age": 28, "tier": "FRINGE", "thru": "?", "final": 0.121, "value": 1.8, "conf": "Low", "svc": 1, "team": "Houston", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Sources conflict on whether she is still on the roster.", "likely": false, "suggest": false}, {"name": "Brittney Griner", "pos": "C", "age": 39, "tier": "STARTER", "thru": "2026", "final": 0.049, "value": 1.3, "conf": "High", "svc": 12, "team": "Houston", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "RETIREMENT WATCH \u2014 age 36, expiring, relocation", "likely": false, "suggest": false}], "Dallas": [{"name": "Azzi Fudd", "pos": "G", "age": 27, "tier": "STAR", "thru": "2029", "final": 0.99, "value": 104.0, "conf": "High", "svc": 0, "team": "Dallas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "4yr fully guaranteed thru 2029. No.1 overall pick \u2014 graded STAR, not STARTER.", "likely": true, "suggest": true}, {"name": "Paige Bueckers", "pos": "G", "age": 28, "tier": "STAR", "thru": "2028", "final": 0.945, "value": 99.2, "conf": "High", "svc": 1, "team": "Dallas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "EPIC-eligible, No.1 pick, face of the Dallas rebuild.", "likely": true, "suggest": true}, {"name": "Arike Ogunbowale", "pos": "G", "age": 32, "tier": "STAR", "thru": "2027", "final": 0.86, "value": 68.8, "conf": "High", "svc": 7, "team": "Dallas", "cored": true, "draftee": false, "fa": false, "carried": false, "note": "Cored, signed BELOW supermax 2yr/$2.44M", "likely": true, "suggest": true}, {"name": "Alanna Smith", "pos": "F", "age": 33, "tier": "STAR", "thru": "2028", "final": 0.669, "value": 53.5, "conf": "Medium", "svc": 7, "team": "Dallas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Exact salary unverified", "likely": true, "suggest": true}, {"name": "Audi Crooks", "pos": "C", "age": 24, "tier": "ROTATION", "thru": "2030", "final": 0.99, "value": 43.3, "conf": "Medium", "svc": 0, "team": "Dallas", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Oklahoma State, 2027 draft, pick 12. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. 25.8 ppg on 64.9%.", "likely": true, "suggest": true}, {"name": "Tessa Johnson", "pos": "SG", "age": 24, "tier": "ROTATION", "thru": "2030", "final": 0.99, "value": 43.3, "conf": "Medium", "svc": 0, "team": "Dallas", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. South Carolina, 2027 draft, pick 13. Acquired from Las Vegas. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Best off-b", "likely": true, "suggest": false}, {"name": "Jessica Shepard", "pos": "F", "age": 33, "tier": "STARTER", "thru": "2027", "final": 0.644, "value": 35.0, "conf": "High", "svc": 5, "team": "Dallas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Natasha Cloud", "pos": "G", "age": 37, "tier": "STARTER", "thru": "2026", "final": 0.82, "value": 22.3, "conf": "High", "svc": 10, "team": "Dallas", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Chicago in free agency. Signed by Dallas (rising, 3 roster spots open) \u2014 veteran fit, starter tier.", "likely": true, "suggest": false}, {"name": "Valeriane Ayayi", "pos": "G/F", "age": 35, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 18.7, "conf": "Medium", "svc": 1, "team": "Dallas", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Phoenix in free agency. Signed by Dallas (rising, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Aziaha James", "pos": "G", "age": 27, "tier": "ROTATION", "thru": "2028", "final": 0.45, "value": 18.0, "conf": "High", "svc": 1, "team": "Dallas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "2028 R1 pick #15 (unnamed)", "pos": "?", "age": 23, "tier": "FRINGE", "thru": "2031", "final": 0.99, "value": 15.9, "conf": "Low", "svc": 0, "team": "Dallas", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. \u2014, 2028 draft, pick 15. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. No credible prospect named this deep in the clas", "likely": true, "suggest": false}, {"name": "Janiah Barker", "pos": "F", "age": 26, "tier": "FRINGE", "thru": "?", "final": 0.82, "value": 13.2, "conf": "Low", "svc": 0, "team": "Dallas", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Las Vegas in free agency. Signed by Dallas (rising, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Sug Sutton", "pos": "G", "age": 31, "tier": "FRINGE", "thru": "2026", "final": 0.196, "value": 2.6, "conf": "Medium", "svc": 4, "team": "Dallas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "DUPE RESOLVED: opened 2026 on Portland's roster, signed rest-of-season with Dallas. Listed once, on Dallas. Expires 2026 either way.", "likely": false, "suggest": false}, {"name": "Costanza Verona", "pos": "G", "age": 30, "tier": "FRINGE", "thru": "2026", "final": 0.196, "value": 2.6, "conf": "Medium", "svc": 0, "team": "Dallas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev contract", "likely": false, "suggest": false}, {"name": "Odyssey Sims", "pos": "G", "age": 37, "tier": "ROTATION", "thru": "2026", "final": 0.085, "value": 1.3, "conf": "High", "svc": 12, "team": "Dallas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Alysha Clark", "pos": "F", "age": 42, "tier": "FRINGE", "thru": "2026", "final": 0.0, "value": 0.0, "conf": "High", "svc": 13, "team": "Dallas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "RETIREMENT CANDIDATE \u2014 would be 42", "likely": false, "suggest": false}], "Golden State": [{"name": "Veronica Burton", "pos": "G", "age": 29, "tier": "STAR", "thru": "2028", "final": 0.7, "value": 73.5, "conf": "High", "svc": 4, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "3yr/$2.91M fully guaranteed", "likely": true, "suggest": true}, {"name": "Gabby Williams", "pos": "F", "age": 33, "tier": "STAR", "thru": "2028", "final": 0.669, "value": 53.5, "conf": "High", "svc": 7, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": true}, {"name": "Janelle Salaun", "pos": "F", "age": 28, "tier": "STARTER", "thru": "2027", "final": 0.7, "value": 50.0, "conf": "High", "svc": 1, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": true}, {"name": "Addy Brown", "pos": "PF/SF", "age": 24, "tier": "ROTATION", "thru": "2030", "final": 0.99, "value": 43.3, "conf": "Medium", "svc": 0, "team": "Golden State", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. UCLA?, 2027 draft, pick 14. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Point-forward. School unconfirmed.", "likely": true, "suggest": true}, {"name": "2028 R1 pick #14 (unnamed)", "pos": "?", "age": 23, "tier": "ROTATION", "thru": "2031", "final": 0.99, "value": 43.3, "conf": "Low", "svc": 0, "team": "Golden State", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. \u2014, 2028 draft, pick 14. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. No credible prospect named this deep in the clas", "likely": true, "suggest": true}, {"name": "Dana Evans", "pos": "G", "age": 31, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 29.6, "conf": "Low", "svc": 5, "team": "Golden State", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Las Vegas in free agency. Signed by Golden State (contender, 4 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Sophie Cunningham", "pos": "G", "age": 33, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 24.9, "conf": "High", "svc": 7, "team": "Golden State", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Indiana in free agency. Signed by Golden State (contender, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Katie Lou Samuelson", "pos": "F", "age": 32, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 24.9, "conf": "Low", "svc": 6, "team": "Golden State", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Seattle in free agency. Signed by Golden State (contender, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Juste Jocyte", "pos": "G/F", "age": 24, "tier": "ROTATION", "thru": "2028", "final": 0.45, "value": 19.7, "conf": "Medium", "svc": 0, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Iliana Rupert", "pos": "C", "age": 28, "tier": "ROTATION", "thru": "2027", "final": 0.45, "value": 18.0, "conf": "High", "svc": 3, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Out 2026 for pregnancy but keeps full salary and trade protection \u2014 no penalty applied.", "likely": true, "suggest": false}, {"name": "Kaila Charles", "pos": "G/F", "age": 31, "tier": "ROTATION", "thru": "2027", "final": 0.436, "value": 15.8, "conf": "Low", "svc": 4, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "CONFLICT: Spotrac vs SF Standard ~$1.2M hardship", "likely": true, "suggest": false}, {"name": "Rori Harmon", "pos": "G", "age": 26, "tier": "FRINGE", "thru": "?", "final": 0.82, "value": 13.2, "conf": "Low", "svc": 0, "team": "Golden State", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Washington in free agency. Signed by Golden State (contender, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Kayla Thornton", "pos": "F", "age": 37, "tier": "STARTER", "thru": "2026", "final": 0.206, "value": 5.6, "conf": "High", "svc": 10, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Laeticia Amihere", "pos": "F/C", "age": 28, "tier": "FRINGE", "thru": "2026", "final": 0.203, "value": 3.0, "conf": "High", "svc": 3, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Then ERFA", "likely": false, "suggest": false}, {"name": "Kaitlyn Chen", "pos": "G", "age": 27, "tier": "FRINGE", "thru": "2026", "final": 0.203, "value": 3.0, "conf": "High", "svc": 1, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Ashten Prechtel", "pos": "F", "age": 28, "tier": "FRINGE", "thru": "2026", "final": 0.203, "value": 3.0, "conf": "Medium", "svc": 0, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev/hardship", "likely": false, "suggest": false}, {"name": "Miela Sowah", "pos": "G", "age": 29, "tier": "FRINGE", "thru": "2026", "final": 0.203, "value": 3.0, "conf": "Medium", "svc": 0, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev contract", "likely": false, "suggest": false}, {"name": "Nadia Fingall", "pos": "C", "age": 31, "tier": "FRINGE", "thru": "2026", "final": 0.196, "value": 2.6, "conf": "Medium", "svc": 0, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Signed 6/7", "likely": false, "suggest": false}, {"name": "Kiah Stokes", "pos": "C", "age": 36, "tier": "FRINGE", "thru": "2027", "final": 0.189, "value": 1.1, "conf": "High", "svc": 10, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Tiffany Hayes", "pos": "G", "age": 40, "tier": "ROTATION", "thru": "2026", "final": 0.0, "value": 0.0, "conf": "High", "svc": 13, "team": "Golden State", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Career-high salary, 14th season", "likely": false, "suggest": false}], "Indiana": [{"name": "Aliyah Boston", "pos": "C/F", "age": 28, "tier": "STAR", "thru": "2029", "final": 0.99, "value": 104.0, "conf": "High", "svc": 3, "team": "Indiana", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Already signed through 2029 on the first EPIC deal.", "likely": true, "suggest": true}, {"name": "Caitlin Clark", "pos": "G", "age": 27, "tier": "STAR", "thru": "2027", "final": 0.945, "value": 99.2, "conf": "High", "svc": 2, "team": "Indiana", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Franchise player. EPIC-eligible. Indiana will not lose her.", "likely": true, "suggest": true}, {"name": "Lexie Hull", "pos": "G", "age": 30, "tier": "STARTER", "thru": "2027", "final": 0.679, "value": 43.9, "conf": "High", "svc": 4, "team": "Indiana", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": true}, {"name": "Kelsey Mitchell", "pos": "G", "age": 34, "tier": "STAR", "thru": "2026", "final": 0.721, "value": 43.3, "conf": "High", "svc": 8, "team": "Indiana", "cored": true, "draftee": false, "fa": false, "carried": false, "note": "Cored 1yr/$1.4M. Likely CANNOT be re-cored", "likely": true, "suggest": true}, {"name": "Raven Johnson", "pos": "G", "age": 26, "tier": "ROTATION", "thru": "2029", "final": 0.99, "value": 43.3, "conf": "Medium", "svc": 0, "team": "Indiana", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry likely but unverified", "likely": true, "suggest": true}, {"name": "Ainhoa Risacher", "pos": "SG", "age": 24, "tier": "ROTATION", "thru": "2030", "final": 0.99, "value": 43.3, "conf": "Medium", "svc": 0, "team": "Indiana", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. ASVEL (FRA), 2027 draft, pick 11. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Top international prospect. Eligibilit", "likely": true, "suggest": false}, {"name": "2028 R1 pick #13 (unnamed)", "pos": "?", "age": 23, "tier": "ROTATION", "thru": "2031", "final": 0.99, "value": 43.3, "conf": "Low", "svc": 0, "team": "Indiana", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. \u2014, 2028 draft, pick 13. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. No credible prospect named this deep in the clas", "likely": true, "suggest": false}, {"name": "Monique Billings", "pos": "F", "age": 33, "tier": "STARTER", "thru": "2027", "final": 0.644, "value": 35.0, "conf": "Medium", "svc": 8, "team": "Indiana", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "2yr/$1.6M", "likely": true, "suggest": false}, {"name": "Teaira McCowan", "pos": "C", "age": 33, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 24.9, "conf": "Medium", "svc": 6, "team": "Indiana", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Minnesota in free agency. Signed by Indiana (contender, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Nia Coffey", "pos": "F", "age": 34, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 18.7, "conf": "Low", "svc": 9, "team": "Indiana", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Minnesota in free agency. Signed by Indiana (contender, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Makayla Timpson", "pos": "F/C", "age": 27, "tier": "ROTATION", "thru": "2027", "final": 0.45, "value": 18.0, "conf": "High", "svc": 1, "team": "Indiana", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "3yr", "likely": true, "suggest": false}, {"name": "Darianna Littlepage-Buggs", "pos": "F", "age": 26, "tier": "FRINGE", "thru": "?", "final": 0.82, "value": 13.2, "conf": "Low", "svc": 0, "team": "Indiana", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Washington in free agency. Signed by Indiana (contender, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Tyasha Harris", "pos": "G", "age": 31, "tier": "FRINGE", "thru": "?", "final": 0.196, "value": 2.6, "conf": "Low", "svc": 6, "team": "Indiana", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Entire contract unverified", "likely": false, "suggest": false}, {"name": "Damiris Dantas", "pos": "C/F", "age": 37, "tier": "FRINGE", "thru": "2027", "final": 0.189, "value": 1.1, "conf": "High", "svc": 10, "team": "Indiana", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}], "Las Vegas": [{"name": "A'ja Wilson", "pos": "C", "age": 33, "tier": "STAR", "thru": "2028", "final": 0.836, "value": 66.9, "conf": "High", "svc": 8, "team": "Las Vegas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract expires after 2028 \u2014 a FA immediately before the draft, but Vegas retains her.", "likely": true, "suggest": true}, {"name": "Kelsey Plum", "pos": "G", "age": 35, "tier": "STAR", "thru": "2026", "final": 0.82, "value": 49.2, "conf": "High", "svc": 8, "team": "Las Vegas", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Phoenix in free agency. Signed by Las Vegas (contender, 6 roster spots open) \u2014 veteran fit, star tier.", "likely": true, "suggest": true}, {"name": "Jackie Young", "pos": "G", "age": 32, "tier": "STAR", "thru": "2026", "final": 0.468, "value": 37.5, "conf": "High", "svc": 8, "team": "Las Vegas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "1yr deal \u2014 biggest LV variable", "likely": true, "suggest": true}, {"name": "NaLyssa Smith", "pos": "F", "age": 29, "tier": "STARTER", "thru": "2026-27?", "final": 0.49, "value": 35.0, "conf": "Low", "svc": 4, "team": "Las Vegas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract unresolved", "likely": true, "suggest": true}, {"name": "Maya Caldwell", "pos": "G", "age": 31, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 29.6, "conf": "Low", "svc": 4, "team": "Las Vegas", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Minnesota in free agency. Signed by Las Vegas (contender, 4 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": true}, {"name": "Chelsea Gray", "pos": "G", "age": 37, "tier": "STAR", "thru": "2028", "final": 0.702, "value": 28.1, "conf": "High", "svc": 11, "team": "Las Vegas", "cored": true, "draftee": false, "fa": false, "carried": false, "note": "3yr/$3M. No retirement talk", "likely": true, "suggest": false}, {"name": "Kyara Linskens", "pos": "C", "age": 33, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 24.9, "conf": "Medium", "svc": 1, "team": "Las Vegas", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Phoenix in free agency. Signed by Las Vegas (contender, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Betnijah Laney-Hamilton", "pos": "G/F", "age": 36, "tier": "STARTER", "thru": "2026", "final": 0.82, "value": 22.3, "conf": "High", "svc": 10, "team": "Las Vegas", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left New York in free agency. Signed by Las Vegas (contender, 5 roster spots open) \u2014 veteran fit, starter tier.", "likely": true, "suggest": false}, {"name": "2028 R1 pick #16 (unnamed)", "pos": "?", "age": 23, "tier": "FRINGE", "thru": "2031", "final": 0.99, "value": 15.9, "conf": "Low", "svc": 0, "team": "Las Vegas", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. \u2014, 2028 draft, pick 16. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. No credible prospect named this deep in the clas", "likely": true, "suggest": false}, {"name": "Jewell Loyd", "pos": "G", "age": 36, "tier": "STARTER", "thru": "2028", "final": 0.546, "value": 14.9, "conf": "High", "svc": 11, "team": "Las Vegas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Brianna Turner", "pos": "F", "age": 33, "tier": "FRINGE", "thru": "?", "final": 0.186, "value": 2.1, "conf": "Low", "svc": 7, "team": "Las Vegas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract unresolved", "likely": false, "suggest": false}, {"name": "Stephanie Talbot", "pos": "F", "age": 35, "tier": "FRINGE", "thru": "?", "final": 0.162, "value": 1.4, "conf": "Low", "svc": 7, "team": "Las Vegas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract unresolved", "likely": false, "suggest": false}, {"name": "Cheyenne Parker-Tyus", "pos": "F", "age": 37, "tier": "ROTATION", "thru": "2026", "final": 0.085, "value": 1.3, "conf": "Medium", "svc": 11, "team": "Las Vegas", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Minimum", "likely": false, "suggest": false}], "Los Angeles": [{"name": "S'Mya Nichols", "pos": "PG/SG", "age": 24, "tier": "STARTER", "thru": "2030", "final": 0.99, "value": 77.4, "conf": "Medium", "svc": 0, "team": "Los Angeles", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Kansas, 2027 draft, pick 4. Acquired from Phoenix. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Downhill pick-and-rol", "likely": true, "suggest": true}, {"name": "Mikaylah Williams", "pos": "SG/SF", "age": 24, "tier": "STARTER", "thru": "2030", "final": 0.99, "value": 77.4, "conf": "Medium", "svc": 0, "team": "Los Angeles", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. LSU, 2027 draft, pick 5. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Most versatile shot-maker in the class.", "likely": true, "suggest": true}, {"name": "Sienna Betts", "pos": "F", "age": 23, "tier": "STARTER", "thru": "2031", "final": 0.99, "value": 77.4, "conf": "Low", "svc": 0, "team": "Los Angeles", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. UCLA, 2028 draft, pick 5. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. Top-8 talent on several boards.", "likely": true, "suggest": true}, {"name": "Monique Akoa Makani", "pos": "G", "age": 28, "tier": "STARTER", "thru": "2027", "final": 0.7, "value": 50.0, "conf": "High", "svc": 1, "team": "Los Angeles", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "TRADED Aug 1-2 2026: Phoenix -> Los Angeles in the Kelsey Plum deal. 9.7ppg on 43.6% from three", "likely": true, "suggest": true}, {"name": "Cameron Brink", "pos": "F/C", "age": 28, "tier": "STARTER", "thru": "2027", "final": 0.63, "value": 45.0, "conf": "Medium", "svc": 2, "team": "Los Angeles", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Chronic availability risk post-ACL.", "likely": true, "suggest": true}, {"name": "Ta'Niya Latson", "pos": "G", "age": 25, "tier": "ROTATION", "thru": "2029", "final": 0.99, "value": 43.3, "conf": "Medium", "svc": 0, "team": "Los Angeles", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry inferred from rookie scale", "likely": true, "suggest": false}, {"name": "Ariel Atkins", "pos": "G", "age": 33, "tier": "STARTER", "thru": "2028", "final": 0.669, "value": 36.4, "conf": "High", "svc": 8, "team": "Los Angeles", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Sign-and-trade Apr 2026, 3yr/$3.41M", "likely": true, "suggest": false}, {"name": "Mackenzie Holmes", "pos": "F/C", "age": 29, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "Low", "svc": 1, "team": "Los Angeles", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Seattle in free agency. Signed by Los Angeles (middle, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Dearica Hamby", "pos": "F", "age": 36, "tier": "STAR", "thru": "2028", "final": 0.546, "value": 21.8, "conf": "High", "svc": 11, "team": "Los Angeles", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Chance Gray", "pos": "G", "age": 26, "tier": "FRINGE", "thru": "2029", "final": 0.99, "value": 15.9, "conf": "Medium", "svc": 0, "team": "Los Angeles", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry inferred", "likely": true, "suggest": false}, {"name": "Justine Pissott", "pos": "G/F", "age": 25, "tier": "FRINGE", "thru": "?", "final": 0.82, "value": 13.2, "conf": "Low", "svc": 0, "team": "Los Angeles", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Indiana in free agency. Signed by Los Angeles (middle, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Elizabeth Williams", "pos": "C/F", "age": 36, "tier": "ROTATION", "thru": "2027", "final": 0.82, "value": 12.5, "conf": "High", "svc": 11, "team": "Los Angeles", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Chicago in free agency. Signed by Los Angeles (middle, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Erica Wheeler", "pos": "G", "age": 38, "tier": "STARTER", "thru": "2027", "final": 0.266, "value": 7.2, "conf": "High", "svc": 10, "team": "Los Angeles", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Jihyun Park", "pos": "F", "age": 30, "tier": "FRINGE", "thru": "2026", "final": 0.196, "value": 2.6, "conf": "Low", "svc": 0, "team": "Los Angeles", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Emma Cannon", "pos": "F", "age": 40, "tier": "FRINGE", "thru": "2026", "final": 0.0, "value": 0.0, "conf": "Low", "svc": 7, "team": "Los Angeles", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Would be 40", "likely": false, "suggest": false}], "Minnesota": [{"name": "Olivia Miles", "pos": "G", "age": 26, "tier": "STAR", "thru": "2029", "final": 0.99, "value": 113.8, "conf": "Medium", "svc": 0, "team": "Minnesota", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "ROY-calibre No.2 pick, Minnesota's PG of the future.", "likely": true, "suggest": true}, {"name": "Napheesa Collier", "pos": "F", "age": 33, "tier": "STAR", "thru": "2026", "final": 0.968, "value": 77.4, "conf": "High", "svc": 7, "team": "Minnesota", "cored": true, "draftee": false, "fa": false, "carried": false, "note": "UFA after 2026, but the franchise. Also a WNBPA leader.", "likely": true, "suggest": true}, {"name": "2028 R1 pick #12 (unnamed)", "pos": "?", "age": 23, "tier": "ROTATION", "thru": "2031", "final": 0.99, "value": 43.3, "conf": "Low", "svc": 0, "team": "Minnesota", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. \u2014, 2028 draft, pick 12. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. No credible prospect named this deep in the clas", "likely": true, "suggest": true}, {"name": "Chennedy Carter", "pos": "G", "age": 31, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 29.6, "conf": "Medium", "svc": 4, "team": "Minnesota", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Las Vegas in free agency. Signed by Minnesota (contender, 4 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": true}, {"name": "Courtney Williams", "pos": "G", "age": 35, "tier": "STARTER", "thru": "2027", "final": 0.623, "value": 25.4, "conf": "Medium", "svc": 10, "team": "Minnesota", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "2yr/$2.4M max", "likely": true, "suggest": true}, {"name": "Laura Juskaite", "pos": "W", "age": 32, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 24.9, "conf": "Low", "svc": 0, "team": "Minnesota", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Toronto in free agency. Signed by Minnesota (contender, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Anastasiia Olairi Kosu", "pos": "F", "age": 24, "tier": "ROTATION", "thru": "2028", "final": 0.45, "value": 19.7, "conf": "Low", "svc": 1, "team": "Minnesota", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry inferred", "likely": true, "suggest": false}, {"name": "Myisha Hines-Allen", "pos": "F", "age": 34, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 18.7, "conf": "High", "svc": 8, "team": "Minnesota", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Indiana in free agency. Signed by Minnesota (contender, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Kymora Johnson", "pos": "PG", "age": 24, "tier": "FRINGE", "thru": "2030", "final": 0.99, "value": 15.9, "conf": "Medium", "svc": 0, "team": "Minnesota", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Virginia, 2027 draft, pick 15. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Highest pull-up 3 volume in the class.", "likely": true, "suggest": false}, {"name": "Kayla McBride", "pos": "G", "age": 37, "tier": "STARTER", "thru": "2027", "final": 0.546, "value": 14.9, "conf": "Medium", "svc": 12, "team": "Minnesota", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Salary unverified", "likely": true, "suggest": false}, {"name": "Lucy Olsen", "pos": "G", "age": 26, "tier": "FRINGE", "thru": "?", "final": 0.82, "value": 13.2, "conf": "Low", "svc": 1, "team": "Minnesota", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Washington in free agency. Signed by Minnesota (contender, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Natasha Howard", "pos": "F", "age": 38, "tier": "STARTER", "thru": "2027", "final": 0.461, "value": 12.5, "conf": "Medium", "svc": 12, "team": "Minnesota", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "2yr/$1.4M", "likely": true, "suggest": false}, {"name": "Liatu King", "pos": "F", "age": 27, "tier": "FRINGE", "thru": "?", "final": 0.203, "value": 3.0, "conf": "Low", "svc": 1, "team": "Minnesota", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev converted", "likely": false, "suggest": false}, {"name": "Eliska Hamzova", "pos": "G", "age": 28, "tier": "FRINGE", "thru": "?", "final": 0.203, "value": 3.0, "conf": "Low", "svc": 0, "team": "Minnesota", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Antonia Delaere", "pos": "G/F", "age": 35, "tier": "FRINGE", "thru": "2026", "final": 0.144, "value": 1.2, "conf": "Low", "svc": 0, "team": "Minnesota", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Training camp contract", "likely": false, "suggest": false}], "New York": [{"name": "Sabrina Ionescu", "pos": "G", "age": 32, "tier": "STAR", "thru": "2028", "final": 0.86, "value": 68.8, "conf": "High", "svc": 6, "team": "New York", "cored": true, "draftee": false, "fa": false, "carried": false, "note": "Cored Apr 2026, declined; took 3yr standard max ~17% of cap", "likely": true, "suggest": true}, {"name": "Satou Sabally", "pos": "F", "age": 31, "tier": "STAR", "thru": "2027", "final": 0.688, "value": 65.4, "conf": "High", "svc": 6, "team": "New York", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Signed with NY Apr 16 2026 \u2014 NOT Phoenix", "likely": true, "suggest": true}, {"name": "Oluchi Okananwa", "pos": "SG", "age": 24, "tier": "ROTATION", "thru": "2030", "final": 0.99, "value": 43.3, "conf": "Medium", "svc": 0, "team": "New York", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Maryland, 2027 draft, pick 10. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Guards anyone, rebounds like a big.", "likely": true, "suggest": true}, {"name": "Taliah Scott", "pos": "G", "age": 23, "tier": "ROTATION", "thru": "2031", "final": 0.99, "value": 43.3, "conf": "Low", "svc": 0, "team": "New York", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Baylor, 2028 draft, pick 10. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. Redshirt sophomore \u2014 class year may not ali", "likely": true, "suggest": true}, {"name": "Breanna Stewart", "pos": "F", "age": 35, "tier": "STAR", "thru": "2028", "final": 0.623, "value": 37.4, "conf": "High", "svc": 9, "team": "New York", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": true}, {"name": "Jonquel Jones", "pos": "C", "age": 35, "tier": "STAR", "thru": "2028", "final": 0.623, "value": 37.4, "conf": "Medium", "svc": 10, "team": "New York", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Spotrac says $1.19M; FOS reported she took less than Stewart/Ionescu", "likely": true, "suggest": false}, {"name": "Leonie Fiebich", "pos": "F", "age": 30, "tier": "STARTER", "thru": "2027", "final": 0.543, "value": 35.1, "conf": "Low", "svc": 2, "team": "New York", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract suspended for an overseas commitment, no timetable.", "likely": true, "suggest": false}, {"name": "DiJonai Carrington", "pos": "G/F", "age": 31, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 29.6, "conf": "High", "svc": 5, "team": "New York", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Chicago in free agency. Signed by New York (contender, 5 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Kennedy Burke", "pos": "G/F", "age": 32, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 24.9, "conf": "High", "svc": 6, "team": "New York", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Houston in free agency. Signed by New York (contender, 4 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Megan Gustafson", "pos": "C", "age": 33, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 24.9, "conf": "Low", "svc": 7, "team": "New York", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Portland in free agency. Signed by New York (contender, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Shay Ciezki", "pos": "G", "age": 26, "tier": "FRINGE", "thru": "?", "final": 0.82, "value": 13.2, "conf": "Low", "svc": 0, "team": "New York", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Phoenix in free agency. Signed by New York (contender, 2 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Han Xu", "pos": "C", "age": 30, "tier": "FRINGE", "thru": "2026", "final": 0.196, "value": 2.6, "conf": "Low", "svc": 4, "team": "New York", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Camp/min unconfirmed", "likely": false, "suggest": false}, {"name": "Anneli Maley", "pos": "F", "age": 30, "tier": "FRINGE", "thru": "2026", "final": 0.196, "value": 2.6, "conf": "Low", "svc": 0, "team": "New York", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev contract", "likely": false, "suggest": false}, {"name": "Marine Fauthoux", "pos": "G", "age": 28, "tier": "FRINGE", "thru": "2026", "final": 0.132, "value": 1.9, "conf": "Low", "svc": 0, "team": "New York", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "ACL, has never played a WNBA game.", "likely": false, "suggest": false}, {"name": "Rebecca Allen", "pos": "G", "age": 37, "tier": "ROTATION", "thru": "2026", "final": 0.121, "value": 1.8, "conf": "Medium", "svc": 12, "team": "New York", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": false, "suggest": false}, {"name": "Rebekah Gardner", "pos": "G", "age": 39, "tier": "FRINGE", "thru": "2026", "final": 0.02, "value": 0.1, "conf": "Low", "svc": 3, "team": "New York", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Qualifying offer", "likely": false, "suggest": false}], "Phoenix": [{"name": "Mikayla Blakes", "pos": "SG", "age": 23, "tier": "STAR", "thru": "2031", "final": 0.99, "value": 113.8, "conf": "Low", "svc": 0, "team": "Phoenix", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Vanderbilt, 2028 draft, pick 3. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. 27.0 pts per 36 \u2014 biggest raw scorer in ", "likely": true, "suggest": true}, {"name": "Kahleah Copper", "pos": "G/F", "age": 35, "tier": "STAR", "thru": "2027", "final": 0.623, "value": 37.4, "conf": "Medium", "svc": 10, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry from Spotrac only. Knee arthroscopy 4-6 wks", "likely": true, "suggest": true}, {"name": "Nneka Ogwumike", "pos": "F", "age": 39, "tier": "STAR", "thru": "2026", "final": 0.82, "value": 32.8, "conf": "Medium", "svc": 14, "team": "Phoenix", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Los Angeles in free agency. Signed by Phoenix (middle, 8 roster spots open) \u2014 veteran fit, star tier.", "likely": true, "suggest": true}, {"name": "Maddy Siegrist", "pos": "F", "age": 29, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "High", "svc": 3, "team": "Phoenix", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Dallas in free agency. Signed by Phoenix (middle, 7 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": true}, {"name": "Awak Kuier", "pos": "F", "age": 28, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "High", "svc": 3, "team": "Phoenix", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Dallas in free agency. Signed by Phoenix (middle, 6 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": true}, {"name": "Rae Burrell", "pos": "G/F", "age": 28, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "Low", "svc": 4, "team": "Phoenix", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Los Angeles in free agency. Signed by Phoenix (middle, 5 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Natasha Mack", "pos": "F/C", "age": 32, "tier": "STARTER", "thru": "2026", "final": 0.451, "value": 24.5, "conf": "Medium", "svc": 3, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Back injury", "likely": true, "suggest": false}, {"name": "Alyssa Thomas", "pos": "F", "age": 37, "tier": "STAR", "thru": "2028", "final": 0.546, "value": 21.8, "conf": "Medium", "svc": 12, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry from Spotrac only. Calf/shoulder/2021 Achilles", "likely": true, "suggest": false}, {"name": "Sha Carter", "pos": "G/F", "age": 29, "tier": "FRINGE", "thru": "?", "final": 0.203, "value": 3.0, "conf": "Low", "svc": 0, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract unresolved", "likely": false, "suggest": false}, {"name": "Lexi Held", "pos": "G", "age": 30, "tier": "FRINGE", "thru": "2026", "final": 0.196, "value": 2.6, "conf": "Low", "svc": 1, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "DUPE RESOLVED: taken by Toronto from Indiana in the 2026 expansion draft, ended 2026 on Phoenix. Listed once, on Phoenix. TOR->PHX mechanism still unconfirmed. Expires 2026 either way.", "likely": false, "suggest": false}, {"name": "Noemie Brochant", "pos": "F/G", "age": 30, "tier": "FRINGE", "thru": "?", "final": 0.196, "value": 2.6, "conf": "Low", "svc": 0, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract unresolved", "likely": false, "suggest": false}, {"name": "Marta Suarez", "pos": "F", "age": 27, "tier": "FRINGE", "thru": "?", "final": 0.142, "value": 2.1, "conf": "Low", "svc": 0, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Waived by Golden State, on a Phoenix dev deal.", "likely": false, "suggest": false}, {"name": "Kathryn Westbeld", "pos": "F", "age": 28, "tier": "FRINGE", "thru": "?", "final": 0.111, "value": 1.6, "conf": "Low", "svc": 0, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Out all 2026 with a knee injury; status beyond 2026 unknown.", "likely": false, "suggest": false}, {"name": "Sami Whitcomb", "pos": "G", "age": 41, "tier": "ROTATION", "thru": "2027", "final": 0.0, "value": 0.0, "conf": "Medium", "svc": 9, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Age 41 in 2029. Knee scope. Retirement watch", "likely": false, "suggest": false}, {"name": "DeWanna Bonner", "pos": "F", "age": 42, "tier": "ROTATION", "thru": "2026", "final": 0.0, "value": 0.0, "conf": "High", "svc": 16, "team": "Phoenix", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "RETIREMENT STRONGLY HINTED \u2014 wants front-office role", "likely": false, "suggest": false}], "Seattle": [{"name": "JuJu Watkins", "pos": "G", "age": 24, "tier": "STAR", "thru": "2030", "final": 0.99, "value": 113.8, "conf": "Medium", "svc": 0, "team": "Seattle", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. USC, 2027 draft, pick 1. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Consensus No.1 \u2014 but MAY DECLARE 2028 INSTEAD. ", "likely": true, "suggest": true}, {"name": "Sarah Strong", "pos": "PF", "age": 23, "tier": "STAR", "thru": "2031", "final": 0.99, "value": 113.8, "conf": "Low", "svc": 0, "team": "Seattle", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. UConn, 2028 draft, pick 1. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. By a wide margin the best analytical profile ", "likely": true, "suggest": true}, {"name": "Dominique Malonga", "pos": "C", "age": 24, "tier": "STAR", "thru": "2028", "final": 0.875, "value": 100.6, "conf": "Medium", "svc": 1, "team": "Seattle", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Seattle's rebuild centrepiece.", "likely": true, "suggest": true}, {"name": "Ezi Magbegor", "pos": "F/C", "age": 30, "tier": "STAR", "thru": "2028", "final": 0.885, "value": 84.1, "conf": "High", "svc": 6, "team": "Seattle", "cored": true, "draftee": false, "fa": false, "carried": false, "note": "Core offer declined; 3yr/$3.75M instead. Right foot 6-8 wks", "likely": true, "suggest": true}, {"name": "Flaujae Johnson", "pos": "G", "age": 26, "tier": "STARTER", "thru": "2029", "final": 0.99, "value": 77.4, "conf": "Low", "svc": 0, "team": "Seattle", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry assumes 4-yr rookie scale \u2014 UNVERIFIED", "likely": true, "suggest": true}, {"name": "Awa Fam", "pos": "C", "age": 23, "tier": "STARTER", "thru": "2029", "final": 0.99, "value": 77.4, "conf": "Low", "svc": 0, "team": "Seattle", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry assumes 4-yr rookie scale \u2014 UNVERIFIED", "likely": true, "suggest": false}, {"name": "Natisha Hiedeman", "pos": "G", "age": 32, "tier": "STARTER", "thru": "2027", "final": 0.644, "value": 35.0, "conf": "Medium", "svc": 7, "team": "Seattle", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Jade Melbourne", "pos": "G", "age": 27, "tier": "STARTER", "thru": "2026", "final": 0.49, "value": 35.0, "conf": "High", "svc": 3, "team": "Seattle", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Emily Engstler", "pos": "F", "age": 29, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 32.7, "conf": "Low", "svc": 4, "team": "Seattle", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Portland in free agency. Signed by Seattle (rebuilding, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Dorka Juhasz", "pos": "C", "age": 30, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 29.6, "conf": "Low", "svc": 2, "team": "Seattle", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Minnesota in free agency. Signed by Seattle (rebuilding, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Taina Mair", "pos": "G", "age": 26, "tier": "FRINGE", "thru": "2029", "final": 0.99, "value": 15.9, "conf": "Low", "svc": 0, "team": "Seattle", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry assumes 4-yr rookie scale \u2014 UNVERIFIED", "likely": true, "suggest": false}, {"name": "Ashlon Jackson", "pos": "G", "age": 25, "tier": "FRINGE", "thru": "2026-29?", "final": 0.82, "value": 13.2, "conf": "Low", "svc": 0, "team": "Seattle", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Houston in free agency. Signed by Seattle (rebuilding, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Joyner Holmes", "pos": "F", "age": 31, "tier": "FRINGE", "thru": "2026", "final": 0.196, "value": 2.6, "conf": "Low", "svc": 6, "team": "Seattle", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Hardship signing", "likely": false, "suggest": false}, {"name": "Stefanie Dolson", "pos": "C", "age": 37, "tier": "ROTATION", "thru": "2026", "final": 0.085, "value": 1.3, "conf": "High", "svc": 12, "team": "Seattle", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Retirement watch \u2014 13th season", "likely": false, "suggest": false}], "Washington": [{"name": "Jaloni Cambridge", "pos": "PG", "age": 23, "tier": "STAR", "thru": "2031", "final": 0.99, "value": 113.8, "conf": "Low", "svc": 0, "team": "Washington", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Ohio State, 2028 draft, pick 2. Acquired from Chicago. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. 23.2 pts / 4.4 as", "likely": true, "suggest": true}, {"name": "Shakira Austin", "pos": "F/C", "age": 29, "tier": "STAR", "thru": "2028", "final": 0.9, "value": 94.5, "conf": "High", "svc": 4, "team": "Washington", "cored": true, "draftee": false, "fa": false, "carried": false, "note": "WSH matched Toronto offer sheet Apr 13 \u2014 only offer sheet signed in 2026", "likely": true, "suggest": true}, {"name": "Sonia Citron", "pos": "G", "age": 26, "tier": "STAR", "thru": "2028", "final": 0.805, "value": 92.6, "conf": "Medium", "svc": 1, "team": "Washington", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Washington core.", "likely": true, "suggest": true}, {"name": "Lauren Betts", "pos": "C", "age": 26, "tier": "STARTER", "thru": "2029", "final": 0.99, "value": 77.4, "conf": "Low", "svc": 0, "team": "Washington", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "2026 No.4, signed through 2029.", "likely": true, "suggest": true}, {"name": "Talaysia Cooper", "pos": "SG", "age": 24, "tier": "STARTER", "thru": "2030", "final": 0.99, "value": 77.4, "conf": "Medium", "svc": 0, "team": "Washington", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Ole Miss, 2027 draft, pick 8. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Athletic two-way wing.", "likely": true, "suggest": true}, {"name": "Kiki Iriafen", "pos": "F", "age": 27, "tier": "STARTER", "thru": "2028", "final": 0.805, "value": 57.5, "conf": "Medium", "svc": 1, "team": "Washington", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Washington core.", "likely": true, "suggest": false}, {"name": "Georgia Amoore", "pos": "G", "age": 28, "tier": "STARTER", "thru": "2028", "final": 0.665, "value": 47.5, "conf": "Medium", "svc": 0, "team": "Washington", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Returning from a torn ACL that cost her all of 2025.", "likely": true, "suggest": false}, {"name": "Cotie McMahon", "pos": "F", "age": 25, "tier": "ROTATION", "thru": "2029", "final": 0.99, "value": 43.3, "conf": "Low", "svc": 0, "team": "Washington", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Injury May 7, nature/timeline unretrieved", "likely": true, "suggest": false}, {"name": "Toby Fournier", "pos": "F", "age": 23, "tier": "ROTATION", "thru": "2031", "final": 0.99, "value": 43.3, "conf": "Low", "svc": 0, "team": "Washington", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Duke, 2028 draft, pick 9. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished.", "likely": true, "suggest": false}, {"name": "Angela Dugalic", "pos": "F", "age": 28, "tier": "ROTATION", "thru": "2029", "final": 0.99, "value": 39.5, "conf": "Low", "svc": 0, "team": "Washington", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Pick #9 provenance unconfirmed", "likely": true, "suggest": false}, {"name": "Cassandre Prosper", "pos": "G", "age": 24, "tier": "FRINGE", "thru": "2029", "final": 0.99, "value": 15.9, "conf": "Low", "svc": 0, "team": "Washington", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "", "likely": true, "suggest": false}, {"name": "Laura Ziegler", "pos": "F", "age": 26, "tier": "FRINGE", "thru": "2026", "final": 0.82, "value": 13.2, "conf": "Medium", "svc": 0, "team": "Washington", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Los Angeles in free agency. Signed by Washington (rising, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Alicia Florez", "pos": "G", "age": 25, "tier": "FRINGE", "thru": "?", "final": 0.203, "value": 3.3, "conf": "Low", "svc": 0, "team": "Washington", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev contract", "likely": false, "suggest": false}], "Toronto": [{"name": "Kiki Rice", "pos": "G", "age": 25, "tier": "STARTER", "thru": "2029", "final": 0.99, "value": 77.4, "conf": "Low", "svc": 0, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry assumes 4-yr rookie scale \u2014 UNVERIFIED", "likely": true, "suggest": true}, {"name": "Clara Strack", "pos": "C", "age": 24, "tier": "STARTER", "thru": "2030", "final": 0.99, "value": 77.4, "conf": "Medium", "svc": 0, "team": "Toronto", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Kentucky, 2027 draft, pick 7. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Best true center in the class.", "likely": true, "suggest": true}, {"name": "Olivia Olson", "pos": "G", "age": 23, "tier": "STARTER", "thru": "2031", "final": 0.99, "value": 77.4, "conf": "Low", "svc": 0, "team": "Toronto", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Michigan, 2028 draft, pick 7. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished.", "likely": true, "suggest": true}, {"name": "Aneesah Morrow", "pos": "F", "age": 26, "tier": "STARTER", "thru": "2028", "final": 0.7, "value": 54.7, "conf": "High", "svc": 1, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "TRADED July 31 2026: Connecticut/Houston -> Toronto for the rights to Maria Kliundikova + TOR 2028 2nd. 11.6pts/8.9reb in 20 games. Pick number of her original draft slot unverified", "likely": true, "suggest": true}, {"name": "Marina Mabrey", "pos": "G", "age": 33, "tier": "STAR", "thru": "2027", "final": 0.669, "value": 53.5, "conf": "High", "svc": 7, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "2yr/$2.4M max. 2026 All-Star", "likely": true, "suggest": true}, {"name": "Brittney Sykes", "pos": "G/W", "age": 35, "tier": "STAR", "thru": "2027", "final": 0.623, "value": 37.4, "conf": "Medium", "svc": 9, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "~max, expiry unconfirmed", "likely": true, "suggest": false}, {"name": "Nyara Sabally", "pos": "F", "age": 29, "tier": "STARTER", "thru": "?", "final": 0.49, "value": 35.0, "conf": "Low", "svc": 3, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Taken 4th overall in 2026 expansion draft", "likely": true, "suggest": false}, {"name": "Julie Allemand", "pos": "G", "age": 33, "tier": "STARTER", "thru": "?", "final": 0.451, "value": 24.5, "conf": "Low", "svc": 3, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract unresolved", "likely": true, "suggest": false}, {"name": "Maria Conde", "pos": "W", "age": 32, "tier": "STARTER", "thru": "?", "final": 0.451, "value": 24.5, "conf": "Low", "svc": 0, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Contract unresolved", "likely": true, "suggest": false}, {"name": "Marine Johannes", "pos": "G", "age": 34, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 18.7, "conf": "Medium", "svc": 4, "team": "Toronto", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left New York in free agency. Signed by Toronto (middle, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Teonni Key", "pos": "F", "age": 26, "tier": "FRINGE", "thru": "2029", "final": 0.99, "value": 15.9, "conf": "Low", "svc": 0, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Expiry assumes 4-yr rookie scale \u2014 UNVERIFIED", "likely": true, "suggest": false}, {"name": "Bree Hall", "pos": "G", "age": 26, "tier": "FRINGE", "thru": "?", "final": 0.82, "value": 13.2, "conf": "Low", "svc": 1, "team": "Toronto", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Indiana in free agency. Signed by Toronto (middle, 1 roster spots open) \u2014 youth fit, fringe tier.", "likely": true, "suggest": false}, {"name": "Mariella Fasoula", "pos": "C", "age": 32, "tier": "FRINGE", "thru": "?", "final": 0.186, "value": 2.1, "conf": "Low", "svc": 0, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev contract", "likely": false, "suggest": false}, {"name": "Isabelle Harrison", "pos": "F", "age": 36, "tier": "ROTATION", "thru": "?", "final": 0.085, "value": 1.3, "conf": "Low", "svc": 8, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Retirement watch by 2029", "likely": false, "suggest": false}, {"name": "Temi Fagbenle", "pos": "C", "age": 37, "tier": "ROTATION", "thru": "?", "final": 0.085, "value": 1.3, "conf": "Low", "svc": 5, "team": "Toronto", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Age 36 in 2029 \u2014 retirement watch", "likely": false, "suggest": false}], "Portland": [{"name": "MiLaysia Fulwiley", "pos": "PG/SG", "age": 24, "tier": "STARTER", "thru": "2030", "final": 0.99, "value": 77.4, "conf": "Medium", "svc": 0, "team": "Portland", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. LSU, 2027 draft, pick 6. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Highest variance in the class.", "likely": true, "suggest": true}, {"name": "Liv McGill", "pos": "G", "age": 23, "tier": "STARTER", "thru": "2031", "final": 0.99, "value": 77.4, "conf": "Low", "svc": 0, "team": "Portland", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Oklahoma State, 2028 draft, pick 6. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished. Transferred from Florida.", "likely": true, "suggest": true}, {"name": "Carla Leite", "pos": "G", "age": 25, "tier": "STARTER", "thru": "2028", "final": 0.7, "value": 54.7, "conf": "Medium", "svc": 1, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Scored first points in Fire history", "likely": true, "suggest": true}, {"name": "Sarah Ashlee Barker", "pos": "G", "age": 27, "tier": "STARTER", "thru": "2028", "final": 0.63, "value": 45.0, "conf": "Medium", "svc": 1, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Season-ending ACL, July 2026.", "likely": true, "suggest": true}, {"name": "Serah Williams", "pos": "C", "age": 25, "tier": "ROTATION", "thru": "2029", "final": 0.99, "value": 43.3, "conf": "Low", "svc": 0, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Traded for on draft night", "likely": true, "suggest": true}, {"name": "Luisa Geiselsoder", "pos": "F/C", "age": 29, "tier": "STARTER", "thru": "?", "final": 0.49, "value": 35.0, "conf": "Low", "svc": 2, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Birth year unsourced", "likely": true, "suggest": false}, {"name": "Kierstan Bell", "pos": "F", "age": 29, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "Medium", "svc": 4, "team": "Portland", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Las Vegas in free agency. Signed by Portland (rebuilding, 5 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Pauline Astier", "pos": "G", "age": 28, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "Medium", "svc": 0, "team": "Portland", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left New York in free agency. Signed by Portland (rebuilding, 4 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Zia Cooke", "pos": "G", "age": 28, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "Low", "svc": 3, "team": "Portland", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Seattle in free agency. Signed by Portland (rebuilding, 3 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Michaela Onyenwere", "pos": "F", "age": 30, "tier": "ROTATION", "thru": "2026 or 2027", "final": 0.82, "value": 29.6, "conf": "Low", "svc": 5, "team": "Portland", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Washington in free agency. Signed by Portland (rebuilding, 2 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": false}, {"name": "Bridget Carleton", "pos": "F", "age": 32, "tier": "STARTER", "thru": "?", "final": 0.451, "value": 24.5, "conf": "Medium", "svc": 7, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Taken No.1 as Portland's UFA selection; POR then gained right to core her. 3yr max", "likely": true, "suggest": false}, {"name": "Jordan Harrison", "pos": "G", "age": 26, "tier": "FRINGE", "thru": "?", "final": 0.203, "value": 3.3, "conf": "Low", "svc": 0, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Camp converted", "likely": false, "suggest": false}, {"name": "Frieda Buhner", "pos": "PF", "age": 25, "tier": "FRINGE", "thru": "?", "final": 0.203, "value": 3.3, "conf": "Low", "svc": 0, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Dev, 12-game cap", "likely": false, "suggest": false}, {"name": "Nika Muhl", "pos": "G", "age": 28, "tier": "FRINGE", "thru": "?", "final": 0.132, "value": 1.9, "conf": "Low", "svc": 2, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "ACL, contract suspended all 2026.", "likely": false, "suggest": false}, {"name": "Kamiah Smalls", "pos": "G", "age": 32, "tier": "FRINGE", "thru": "?", "final": 0.13, "value": 1.5, "conf": "Low", "svc": 2, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Suspended contract, injury.", "likely": false, "suggest": false}, {"name": "Karlie Samuelson", "pos": "G", "age": 34, "tier": "FRINGE", "thru": "?", "final": 0.144, "value": 1.2, "conf": "Low", "svc": 5, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Min", "likely": false, "suggest": false}, {"name": "Teja Oblak", "pos": "G", "age": 37, "tier": "FRINGE", "thru": "?", "final": 0.04, "value": 0.2, "conf": "Low", "svc": 0, "team": "Portland", "cored": false, "draftee": false, "fa": false, "carried": false, "note": "Suspended, injury", "likely": false, "suggest": false}], "Cleveland": [{"name": "Britt Prince", "pos": "G", "age": 23, "tier": "STARTER", "thru": "2031", "final": 0.99, "value": 77.4, "conf": "Low", "svc": 0, "team": "Cleveland", "cored": false, "draftee": true, "fa": false, "carried": false, "note": "PROJECTED DRAFTEE. Nebraska, 2028 draft, pick 8. Rookie scale assumed 4 years, running through 2031 \u2014 UNVERIFIED, the new CBA scale is unpublished.", "likely": true, "suggest": true}, {"name": "Sania Feagin", "pos": "F", "age": 26, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 35.8, "conf": "Low", "svc": 1, "team": "Cleveland", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Los Angeles in free agency. Signed by Cleveland (rebuilding, 11 roster spots open) \u2014 youth fit, rotation tier.", "likely": true, "suggest": true}, {"name": "Emma Cechova", "pos": "C", "age": 25, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 35.8, "conf": "Low", "svc": 0, "team": "Cleveland", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Minnesota in free agency. Signed by Cleveland (rebuilding, 10 roster spots open) \u2014 youth fit, rotation tier.", "likely": true, "suggest": true}, {"name": "Nyadiew Puoch", "pos": "F", "age": 25, "tier": "ROTATION", "thru": "?", "final": 0.82, "value": 35.8, "conf": "Low", "svc": 2, "team": "Cleveland", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Portland in free agency. Signed by Cleveland (rebuilding, 9 roster spots open) \u2014 youth fit, rotation tier.", "likely": true, "suggest": true}, {"name": "Diamond Miller", "pos": "F", "age": 28, "tier": "ROTATION", "thru": "2026", "final": 0.82, "value": 32.7, "conf": "Medium", "svc": 3, "team": "Cleveland", "cored": false, "draftee": false, "fa": true, "carried": false, "note": "Left Houston in free agency. Signed by Cleveland (rebuilding, 8 roster spots open) \u2014 veteran fit, rotation tier.", "likely": true, "suggest": true}]}, NOTES = {"Washington": "Zero players 32+ in 2029 and nothing falls off naturally. The hardest protection call in the draft.", "Seattle": "Magbegor, Malonga, Fam and Johnson are four automatics before you even reach the guards.", "Atlanta": "Five stars, five slots \u2014 and no 2027 or 2028 first-rounder to replace whoever you lose.", "Phoenix": "The oldest roster in the league. You may not have five players worth protecting.", "Golden State": "Nobody signed past 2028. Almost every call here is a coin flip.", "Indiana": "Clark and Boston are automatic. The question is whether the veteran guards deserve the rest.", "Las Vegas": "Seven of twelve are 32+ in 2029. The championship core is aging out on cue.", "Minnesota": "Olivia Miles is the lock. Behind her it gets old and thin fast.", "New York": "Four stars signed through 2027-28. Whoever is sixth-best gets exposed by arithmetic.", "Dallas": "Bueckers and Fudd anchor it. Two 2027 first-rounders give you replacement options.", "Houston": "Very young roster two years into the move. Real depth means real exposure.", "Chicago": "Five players 32+, but two 2027 first-rounders arriving.", "Los Angeles": "Built to win now with the oldest supporting cast in the league.", "Toronto": "Built to win in 2026. Most of that roster is aged out by 2029.", "Portland": "Deliberately young, built for 2028+, but thin at the top. Birth years unsourced.", "Cleveland": "Roster is entirely other teams' exposed players plus its own draftees. Now it has to protect them.", "Detroit": "The whole reason for the project \u2014 the first time Detroit is on the losing side of one of these."}, EMPTY = ["Cleveland"];
+const TEAMS = Object.keys(DATA);
+
+const S = {
+  phase: 'setup',
+  people: [],
+  assign: {},                 // team -> person
+  me: null,
+  picked: {},                 // team -> Set(names)
+  drafts: {},                 // person -> {team: player}   each drafts their own roster
+  pufas: {},                  // person -> team
+  drafter: null,              // whose roster is being built right now
+  canonical: null,            // which roster becomes real and carries forward
+  blindDraft: true,
+};
+TEAMS.forEach(t => S.picked[t] = new Set());
+const curDraft = () => (S.drafts[S.drafter] = S.drafts[S.drafter] || {});
+
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug = (p,t) => p + '-' + t.replace(/[^A-Za-z0-9]/g,'_');
+const byName = {};
+TEAMS.forEach(t => DATA[t].forEach(p => byName[p.name] = p));
+
+if (EMPTY.length){
+  document.getElementById('errbox').innerHTML =
+    `<div class="err"><b>Provisional board — do not run this draft yet.</b>
+     ${EMPTY.map(esc).join(' and ')} ${EMPTY.length>1?'are':'is'} shown with a placeholder roster
+     built only from draft picks and free agency. ${EMPTY.length>1?'Their':'Its'} real roster is
+     the output of an earlier expansion draft that has not been run. Run that draft first, then
+     regenerate this board.</div>`;
+}
+document.getElementById('subline').textContent =
+  `${EXPANSION} enters in ${YEAR}. Each of the ${TEAMS.length} existing teams protects ${PROT}. Everyone else is exposed.`;
+
+/* ================= columns & sorting ================= */
+const COLS = [
+  {k:'sel',   l:'',           n:false, get:p=>0},
+  {k:'name',  l:'Player',     n:false, get:p=>p.name},
+  {k:'pos',   l:'Pos',        n:false, get:p=>p.pos||''},
+  {k:'age',   l:'Age '+YEAR,  n:true,  get:p=>p.age},
+  {k:'tier',  l:'Tier',       n:true,  get:p=>({STAR:4,STARTER:3,ROTATION:2,FRINGE:1})[p.tier]||0},
+  {k:'thru',  l:'Thru',       n:false, get:p=>p.thru},
+  {k:'final', l:'P(roster)',  n:true,  get:p=>p.final},
+  {k:'value', l:'Value',      n:true,  get:p=>p.value},
+  {k:'conf',  l:'Conf',       n:true,  get:p=>({High:3,Medium:2,Low:1})[p.conf]||0},
+];
+const LGCOLS = [COLS[0], {k:'team',l:'Team',n:false,get:p=>p.team}, ...COLS.slice(1)];
+const sortState = {};
+let lgSort = {k:'value', dir:-1};
+
+function cmp(a,b,col,dir){
+  const x=col.get(a), y=col.get(b);
+  let r = col.n ? (x-y) : String(x).localeCompare(String(y));
+  if (r===0) r = b.value - a.value;
+  return r*dir;
+}
+function head(cols, state, scope){
+  return '<tr>' + cols.map(c=>{
+    if (!c.l) return '<th></th>';
+    const on = state && state.k===c.k;
+    return `<th class="${on?'sorted':''}" data-scope="${scope}" data-k="${c.k}">${esc(c.l)}${on?`<span class="ar">${state.dir<0?'▼':'▲'}</span>`:''}</th>`;
+  }).join('') + '</tr>';
+}
+function tags(p, ctx){
+  let s = "";
+  if (["2029","2030","2031"].includes(p.thru)) s += ' <span class="tag lock">under contract</span>';
+  if (p.cored) s += ' <span class="tag core">cored</span>';
+  if (p.draftee) s += ' <span class="tag draft">draftee</span>';
+  if (p.fa) s += ' <span class="tag fa">FA signing</span>';
+  if (p.carried) s += ' <span class="tag car">from earlier draft</span>';
+  if (ctx==='protect' && p.suggest) s += ' <span class="tag sug">model pick</span>';
+  if (ctx==='draft' && S.pufas[S.drafter]===p.team && curDraft()[p.team]===p.name)
+    s += ' <span class="tag pufa">PUFA</span>';
+  return s;
+}
+function row(p, withTeam, ctx){
+  const on = ctx==='draft' ? curDraft()[p.team]===p.name : S.picked[p.team].has(p.name);
+  const cls = ctx==='draft' ? (on?'taken':'') : (on?'on':'');
+  return `<tr class="pick ${cls} ${p.likely?'':'unlikely'}" data-t="${esc(p.team)}" data-n="${esc(p.name)}" data-ctx="${ctx}">
+    <td><span class="box"></span></td>
+    ${withTeam?`<td class="tm">${esc(p.team)} <span class="${S.picked[p.team].size>=PROT?'full5':''}">${S.picked[p.team].size}/${PROT}</span></td>`:''}
+    <td class="nm">${esc(p.name)}${tags(p,ctx)}<div class="sub">${esc(p.note)}</div></td>
+    <td>${esc(p.pos)}</td><td class="num">${p.age}</td>
+    <td><span class="tier t${esc(p.tier)}">${esc(p.tier)}</span></td>
+    <td class="num">${esc(p.thru)}</td>
+    <td class="num"><div class="pbar"><i style="width:${Math.round(p.final*100)}%"></i></div><b>${Math.round(p.final*100)}%</b></td>
+    <td class="num">${p.value.toFixed(0)}</td>
+    <td><span class="pill conf-${esc(String(p.conf).toLowerCase())}">${esc(p.conf)}</span></td></tr>`;
+}
+
+/* ================= setup ================= */
+function renderPeople(){
+  document.getElementById('plist').innerHTML = S.people.length
+    ? S.people.map((n,i)=>`<span class="chip">${esc(n)}<button data-rm="${i}">&times;</button></span>`).join('')
+    : '<span class="tm">Nobody added yet.</span>';
+  const opts = ['<option value="">— unassigned —</option>']
+    .concat(S.people.map(n=>`<option>${esc(n)}</option>`)).join('');
+  document.getElementById('assigntbl').innerHTML = TEAMS.map(t=>
+    `<tr><td class="tm" style="min-width:130px">${esc(t)}</td>
+     <td><select data-team="${esc(t)}">${opts}</select></td></tr>`).join('');
+  TEAMS.forEach(t=>{
+    const sel = document.querySelector(`#assigntbl select[data-team="${CSS.escape(t)}"]`);
+    if (sel) sel.value = S.assign[t] || '';
+  });
+  const n = TEAMS.filter(t=>S.assign[t]).length;
+  document.getElementById('asum').textContent = `${n} of ${TEAMS.length} teams assigned`;
+  document.getElementById('startprotect').disabled = !S.people.length;
+}
+document.getElementById('padd').onclick = () => {
+  const el = document.getElementById('pname');
+  const v = el.value.trim();
+  if (!v) return;
+  if (!S.people.includes(v)) S.people.push(v);
+  el.value = ''; el.focus(); renderPeople();
+};
+document.getElementById('pname').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('padd').click();
+});
+document.getElementById('psolo').onclick = () => {
+  S.people = ['Me'];
+  TEAMS.forEach(t => S.assign[t] = 'Me');
+  renderPeople();
+};
+document.getElementById('plist').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]');
+  if (!b) return;
+  const gone = S.people.splice(+b.dataset.rm, 1)[0];
+  TEAMS.forEach(t => { if (S.assign[t] === gone) delete S.assign[t]; });
+  renderPeople();
+});
+document.getElementById('assigntbl').addEventListener('change', e => {
+  const sel = e.target.closest('select[data-team]');
+  if (!sel) return;
+  if (sel.value) S.assign[sel.dataset.team] = sel.value;
+  else delete S.assign[sel.dataset.team];
+  renderPeople();
+});
+document.getElementById('autosplit').onclick = () => {
+  if (!S.people.length) return alert('Add at least one person first.');
+  TEAMS.forEach((t,i) => S.assign[t] = S.people[i % S.people.length]);
+  renderPeople();
+};
+document.getElementById('clearsplit').onclick = () => { S.assign = {}; renderPeople(); };
+document.getElementById('startprotect').onclick = () => {
+  const un = TEAMS.filter(t => !S.assign[t]);
+  if (un.length && !confirm(`${un.length} team(s) are unassigned and nobody will protect them. Continue?`)) return;
+  S.me = S.people[0];
+  setPhase('protect');
+};
+document.getElementById('impsetup').onclick = () => openDlg('import');
+
+/* ================= protect ================= */
+function myTeams(){
+  if (S.phase === 'reveal') return TEAMS;
+  if (!S.me) return TEAMS;
+  return TEAMS.filter(t => S.assign[t] === S.me);
+}
+function teamBody(t, ctx, list){
+  const st = sortState[t];
+  const ps = list || DATA[t];
+  if (st){
+    const col = COLS.find(c=>c.k===st.k);
+    return [...ps].sort((a,b)=>cmp(a,b,col,st.dir)).map(p=>row(p,false,ctx)).join('');
+  }
+  const lk = ps.filter(p=>p.likely), un = ps.filter(p=>!p.likely);
+  return `<tr class="sep"><td colspan="9">PROJECTED ON A ${YEAR} ROSTER</td></tr>`
+    + lk.map(p=>row(p,false,ctx)).join('')
+    + (un.length?`<tr class="sep dim"><td colspan="9">MODEL EXPECTS THESE PLAYERS TO BE GONE — protect anyway if you disagree</td></tr>`:'')
+    + un.map(p=>row(p,false,ctx)).join('');
+}
+function cardHTML(t){
+  const ps = DATA[t], lk = ps.filter(p=>p.likely);
+  const mine = S.assign[t] === S.me;
+  const own = S.assign[t] ? `<span class="owner">${esc(S.assign[t])}</span>` : '';
+  const warn = lk.length < PROT && ps.length
+    ? `<div class="warnbox">Only ${lk.length} players project to survive to ${YEAR}. Protect fewer
+       than ${PROT}, or reach into the greyed-out list.</div>` : '';
+  const none = !ps.length ? `<div class="warnbox">No roster yet — output of an earlier draft.</div>` : '';
+  return `<section class="card ${mine?'mine':''}" id="${slug('c',t)}">
+    <header><div><h3>${esc(t)}${own}</h3>
+      <div class="meta">${lk.length} projected ${YEAR} players · ${ps.length} candidates</div></div>
+      <div class="cnt"><b>0</b><span>of ${PROT}</span></div></header>
+    <p class="note">${esc(NOTES[t]||'')}</p>${warn}${none}
+    ${ps.length?`<table><thead>${head(COLS, sortState[t], 'team:'+t)}</thead>
+      <tbody>${teamBody(t,'protect')}</tbody></table>`:''}</section>`;
+}
+function renderTeams(){
+  const ts = myTeams();
+  document.getElementById('teamview').innerHTML =
+    ts.length ? ts.map(cardHTML).join('')
+              : `<div class="card"><p class="note">No teams assigned to ${esc(S.me)}.
+                 Pick a different name above, or go back and assign some.</p></div>`;
+  refresh();
+}
+function lgRows(){
+  const ft=document.getElementById('fteam').value, fi=document.getElementById('ftier').value,
+        fs=document.getElementById('fstat').value;
+  let all=[]; myTeams().forEach(t=>DATA[t].forEach(p=>all.push(p)));
+  if (ft) all=all.filter(p=>p.team===ft);
+  if (fi) all=all.filter(p=>p.tier===fi);
+  if (fs==='likely') all=all.filter(p=>p.likely);
+  if (fs==='gone')   all=all.filter(p=>!p.likely);
+  if (fs==='prot')   all=all.filter(p=>S.picked[p.team].has(p.name));
+  if (fs==='exp')    all=all.filter(p=>!S.picked[p.team].has(p.name));
+  const col = LGCOLS.find(c=>c.k===lgSort.k) || LGCOLS.find(c=>c.k==='value');
+  return all.sort((a,b)=>cmp(a,b,col,lgSort.dir));
+}
+function renderLeague(){
+  const rows = lgRows();
+  document.querySelector('#lgtable thead').innerHTML = head(LGCOLS, lgSort, 'lg');
+  document.querySelector('#lgtable tbody').innerHTML = rows.map(p=>row(p,true,'protect')).join('');
+  document.getElementById('lgcount').textContent =
+    `${rows.length} shown · ${myTeams().reduce((a,t)=>a+S.picked[t].size,0)} protected`;
+}
+function refresh(){
+  const ts = myTeams();
+  let done=0;
+  ts.forEach(t=>{
+    const n=S.picked[t].size, card=document.getElementById(slug('c',t));
+    if (card){
+      const c=card.querySelector('.cnt');
+      c.querySelector('b').textContent=n;
+      c.className='cnt'+(n===PROT?' full':n>PROT?' over':'');
+      card.classList.toggle('done', n===PROT);
+    }
+    if (n===PROT) done++;
+  });
+  document.getElementById('ptxt').textContent =
+    `${done} of ${ts.length} teams complete · ${ts.reduce((a,t)=>a+S.picked[t].size,0)} protected`;
+  document.getElementById('pfill').style.width = ts.length?(done/ts.length*100)+'%':'0%';
+  const label = S.phase==='reveal' ? 'Everyone' : S.me;
+  document.getElementById('protecthow').innerHTML = S.phase==='reveal'
+    ? `<b>Revealed.</b> Every team's protections are now visible. Look them over, argue about them,
+       then move on to the draft.`
+    : `<b>You are protecting as ${esc(label)}.</b> Only your teams are shown — that is the blind
+       part. Switch person with the dropdown when you hand the machine over, or export your code
+       and merge later. Nobody sees anyone else's picks until Reveal.`;
+  document.getElementById('toreveal').textContent =
+    S.phase==='reveal' ? 'Go to draft →' : 'Reveal all';
+}
+
+/* ================= draft ================= */
+function exposed(t){
+  return DATA[t].filter(p => !S.picked[t].has(p.name) && p.likely);
+}
+function draftCard(t){
+  const ex = exposed(t);
+  const cur = curDraft();
+  const sel = cur[t];
+  const isP = S.pufas[S.drafter] === t;
+  const head2 = sel
+    ? `<div class="okbox">Selected: <b>${esc(sel)}</b>${isP?' — PUFA':''}
+       &nbsp;<button data-clear="${esc(t)}">Undo</button>
+       <button data-pufa="${esc(t)}">${isP?'Not the PUFA':'Mark as PUFA'}</button></div>`
+    : (ex.length ? '' : `<div class="warnbox">Nobody exposed — every surviving player was protected.
+        ${esc(EXPANSION)} gets no selection from ${esc(t)}.</div>`);
+  return `<section class="card ${sel?'done':''}" id="${slug('d',t)}">
+    <header><div><h3>${esc(t)}</h3>
+      <div class="meta">${ex.length} exposed</div></div>
+      <div class="cnt ${sel?'full':''}"><b>${sel?1:0}</b><span>picked</span></div></header>
+    ${head2}
+    ${ex.length?`<table><thead>${head(COLS, sortState[t], 'team:'+t)}</thead>
+      <tbody>${teamBody(t,'draft',ex)}</tbody></table>`:''}</section>`;
+}
+function renderDraft(){
+  const w = document.getElementById('whodrafts');
+  w.innerHTML = S.people.map(n=>`<option${n===S.drafter?' selected':''}>${esc(n)}</option>`).join('');
+  document.getElementById('drafthow').innerHTML =
+    `<b>${esc(S.drafter)} is drafting ${esc(EXPANSION)}'s roster.</b> One player from each team,
+     and only exposed players are shown — everything protected last round is gone. You get
+     <b>one PUFA selection</b>: a player with 5+ years service whose contract has expired can be
+     taken as a free agent, and ${esc(EXPANSION)} then holds exclusive negotiating rights. Mark it
+     on whichever pick you want. ${S.people.length>1
+       ? 'Everyone drafts their own roster from the same pool — switch person above when you hand over, then compare at the end.'
+       : ''}`;
+  document.getElementById('draftview').innerHTML = TEAMS.map(draftCard).join('');
+  renderRoster();
+}
+function renderRoster(){
+  const cur = curDraft();
+  const picks = TEAMS.filter(t=>cur[t]);
+  const n = picks.length;
+  const pufa = S.pufas[S.drafter];
+  document.getElementById('dtxt').textContent =
+    `${esc(S.drafter)}: ${n} of ${TEAMS.length} selections` + (pufa?` · PUFA on ${pufa}`:' · PUFA unused');
+  document.getElementById('dfill').style.width = (n/TEAMS.length*100)+'%';
+  document.getElementById('rosterbox').innerHTML =
+    `<b>${esc(S.drafter)}'s ${esc(EXPANSION)} roster — ${n} player${n===1?'':'s'}</b>` + (n
+      ? `<ol>${picks.map(t=>{
+          const p = byName[cur[t]];
+          return `<li>${esc(cur[t])} <span class="tm">— ${esc(p?p.pos:'')}, age ${p?p.age:'?'},
+            ${esc(p?p.tier:'')}, from ${esc(t)}${pufa===t?' (PUFA)':''}</span></li>`;
+        }).join('')}</ol>`
+      : `<div class="empty">No selections yet. Click a player in any team below.</div>`);
+}
+
+/* ================= compare ================= */
+function posGroup(pos){
+  const p = String(pos||'');
+  if (p[0]==='C') return 'C';
+  if (p[0]==='G' || p.startsWith('PG') || p.startsWith('SG')) return 'G';
+  return 'F';
+}
+function rosterStats(d){
+  const ps = Object.values(d).map(x=>byName[x]).filter(Boolean);
+  const st = {count:ps.length, value:0, age:0, G:0, F:0, C:0,
+              STAR:0, STARTER:0, ROTATION:0, FRINGE:0};
+  ps.forEach(p=>{ st.value+=p.value; st.age+=p.age; st[posGroup(p.pos)]++; st[p.tier]=(st[p.tier]||0)+1; });
+  st.avgAge = ps.length ? (st.age/ps.length) : 0;
+  return st;
+}
+function renderCompare(){
+  const people = S.people.filter(n => Object.keys(S.drafts[n]||{}).length);
+  const cv = document.getElementById('compareview');
+  if (!people.length){
+    cv.innerHTML = `<div class="card"><p class="note">Nobody has drafted a roster yet.
+      Go back and make some selections.</p></div>`;
+    document.getElementById('ctxt').textContent = 'No rosters to compare';
+    document.getElementById('cfill').style.width = '0%';
+    return;
+  }
+  if (!S.canonical || !people.includes(S.canonical)) S.canonical = people[0];
+
+  // consensus / unique
+  let consensus = 0, contested = 0;
+  const rows = TEAMS.map(t => {
+    const picks = people.map(n => (S.drafts[n]||{})[t] || null);
+    const real = picks.filter(Boolean);
+    const uniq = new Set(real);
+    if (real.length === people.length && uniq.size === 1 && people.length > 1) consensus++;
+    else if (uniq.size > 1) contested++;
+    return {t, picks, uniq};
+  });
+
+  const stats = people.map(who => ({who, ...rosterStats(S.drafts[who])}));
+
+  cv.innerHTML = `
+    <div class="lgwrap" style="margin-bottom:16px">
+      <h2 style="margin-top:10px">Roster summaries</h2>
+      <table><thead><tr><th>Drafter</th><th>Players</th><th>Total value</th><th>Avg age</th>
+        <th>G / F / C</th><th>Star</th><th>Starter</th><th>Rotation</th><th>Fringe</th>
+        <th>PUFA</th><th>Canonical</th></tr></thead><tbody>
+        ${stats.map(s=>`<tr>
+          <td class="nm">${esc(s.who)}</td>
+          <td class="num">${s.count}</td>
+          <td class="num"><b>${s.value.toFixed(0)}</b></td>
+          <td class="num">${s.avgAge.toFixed(1)}</td>
+          <td class="num">${s.G} / ${s.F} / ${s.C}</td>
+          <td class="num">${s.STAR||0}</td><td class="num">${s.STARTER||0}</td>
+          <td class="num">${s.ROTATION||0}</td><td class="num">${s.FRINGE||0}</td>
+          <td class="tm">${esc(S.pufas[s.who]||'—')}</td>
+          <td>${s.who===S.canonical
+              ? '<span class="pill conf-high">canonical</span>'
+              : `<button data-canon="${esc(s.who)}">Make canonical</button>`}</td>
+        </tr>`).join('')}
+      </tbody></table>
+      <p class="note" style="margin-top:12px">Value is the same tier x age x probability score the
+      protection board uses. It rewards young certainty, so a high total is not automatically the
+      better roster — a team of 24-year-old rotation players will outscore two stars and a lot of
+      fringe. Read it alongside the tier columns.</p>
+    </div>
+
+    <div class="lgwrap">
+      <h2 style="margin-top:10px">Pick by pick</h2>
+      <div class="meta" style="margin-bottom:6px">
+        ${people.length>1
+          ? `<b>${consensus}</b> team(s) where everyone took the same player ·
+             <b>${contested}</b> where you disagreed`
+          : 'Only one roster drafted — nothing to disagree about yet.'}</div>
+      <table><thead><tr><th>From</th>${people.map(n=>`<th>${esc(n)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r=>{
+        const agree = people.length>1 && r.uniq.size===1 && r.picks.every(Boolean);
+        return `<tr>
+          <td class="tm">${esc(r.t)}${agree?' <span class="tag lock">agreed</span>':''}</td>
+          ${r.picks.map(pk=>{
+            if (!pk) return '<td class="tm">—</td>';
+            const p = byName[pk];
+            const solo = people.length>1 && r.picks.filter(x=>x===pk).length===1;
+            return `<td class="nm">${esc(pk)}
+              ${solo?'<span class="tag sug">only pick</span>':''}
+              <div class="sub">${esc(p?p.pos:'')} · age ${p?p.age:'?'} · ${esc(p?p.tier:'')} · val ${p?p.value.toFixed(0):'?'}</div></td>`;
+          }).join('')}</tr>`;
+      }).join('')}</tbody></table>
+    </div>`;
+
+  const done = people.length;
+  document.getElementById('ctxt').textContent =
+    `${done} roster${done===1?'':'s'} drafted · canonical: ${S.canonical}`;
+  document.getElementById('cfill').style.width = '100%';
+}
+
+/* ================= phases ================= */
+function setPhase(p){
+  S.phase = p;
+  document.querySelectorAll('.step').forEach(el=>{
+    el.classList.remove('on','done');
+    const order = ['setup','protect','reveal','draft','compare','done'];
+    const i = order.indexOf(el.dataset.p), j = order.indexOf(p);
+    if (i < j) el.classList.add('done');
+    if (el.dataset.p === p) el.classList.add('on');
+  });
+  document.getElementById('p-setup').classList.toggle('hide', p!=='setup');
+  document.getElementById('p-protect').classList.toggle('hide', !(p==='protect'||p==='reveal'));
+  document.getElementById('p-draft').classList.toggle('hide', p!=='draft');
+  document.getElementById('p-compare').classList.toggle('hide', !(p==='compare'||p==='done'));
+  if (p==='protect'||p==='reveal'){
+    const w = document.getElementById('whoami');
+    w.innerHTML = S.people.map(n=>`<option${n===S.me?' selected':''}>${esc(n)}</option>`).join('');
+    w.disabled = (p==='reveal');
+    renderTeams(); renderLeague();
+  }
+  if (p==='draft'){
+    if (!S.drafter) S.drafter = S.me || S.people[0];
+    S.people.forEach(n => S.drafts[n] = S.drafts[n] || {});
+    renderDraft();
+  }
+  if (p==='compare'||p==='done') renderCompare();
+  window.scrollTo(0,0);
+}
+document.getElementById('whoami').onchange = e => { S.me = e.target.value; renderTeams(); renderLeague(); };
+document.getElementById('toreveal').onclick = () => {
+  if (S.phase === 'reveal') return setPhase('draft');
+  const bad = TEAMS.filter(t => DATA[t].length && S.picked[t].size !== PROT);
+  if (bad.length && !confirm(`${bad.length} team(s) are not at ${PROT} protections: ${bad.join(', ')}.\n\nReveal anyway?`)) return;
+  setPhase('reveal');
+};
+document.getElementById('backprot').onclick = () => setPhase('reveal');
+document.getElementById('backdraft').onclick = () => setPhase('draft');
+document.getElementById('tocompare').onclick = () => setPhase('compare');
+document.getElementById('whodrafts').onchange = e => { S.drafter = e.target.value; renderDraft(); };
+
+/* ================= clicks ================= */
+document.body.addEventListener('click', e => {
+  const th = e.target.closest('th[data-k]');
+  if (th){
+    const scope=th.dataset.scope, k=th.dataset.k;
+    if (scope==='lg'){
+      lgSort = {k, dir: lgSort.k===k ? -lgSort.dir : (LGCOLS.find(c=>c.k===k).n?-1:1)};
+      renderLeague();
+    } else {
+      const t=scope.slice(5), cur=sortState[t];
+      sortState[t] = {k, dir: cur&&cur.k===k ? -cur.dir : (COLS.find(c=>c.k===k).n?-1:1)};
+      if (S.phase==='draft') renderDraft(); else renderTeams();
+    }
+    return;
+  }
+  const cn = e.target.closest('[data-canon]');
+  if (cn){ S.canonical = cn.dataset.canon; renderCompare(); return; }
+  const cl = e.target.closest('[data-clear]');
+  if (cl){ const d=curDraft(); delete d[cl.dataset.clear];
+           if (S.pufas[S.drafter]===cl.dataset.clear) delete S.pufas[S.drafter];
+           renderDraft(); return; }
+  const pu = e.target.closest('[data-pufa]');
+  if (pu){ S.pufas[S.drafter] = (S.pufas[S.drafter]===pu.dataset.pufa) ? null : pu.dataset.pufa;
+           if (!S.pufas[S.drafter]) delete S.pufas[S.drafter];
+           renderDraft(); return; }
+
+  const tr = e.target.closest('tr.pick');
+  if (!tr) return;
+  const t = tr.dataset.t, n = tr.dataset.n;
+  if (tr.dataset.ctx === 'draft'){
+    const d = curDraft();
+    if (d[t] === n){ delete d[t]; if (S.pufas[S.drafter]===t) delete S.pufas[S.drafter]; }
+    else d[t] = n;
+    renderDraft();
+    return;
+  }
+  if (S.phase==='reveal' && S.assign[t] && S.assign[t]!==S.me){
+    if (!confirm(`${t} belongs to ${S.assign[t]}. Change their protection anyway?`)) return;
+  }
+  if (S.picked[t].has(n)) S.picked[t].delete(n);
+  else {
+    if (S.picked[t].size >= PROT){
+      const c=document.getElementById(slug('c',t));
+      if (c) c.querySelector('.cnt').animate(
+        [{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:260});
+      else alert(`${t} already has ${PROT} protected.`);
+      return;
+    }
+    S.picked[t].add(n);
+  }
+  tr.classList.toggle('on', S.picked[t].has(n));
+  refresh();
+  if (!document.getElementById('lgview').classList.contains('hide')) renderLeague();
+});
+
+document.getElementById('vteam').onclick = () => {
+  document.getElementById('vteam').classList.add('on');
+  document.getElementById('vlg').classList.remove('on');
+  document.getElementById('teamview').classList.remove('hide');
+  document.getElementById('lgview').classList.add('hide');
+  renderTeams();
+};
+document.getElementById('vlg').onclick = () => {
+  document.getElementById('vlg').classList.add('on');
+  document.getElementById('vteam').classList.remove('on');
+  document.getElementById('lgview').classList.remove('hide');
+  document.getElementById('teamview').classList.add('hide');
+  renderLeague();
+};
+['fteam','ftier','fstat'].forEach(id => document.getElementById(id).onchange = renderLeague);
+document.getElementById('sug').onclick = () => {
+  myTeams().forEach(t => S.picked[t] = new Set(DATA[t].filter(p=>p.suggest).map(p=>p.name)));
+  renderTeams(); renderLeague();
+};
+document.getElementById('clr').onclick = () => {
+  const ts = myTeams();
+  if (!confirm(`Clear protections on ${ts.length} team(s)?`)) return;
+  ts.forEach(t=>S.picked[t].clear());
+  renderTeams(); renderLeague();
+};
+document.getElementById('clrdraft').onclick = () => {
+  if (!confirm(`Clear all of ${S.drafter}'s selections?`)) return;
+  S.drafts[S.drafter] = {}; delete S.pufas[S.drafter]; renderDraft();
+};
+
+/* ================= import / export ================= */
+const dlg = document.getElementById('dlg');
+function openDlg(mode, title, msg, text){
+  document.getElementById('dtitle').textContent = title || (mode==='import'?'Import':'Export');
+  document.getElementById('dmsg').textContent = msg ||
+    (mode==='import'?'Paste a code — a teammate\'s protections, or a saved session. Protections merge; they do not overwrite teams you already did.':'');
+  document.getElementById('dtext').value = text || '';
+  dlg.dataset.mode = mode;
+  dlg.showModal();
+}
+document.getElementById('imp').onclick = () => openDlg('import');
+document.getElementById('exp').onclick = () => {
+  const mine = myTeams().filter(t => S.assign[t] === S.me);
+  const scope = (S.phase==='reveal' || !mine.length) ? TEAMS : mine;
+  const out = {kind:'protections', draft:YEAR, expansion:EXPANSION, owner:S.me,
+               people:S.people, assign:S.assign, protections:{}};
+  scope.forEach(t => out.protections[t] = [...S.picked[t]]);
+  const bad = scope.filter(t => DATA[t].length && S.picked[t].size !== PROT);
+  openDlg('export', 'Export protections',
+    bad.length ? `Heads up: ${bad.length} team(s) not at ${PROT} — ${bad.join(', ')}.`
+               : `${scope.length} team(s) exported.`,
+    'PROTECTIONS ' + YEAR + '\n' + JSON.stringify(out, null, 1));
+};
+document.getElementById('expresults').onclick = () => {
+  const people = S.people.filter(n => Object.keys(S.drafts[n]||{}).length);
+  if (!people.length) return alert('Nobody has drafted a roster yet.');
+  if (!S.canonical || !people.includes(S.canonical)) S.canonical = people[0];
+  const canon = S.drafts[S.canonical];
+  const missing = TEAMS.filter(t => !canon[t] && exposed(t).length);
+  const out = {kind:'results', draft:YEAR, expansion:EXPANSION,
+               protections:{}, selections:canon, pufa:S.pufas[S.canonical]||null,
+               canonical:S.canonical, allDrafts:S.drafts, allPufas:S.pufas,
+               people:S.people, assign:S.assign};
+  TEAMS.forEach(t => out.protections[t] = [...S.picked[t]]);
+  setPhase('done');
+  openDlg('export', 'Draft results — paste this back to Claude',
+    (missing.length ? `${missing.length} team(s) still have exposed players and no pick in the canonical roster: ${missing.join(', ')}. ` : '')
+    + `Canonical roster is ${S.canonical}'s${people.length>1?` — the other ${people.length-1} are included for the record but do not carry forward.`:'.'}`,
+    'RESULTS ' + YEAR + '\n' + JSON.stringify(out, null, 1));
+};
+document.getElementById('dcopy').onclick = () => {
+  const ta=document.getElementById('dtext'); ta.select(); document.execCommand('copy');
+  const b=document.getElementById('dcopy'); b.textContent='Copied';
+  setTimeout(()=>b.textContent='Copy',1400);
+};
+document.getElementById('dok').onclick = () => {
+  if (dlg.dataset.mode === 'import'){
+    let obj;
+    try { obj = JSON.parse(document.getElementById('dtext').value.replace(/^[^{]*/, '')); }
+    catch(err){ return alert('Could not read that code: ' + err.message); }
+    if (obj.draft && obj.draft !== YEAR &&
+        !confirm(`That code is for the ${obj.draft} draft, not ${YEAR}. Import anyway?`)) return;
+    if (obj.people && obj.people.length)
+      obj.people.forEach(n => { if (!S.people.includes(n)) S.people.push(n); });
+    if (obj.assign) Object.assign(S.assign, obj.assign);
+    const src = obj.protections || obj;
+    let merged = 0;
+    Object.keys(src).forEach(t => {
+      if (!TEAMS.includes(t)) return;
+      S.picked[t] = new Set(src[t]); merged++;
+    });
+    if (obj.allDrafts){ S.drafts = obj.allDrafts; S.pufas = obj.allPufas || {};
+                        S.canonical = obj.canonical || null; }
+    else if (obj.selections){ S.drafts[obj.canonical || S.people[0] || 'Me'] = obj.selections;
+                              if (obj.pufa) S.pufas[obj.canonical || S.people[0] || 'Me'] = obj.pufa; }
+    dlg.close();
+    if (!S.me) S.me = obj.owner || S.people[0] || null;
+    renderPeople();
+    setPhase(S.phase === 'setup' ? 'reveal' : S.phase);
+    alert(`Merged protections for ${merged} team(s).`);
+    return;
+  }
+  dlg.close();
+};
+
+const ft = document.getElementById('fteam');
+ft.innerHTML = '<option value="">All teams</option>' + TEAMS.map(t=>`<option>${esc(t)}</option>`).join('');
+renderPeople();
+setPhase('setup');
+</script>
+<!-- Cloudflare Web Analytics — cookieless, no fingerprinting, no consent banner needed.
+     Set the token with: python3 set_analytics.py <your-token> -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "CLOUDFLARE_TOKEN_HERE"}'></script>
+</body></html>

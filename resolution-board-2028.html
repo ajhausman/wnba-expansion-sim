@@ -1,0 +1,325 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2028 Resolution Board — Cleveland</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--ink:#e8eaf0;--dim:#9aa3b2;
+--accent:#4da3ff;--good:#6ee7b7;--warn:#f0c078;--bad:#f0a0a0;
+--star:#7c4dff;--starter:#2f81f7;--rot:#4a5262;--fringe:#3a3f4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:29px;margin:0 0 5px;letter-spacing:-.02em}
+h2{font-size:20px;margin:26px 0 10px}
+h3{font-size:18px;margin:0}
+.sub1{color:var(--dim);margin:0 0 18px}
+.how{background:#0d1b2a;border:1px solid #1f3a52;border-left:3px solid var(--accent);
+padding:12px 15px;border-radius:8px;margin:0 0 16px;font-size:13.5px;color:#cfe0f0}
+.how ol{margin:7px 0 0;padding-left:19px}.how li{margin:3px 0}
+.bar{position:sticky;top:0;z-index:30;background:#12151c;border:1px solid var(--line);
+border-radius:10px;padding:11px 14px;margin:0 0 16px}
+.statline{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.stat{min-width:78px}
+.stat b{display:block;font-size:19px;line-height:1.15}
+.stat span{color:var(--dim);font-size:11px}
+.stat.bad b{color:var(--bad)}.stat.good b{color:var(--good)}.stat.warn b{color:var(--warn)}
+.btns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+button{background:#212632;color:var(--ink);border:1px solid var(--line);border-radius:7px;
+padding:7px 11px;font-size:13px;font-family:inherit;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:#1c3d6b;border-color:#2f6cb5}
+button.go{background:#1c5b3f;border-color:#2f8f63}
+.flags{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.flag{font-size:12.5px;padding:6px 10px;border-radius:6px}
+.flag.err{background:#2a1414;border:1px solid #5c2626;color:var(--bad)}
+.flag.warn{background:#2a1f0c;border:1px solid #5c4626;color:var(--warn)}
+.flag.ok{background:#0f2a1c;border:1px solid #2f6f4e;color:var(--good)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;
+padding:14px 16px;margin:0 0 13px}
+.card.split{border-left:3px solid var(--bad)}
+.card.majority{border-left:3px solid var(--warn)}
+.card.agreed{border-left:3px solid #2f6f4e}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.badge{font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:700;letter-spacing:.05em}
+.b-split{background:#3d1a1a;color:var(--bad)}
+.b-majority{background:#3a3012;color:var(--warn)}
+.b-agreed{background:#123a2a;color:var(--good)}
+.opts{display:grid;gap:9px;margin-top:12px}
+.opt{border:1px solid var(--line);border-radius:9px;padding:10px 12px;cursor:pointer;
+display:flex;gap:12px;align-items:flex-start;background:#12161d}
+.opt:hover{border-color:var(--accent)}
+.opt.on{border-color:var(--good);background:#132a1f}
+.radio{width:16px;height:16px;border:2px solid #4a5262;border-radius:50%;flex:none;margin-top:2px}
+.opt.on .radio{border-color:var(--good);background:radial-gradient(circle,var(--good) 42%,transparent 46%)}
+.oname{font-weight:600}
+.ometa{color:var(--dim);font-size:12px;margin-top:3px}
+.ovotes{margin-left:auto;text-align:right;flex:none}
+.ovotes b{font-size:17px}.ovotes span{display:block;color:var(--dim);font-size:11px}
+.tier{font-size:10px;padding:2px 6px;border-radius:20px;font-weight:700;margin-left:6px}
+.tSTAR{background:var(--star);color:#fff}.tSTARTER{background:var(--starter);color:#fff}
+.tROTATION{background:var(--rot);color:#dbe0e8}.tFRINGE{background:var(--fringe);color:#a8b0bd}
+.pill{font-size:10px;padding:2px 6px;border-radius:20px;font-weight:600;margin-left:5px}
+.conf-High{background:#123a2a;color:var(--good)}
+.conf-Medium{background:#3a3012;color:#f0cf7a}
+.conf-Low{background:#3d1a1a;color:var(--bad)}
+textarea{width:100%;min-height:52px;background:#0d1013;color:var(--ink);
+border:1px solid var(--line);border-radius:7px;padding:8px 10px;margin-top:10px;
+font:13px/1.45 inherit;resize:vertical}
+textarea::placeholder{color:#5e6673}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th{text-align:left;color:var(--dim);font-weight:600;font-size:11px;text-transform:uppercase;
+letter-spacing:.06em;padding:7px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #1e222b;vertical-align:top}
+tr.cut td{opacity:.4;text-decoration:line-through}
+tr.cut td:last-child{opacity:1;text-decoration:none}
+.rosterwrap{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 16px 14px}
+.small{color:var(--dim);font-size:12.5px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+padding:20px;max-width:700px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog textarea{height:220px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.hide{display:none}
+footer{color:var(--dim);font-size:12.5px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+</style></head><body><div class="wrap">
+
+<h1>2028 Resolution Board</h1>
+<p class="sub1">Three rosters into one. Settle the disagreements, respect the roster limit,
+record why — then export the canonical roster.</p>
+
+<div class="how"><b>Suggested order</b>
+<ol>
+<li>Vote the philosophy question first: competitive in 2028, or built for 2031? It resolves several of these at once.</li>
+<li>Leave the agreed picks alone. They're collapsed at the bottom.</li>
+<li>Work the red three-way splits and the amber majorities. Watch the positional readout as you toggle.</li>
+<li>Cut down to the roster limit in the table at the bottom.</li>
+<li>Write one line per argument. That's the part you can't reconstruct later.</li>
+</ol></div>
+
+<div class="bar">
+  <div class="statline">
+    <div class="stat" id="s-count"><b>0</b><span>selected</span></div>
+    <div class="stat" id="s-value"><b>0</b><span>total value</span></div>
+    <div class="stat" id="s-age"><b>0</b><span>avg age</span></div>
+    <div class="stat" id="s-gfc"><b>0/0/0</b><span>G / F / C</span></div>
+    <div class="stat" id="s-star"><b>0</b><span>stars</span></div>
+    <div class="stat" id="s-young"><b>0</b><span>aged 25 or under</span></div>
+    <div class="stat" id="s-old"><b>0</b><span>aged 30+</span></div>
+    <div class="btns">
+      <button id="majority">Reset to majority</button>
+      <button id="best">Highest value</button>
+      <button id="youngest">Youngest</button>
+      <button id="exp" class="go">Export canonical</button>
+    </div>
+  </div>
+  <div class="flags" id="flags"></div>
+</div>
+
+<div id="decisions"></div>
+
+<h2>Roster — cut to the limit</h2>
+<div class="rosterwrap">
+  <p class="small">Maximum <b id="rmax"></b> players: <b id="rgtd"></b> guaranteed plus 2
+  development spots that don't count against the cap. Click <b>Cut</b> to drop a player.
+  Anyone cut is excluded from the export and re-enters free agency.</p>
+  <table id="roster"><thead><tr><th>From</th><th>Player</th><th>Pos</th><th>Age</th>
+    <th>Tier</th><th>Value</th><th>Conf</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+
+<dialog id="dlg"><h3>Canonical roster — paste this back to Claude</h3>
+<p class="small" id="dmsg"></p>
+<textarea id="dtext" spellcheck="false"></textarea>
+<div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+<button id="dcopy">Copy</button><button id="dok" class="primary">Done</button></div></dialog>
+
+<footer>Built from the 2028 session export. Value = tier weight x age curve x probability
+the player is on a 2028 roster — it rewards young certainty, so read it next to the tier
+and age columns rather than on its own. Nothing saves automatically; export before closing.
+<br><br>Player data current to 2 August 2026. The WNBA has published no rules for this
+expansion draft — protection counts and format are assumptions based on the 2026 precedent.
+Not affiliated with the WNBA. Team and player names are used descriptively.</footer>
+</div>
+<script>
+const CTX = {"year": 2028, "expansion": "Cleveland", "people": ["Julia", "Erin", "Andrew"], "decisions": [{"team": "Houston", "status": "split", "options": [{"name": "Awak Kuier", "votes": 1, "who": ["Julia"], "pos": "F", "age": 27, "tier": "ROTATION", "value": 32.7, "final": 0.82, "conf": "High", "note": "Left Dallas in free agency. Signed by Houston (rebuilding, 3 roster spots open) \u2014 youth fit, rotation tier."}, {"name": "Leila Lacan", "votes": 1, "who": ["Erin"], "pos": "G", "age": 24, "tier": "STARTER", "value": 77.4, "final": 0.99, "conf": "Medium", "note": "Pick number unverified"}, {"name": "Saniya Rivers", "votes": 1, "who": ["Andrew"], "pos": "G", "age": 25, "tier": "STARTER", "value": 77.4, "final": 0.99, "conf": "Medium", "note": "Pick number unverified"}], "default": "Awak Kuier", "exposed": 6}, {"team": "Minnesota", "status": "split", "options": [{"name": "Megan Gustafson", "votes": 1, "who": ["Julia"], "pos": "C", "age": 32, "tier": "ROTATION", "value": 24.9, "final": 0.82, "conf": "Low", "note": "Left Portland in free agency. Signed by Minnesota (contender, 2 roster spots open) \u2014 veteran fit, rotation tier."}, {"name": "Dana Evans", "votes": 1, "who": ["Erin"], "pos": "G", "age": 30, "tier": "ROTATION", "value": 29.6, "final": 0.82, "conf": "Low", "note": "Left Las Vegas in free agency. Signed by Minnesota (contender, 4 roster spots open) \u2014 veteran fit, rotation tier."}, {"name": "Anastasiia Olairi Kosu", "votes": 1, "who": ["Andrew"], "pos": "F", "age": 23, "tier": "ROTATION", "value": 43.3, "final": 0.99, "conf": "Low", "note": "Expiry inferred"}], "default": "Megan Gustafson", "exposed": 6}, {"team": "Chicago", "status": "majority", "options": [{"name": "Khamil Pierre", "votes": 2, "who": ["Julia", "Andrew"], "pos": "PF", "age": 23, "tier": "ROTATION", "value": 43.3, "final": 0.99, "conf": "Medium", "note": "PROJECTED DRAFTEE. NC State, 2027 draft, pick 9. Acquired from Atlanta. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA s"}, {"name": "Jacy Sheldon", "votes": 1, "who": ["Erin"], "pos": "G", "age": 28, "tier": "STARTER", "value": 50.0, "final": 0.7, "conf": "High", "note": "Acquired from WAS Apr 2026"}], "default": "Khamil Pierre", "exposed": 6}, {"team": "Indiana", "status": "majority", "options": [{"name": "Raven Johnson", "votes": 2, "who": ["Julia", "Erin"], "pos": "G", "age": 25, "tier": "ROTATION", "value": 43.3, "final": 0.99, "conf": "Medium", "note": "Expiry likely but unverified"}, {"name": "Lexie Hull", "votes": 1, "who": ["Andrew"], "pos": "G", "age": 29, "tier": "STARTER", "value": 50.0, "final": 0.7, "conf": "High", "note": ""}], "default": "Raven Johnson", "exposed": 6}, {"team": "Las Vegas", "status": "majority", "options": [{"name": "Natasha Cloud", "votes": 2, "who": ["Julia", "Erin"], "pos": "G", "age": 36, "tier": "STARTER", "value": 22.3, "final": 0.82, "conf": "High", "note": "Left Chicago in free agency. Signed by Las Vegas (contender, 5 roster spots open) \u2014 veteran fit, starter tier."}, {"name": "NaLyssa Smith", "votes": 1, "who": ["Andrew"], "pos": "F", "age": 28, "tier": "STARTER", "value": 35.0, "final": 0.49, "conf": "Low", "note": "Contract unresolved"}], "default": "Natasha Cloud", "exposed": 4}, {"team": "Los Angeles", "status": "majority", "options": [{"name": "S'Mya Nichols", "votes": 2, "who": ["Julia", "Andrew"], "pos": "PG/SG", "age": 23, "tier": "STARTER", "value": 77.4, "final": 0.99, "conf": "Medium", "note": "PROJECTED DRAFTEE. Kansas, 2027 draft, pick 4. Acquired from Phoenix. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA sca"}, {"name": "Monique Akoa Makani", "votes": 1, "who": ["Erin"], "pos": "G", "age": 27, "tier": "STARTER", "value": 50.0, "final": 0.7, "conf": "High", "note": "TRADED Aug 1-2 2026: Phoenix -> Los Angeles in the Kelsey Plum deal. 9.7ppg on 43.6% from three"}], "default": "S'Mya Nichols", "exposed": 6}, {"team": "Portland", "status": "majority", "options": [{"name": "Sarah Ashlee Barker", "votes": 2, "who": ["Erin", "Andrew"], "pos": "G", "age": 26, "tier": "STARTER", "value": 70.4, "final": 0.9, "conf": "Medium", "note": "Season-ending ACL, July 2026."}, {"name": "Li Yueru", "votes": 1, "who": ["Julia"], "pos": "C", "age": 29, "tier": "ROTATION", "value": 32.7, "final": 0.82, "conf": "High", "note": "Left Dallas in free agency. Signed by Portland (rebuilding, 3 roster spots open) \u2014 veteran fit, rotation tier."}], "default": "Sarah Ashlee Barker", "exposed": 5}, {"team": "Seattle", "status": "majority", "options": [{"name": "Ezi Magbegor", "votes": 2, "who": ["Erin", "Andrew"], "pos": "F/C", "age": 29, "tier": "STAR", "value": 104.0, "final": 0.99, "conf": "High", "note": "Core offer declined; 3yr/$3.75M instead. Right foot 6-8 wks"}, {"name": "Natisha Hiedeman", "votes": 1, "who": ["Julia"], "pos": "G", "age": 31, "tier": "STARTER", "value": 43.9, "final": 0.679, "conf": "Medium", "note": ""}], "default": "Ezi Magbegor", "exposed": 6}, {"team": "Toronto", "status": "majority", "options": [{"name": "Aneesah Morrow", "votes": 2, "who": ["Julia", "Erin"], "pos": "F", "age": 25, "tier": "STARTER", "value": 77.4, "final": 0.99, "conf": "High", "note": "TRADED July 31 2026: Connecticut/Houston -> Toronto for the rights to Maria Kliundikova + TOR 2028 2nd. 11.6pts/8.9reb in 20 games. Pick number of her"}, {"name": "Clara Strack", "votes": 1, "who": ["Andrew"], "pos": "C", "age": 23, "tier": "STARTER", "value": 77.4, "final": 0.99, "conf": "Medium", "note": "PROJECTED DRAFTEE. Kentucky, 2027 draft, pick 7. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. Be"}], "default": "Aneesah Morrow", "exposed": 7}, {"team": "Atlanta", "status": "agreed", "options": [{"name": "Madina Okot", "votes": 3, "who": ["Julia", "Erin", "Andrew"], "pos": "C", "age": 24, "tier": "ROTATION", "value": 43.3, "final": 0.99, "conf": "High", "note": "EXPOSED PRIZE \u2014 signed thru 2029, age 25"}], "default": "Madina Okot", "exposed": 7}, {"team": "Dallas", "status": "agreed", "options": [{"name": "Arike Ogunbowale", "votes": 3, "who": ["Julia", "Erin", "Andrew"], "pos": "G", "age": 31, "tier": "STAR", "value": 84.1, "final": 0.885, "conf": "High", "note": "Cored, signed BELOW supermax 2yr/$2.44M"}], "default": "Arike Ogunbowale", "exposed": 6}, {"team": "Golden State", "status": "agreed", "options": [{"name": "Janelle Salaun", "votes": 3, "who": ["Julia", "Erin", "Andrew"], "pos": "F", "age": 27, "tier": "STARTER", "value": 50.0, "final": 0.7, "conf": "High", "note": ""}], "default": "Janelle Salaun", "exposed": 7}, {"team": "New York", "status": "agreed", "options": [{"name": "Satou Sabally", "votes": 3, "who": ["Julia", "Erin", "Andrew"], "pos": "F", "age": 30, "tier": "STAR", "value": 65.4, "final": 0.688, "conf": "High", "note": "Signed with NY Apr 16 2026 \u2014 NOT Phoenix"}], "default": "Satou Sabally", "exposed": 5}, {"team": "Phoenix", "status": "agreed", "options": [{"name": "Betnijah Laney-Hamilton", "votes": 3, "who": ["Julia", "Erin", "Andrew"], "pos": "G/F", "age": 35, "tier": "STARTER", "value": 33.5, "final": 0.82, "conf": "High", "note": "Left New York in free agency. Signed by Phoenix (middle, 8 roster spots open) \u2014 veteran fit, starter tier."}], "default": "Betnijah Laney-Hamilton", "exposed": 3}, {"team": "Washington", "status": "agreed", "options": [{"name": "Talaysia Cooper", "votes": 3, "who": ["Julia", "Erin", "Andrew"], "pos": "SG", "age": 23, "tier": "STARTER", "value": 77.4, "final": 0.99, "conf": "Medium", "note": "PROJECTED DRAFTEE. Ole Miss, 2027 draft, pick 8. Rookie scale assumed 4 years, running through 2030 \u2014 UNVERIFIED, the new CBA scale is unpublished. At"}], "default": "Talaysia Cooper", "exposed": 5}], "rosterMax": 14, "rosterGtd": 12, "protections": {"Atlanta": ["Rhyne Howard", "Allisha Gray", "Angel Reese", "Naz Hillmon", "Jordin Canada"], "Chicago": ["Rickea Jackson", "Madison Booker", "Skylar Diggins", "Kamilla Cardoso", "Gabriela Jaquez"], "Houston": ["Hannah Hidalgo", "Aaliyah Edwards", "Rae Burrell", "Charlisse Leger-Walker", "Olivia Nelson-Ododa"], "Dallas": ["Azzi Fudd", "Paige Bueckers", "Audi Crooks", "Jessica Shepard", "Tessa Johnson"], "Golden State": ["Veronica Burton", "Gabby Williams", "Tiffany Hayes", "Marine Johannes", "Kennedy Burke"], "Indiana": ["Caitlin Clark", "Aliyah Boston", "Kelsey Mitchell", "Kaitlyn Chen", "Monique Billings"], "Las Vegas": ["A'ja Wilson", "Kelsey Plum", "Jackie Young", "Jewell Loyd", "Chelsea Gray"], "Los Angeles": ["Mikaylah Williams", "Dearica Hamby", "Cameron Brink", "Erica Wheeler", "Ariel Atkins"], "Minnesota": ["Olivia Miles", "Napheesa Collier", "Kayla McBride", "Natasha Howard", "Courtney Williams"], "New York": ["Sabrina Ionescu", "Breanna Stewart", "Jonquel Jones", "Leonie Fiebich", "DiJonai Carrington"], "Phoenix": ["Kahleah Copper", "Nneka Ogwumike", "Alyssa Thomas", "Maddy Siegrist", "Marta Suarez"], "Seattle": ["JuJu Watkins", "Dominique Malonga", "Flaujae Johnson", "Awa Fam", "Dorka Juhasz"], "Washington": ["Sonia Citron", "Shakira Austin", "Kiki Iriafen", "Lauren Betts", "Georgia Amoore"], "Toronto": ["Marina Mabrey", "Brittney Sykes", "Kiki Rice", "Nyara Sabally", "Isabelle Harrison"], "Portland": ["Serah Williams", "Bridget Carleton", "MiLaysia Fulwiley", "Carla Leite", "Pauline Astier"]}, "assign": {"Atlanta": "Julia", "Chicago": "Erin", "Houston": "Andrew", "Dallas": "Julia", "Golden State": "Erin", "Indiana": "Andrew", "Las Vegas": "Julia", "Los Angeles": "Erin", "Minnesota": "Andrew", "New York": "Julia", "Phoenix": "Erin", "Seattle": "Andrew", "Washington": "Julia", "Toronto": "Erin", "Portland": "Andrew"}, "allDrafts": {"Julia": {"Atlanta": "Madina Okot", "Chicago": "Khamil Pierre", "Houston": "Awak Kuier", "Dallas": "Arike Ogunbowale", "Golden State": "Janelle Salaun", "Indiana": "Raven Johnson", "Las Vegas": "Natasha Cloud", "Los Angeles": "S'Mya Nichols", "Minnesota": "Megan Gustafson", "New York": "Satou Sabally", "Phoenix": "Betnijah Laney-Hamilton", "Seattle": "Natisha Hiedeman", "Washington": "Talaysia Cooper", "Toronto": "Aneesah Morrow", "Portland": "Li Yueru"}, "Erin": {"Atlanta": "Madina Okot", "Chicago": "Jacy Sheldon", "Houston": "Leila Lacan", "Dallas": "Arike Ogunbowale", "Golden State": "Janelle Salaun", "Indiana": "Raven Johnson", "Las Vegas": "Natasha Cloud", "Los Angeles": "Monique Akoa Makani", "Minnesota": "Dana Evans", "New York": "Satou Sabally", "Phoenix": "Betnijah Laney-Hamilton", "Seattle": "Ezi Magbegor", "Toronto": "Aneesah Morrow", "Washington": "Talaysia Cooper", "Portland": "Sarah Ashlee Barker"}, "Andrew": {"Atlanta": "Madina Okot", "Chicago": "Khamil Pierre", "Houston": "Saniya Rivers", "Dallas": "Arike Ogunbowale", "Golden State": "Janelle Salaun", "Indiana": "Lexie Hull", "Las Vegas": "NaLyssa Smith", "Los Angeles": "S'Mya Nichols", "Minnesota": "Anastasiia Olairi Kosu", "New York": "Satou Sabally", "Phoenix": "Betnijah Laney-Hamilton", "Seattle": "Ezi Magbegor", "Washington": "Talaysia Cooper", "Toronto": "Clara Strack", "Portland": "Sarah Ashlee Barker"}}};
+const {year, expansion, people, decisions, rosterMax, rosterGtd, protections, assign, allDrafts} = CTX;
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sel = {};      // team -> player name
+const notes = {};    // team -> text
+const cuts = new Set();
+decisions.forEach(d => { if (d.default) sel[d.team] = d.default; });
+
+const OPT = {};
+decisions.forEach(d => d.options.forEach(o => OPT[d.team + '|' + o.name] = o));
+const chosen = () => decisions.filter(d => sel[d.team]).map(d => OPT[d.team+'|'+sel[d.team]]);
+
+function grp(pos){
+  const p = String(pos||'');
+  if (p.startsWith('C')) return 'C';
+  if (p.startsWith('PG')||p.startsWith('SG')||p.startsWith('G')) return 'G';
+  return 'F';
+}
+function live(){
+  return decisions.filter(d => sel[d.team] && !cuts.has(sel[d.team]))
+                  .map(d => OPT[d.team+'|'+sel[d.team]]);
+}
+
+function stats(){
+  const ps = live();
+  const g = {G:0,F:0,C:0}; let val=0, age=0, star=0, young=0, old=0;
+  ps.forEach(p => { g[grp(p.pos)]++; val+=p.value; age+=p.age;
+    if (p.tier==='STAR') star++; if (p.age<=25) young++; if (p.age>=30) old++; });
+  return {n:ps.length, val, age: ps.length?age/ps.length:0, ...g, star, young, old};
+}
+
+function renderStats(){
+  const s = stats();
+  const set = (id, v, cls) => {
+    const el = document.getElementById(id);
+    el.querySelector('b').textContent = v;
+    el.className = 'stat' + (cls?' '+cls:'');
+  };
+  set('s-count', `${s.n}/${rosterMax}`, s.n>rosterMax?'bad':(s.n===rosterMax?'good':''));
+  set('s-value', s.val.toFixed(0));
+  set('s-age', s.age.toFixed(1));
+  set('s-gfc', `${s.G}/${s.F}/${s.C}`, s.C<2?'warn':'');
+  set('s-star', s.star, s.star>=3?'good':'');
+  set('s-young', s.young);
+  set('s-old', s.old, s.old>=6?'warn':'');
+
+  const f = [];
+  if (s.n > rosterMax)
+    f.push(['err', `${s.n} players selected but the maximum is ${rosterMax}. Cut ${s.n-rosterMax} in the table below.`]);
+  else if (s.n === rosterMax)
+    f.push(['ok', `At the ${rosterMax}-player limit — ${rosterGtd} guaranteed plus 2 development spots.`]);
+  if (s.C === 0) f.push(['err', 'No true centre on the roster.']);
+  else if (s.C === 1) f.push(['warn', 'Only one true centre. If she sits or gets hurt you have no five.']);
+  const guards = live().filter(p => grp(p.pos)==='G');
+  if (guards.length < 3) f.push(['warn', 'Thin at guard — fewer than three.']);
+  if (s.old >= 6) f.push(['warn', `${s.old} players will be 30 or older. That is an old roster for an expansion team.`]);
+  if (s.star === 0) f.push(['warn', 'No stars selected.']);
+  const unres = decisions.filter(d => !sel[d.team]).length;
+  if (unres) f.push(['err', `${unres} team(s) still have no selection.`]);
+  const nonotes = decisions.filter(d => d.status !== 'agreed' && !(notes[d.team]||'').trim()).length;
+  if (!nonotes && decisions.some(d => d.status!=='agreed'))
+    f.push(['ok', 'Every contested pick has a note. That is your article.']);
+  else if (nonotes)
+    f.push(['warn', `${nonotes} contested pick(s) have no note yet — write down the argument while you remember it.`]);
+  document.getElementById('flags').innerHTML =
+    f.map(([c,t]) => `<div class="flag ${c}">${esc(t)}</div>`).join('');
+}
+
+function optHTML(team, o){
+  const on = sel[team] === o.name;
+  return `<div class="opt ${on?'on':''}" data-t="${esc(team)}" data-n="${esc(o.name)}">
+    <div class="radio"></div>
+    <div style="flex:1">
+      <div class="oname">${esc(o.name)}
+        <span class="tier t${esc(o.tier)}">${esc(o.tier)}</span>
+        <span class="pill conf-${esc(o.conf)}">${esc(o.conf)}</span></div>
+      <div class="ometa">${esc(o.pos)} · age ${o.age} · value ${o.value.toFixed(0)} ·
+        ${Math.round(o.final*100)}% on a roster${o.note?' · '+esc(o.note):''}</div>
+    </div>
+    <div class="ovotes"><b>${o.votes}</b><span>${o.who.map(esc).join(', ')}</span></div>
+  </div>`;
+}
+
+function renderDecisions(){
+  document.getElementById('decisions').innerHTML = `
+    <h2>Open decisions</h2>` +
+    decisions.filter(d=>d.status!=='agreed').map(cardHTML).join('') + `
+    <h2>Agreed — all three of you picked the same player</h2>` +
+    decisions.filter(d=>d.status==='agreed').map(cardHTML).join('');
+  renderStats(); renderRoster();
+}
+function cardHTML(d){
+  const label = {split:'THREE-WAY SPLIT', majority:'MAJORITY', agreed:'AGREED'}[d.status];
+  return `<section class="card ${d.status}">
+    <header><div><h3>${esc(d.team)}</h3>
+      <div class="small">${d.exposed} exposed · protected by ${esc(assign[d.team]||'—')}</div></div>
+      <span class="badge b-${d.status}">${label}</span></header>
+    <div class="opts">${d.options.map(o=>optHTML(d.team,o)).join('')}</div>
+    ${d.status!=='agreed'
+      ? `<textarea data-note="${esc(d.team)}" placeholder="Why did you land here? Who argued the other way?">${esc(notes[d.team]||'')}</textarea>`
+      : ''}
+  </section>`;
+}
+
+function renderRoster(){
+  document.getElementById('rmax').textContent = rosterMax;
+  document.getElementById('rgtd').textContent = rosterGtd;
+  const rows = decisions.filter(d=>sel[d.team])
+    .map(d => ({team:d.team, p:OPT[d.team+'|'+sel[d.team]]}))
+    .sort((a,b)=> b.p.value - a.p.value);
+  document.querySelector('#roster tbody').innerHTML = rows.map(({team,p}) => {
+    const cut = cuts.has(p.name);
+    return `<tr class="${cut?'cut':''}">
+      <td class="small">${esc(team)}</td>
+      <td><b>${esc(p.name)}</b></td><td>${esc(p.pos)}</td><td>${p.age}</td>
+      <td><span class="tier t${esc(p.tier)}">${esc(p.tier)}</span></td>
+      <td>${p.value.toFixed(0)}</td>
+      <td><span class="pill conf-${esc(p.conf)}">${esc(p.conf)}</span></td>
+      <td><button data-cut="${esc(p.name)}">${cut?'Restore':'Cut'}</button></td></tr>`;
+  }).join('');
+}
+
+document.body.addEventListener('click', e => {
+  const o = e.target.closest('.opt');
+  if (o){ sel[o.dataset.t] = o.dataset.n; renderDecisions(); return; }
+  const c = e.target.closest('[data-cut]');
+  if (c){ const n=c.dataset.cut; cuts.has(n)?cuts.delete(n):cuts.add(n); renderDecisions(); return; }
+  const h = e.target.closest('.card header');
+  if (h){ const opts=h.parentElement.querySelector('.opts'); if(opts) opts.classList.toggle('hide'); }
+});
+document.body.addEventListener('input', e => {
+  const t = e.target.closest('[data-note]');
+  if (t){ notes[t.dataset.note] = t.value; renderStats(); }
+});
+
+document.getElementById('majority').onclick = () => {
+  decisions.forEach(d => { if (d.default) sel[d.team] = d.default; });
+  cuts.clear(); renderDecisions();
+};
+document.getElementById('best').onclick = () => {
+  decisions.forEach(d => {
+    if (!d.options.length) return;
+    sel[d.team] = [...d.options].sort((a,b)=>b.value-a.value)[0].name;
+  });
+  renderDecisions();
+};
+document.getElementById('youngest').onclick = () => {
+  decisions.forEach(d => {
+    if (!d.options.length) return;
+    sel[d.team] = [...d.options].sort((a,b)=>a.age-b.age || b.value-a.value)[0].name;
+  });
+  renderDecisions();
+};
+
+const dlg = document.getElementById('dlg');
+document.getElementById('exp').onclick = () => {
+  const selections = {};
+  decisions.forEach(d => { if (sel[d.team] && !cuts.has(sel[d.team])) selections[d.team] = sel[d.team]; });
+  const out = {kind:'results', draft:year, expansion, canonical:'Resolved',
+               protections, selections, pufa:null,
+               resolution:{notes, cuts:[...cuts], chosen:sel},
+               allDrafts, people, assign};
+  const s = stats();
+  document.getElementById('dmsg').textContent =
+    `${s.n} players, total value ${s.val.toFixed(0)}, average age ${s.age.toFixed(1)}, ` +
+    `${s.G}/${s.F}/${s.C} guards/forwards/centres` +
+    (cuts.size?`. ${cuts.size} cut: ${[...cuts].join(', ')}.`:'.');
+  document.getElementById('dtext').value = 'RESULTS ' + year + '\n' + JSON.stringify(out, null, 1);
+  dlg.showModal();
+};
+document.getElementById('dcopy').onclick = () => {
+  const ta=document.getElementById('dtext'); ta.select(); document.execCommand('copy');
+  const b=document.getElementById('dcopy'); b.textContent='Copied';
+  setTimeout(()=>b.textContent='Copy',1400);
+};
+document.getElementById('dok').onclick = () => dlg.close();
+
+renderDecisions();
+</script>
+<!-- Cloudflare Web Analytics — cookieless, no fingerprinting, no consent banner needed.
+     Set the token with: python3 set_analytics.py <your-token> -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "CLOUDFLARE_TOKEN_HERE"}'></script>
+</body></html>
