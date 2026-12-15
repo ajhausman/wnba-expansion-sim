@@ -3,7 +3,8 @@
 Cleveland 2028 · Detroit 2029 · Philadelphia 2030
 
 Run the expansion drafts yourself: protect five players per team, draft a roster, compare with
-friends. Static HTML, no backend, no tracking.
+friends. Static HTML, no backend, no cookies. A cookie-free visitor counter counts page views
+(see Privacy below).
 
 **Live:** https://ajhausman.github.io/wnba-expansion-sim/
 **Player data current to:** 15 December 2026 (2027 draft order, contracts checked against team cap sheets)
@@ -99,6 +100,12 @@ browser and it works.
 4. **Draft.** Each person builds their own roster from the same exposed pool.
 5. **Compare.** Side by side, with consensus and solo picks flagged. Pick one as canonical.
 6. **Export.** Nothing saves automatically.
+
+## Privacy
+
+Each page loads Cloudflare Web Analytics, a visitor counter. It counts page views and rough
+location (country). It sets no cookies, doesn't fingerprint your browser, and doesn't follow you
+to other sites. Your protections and drafts stay in your browser and are never sent anywhere.
 
 ## Legal
 
