@@ -263,7 +263,7 @@ next draft.</div>
 <p class="meta" id="dmsg"></p>
 <textarea id="dtext" spellcheck="false"></textarea>
 <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
-<button id="dcopy">Copy</button><button id="dok" class="primary">Done</button></div></dialog>
+<button id="dlink" class="hide">Copy link</button><button id="dcopy">Copy</button><button id="dok" class="primary">Done</button></div></dialog>
 
 <footer>Generated from <code>detroit-2029-expansion-draft.xlsx</code>. Value = tier weight x age
 curve x probability the player is on a 2029 roster. Nothing saves automatically - export
@@ -828,8 +828,34 @@ function openDlg(mode, title, msg, text){
     (mode==='import'?'Paste a code - a teammate\'s protections, or a saved session. Protections merge; they do not overwrite teams you already did.':'');
   document.getElementById('dtext').value = text || '';
   dlg.dataset.mode = mode;
+  dlg.dataset.link = '';
+  document.getElementById('dlink').classList.add('hide');
   dlg.showModal();
 }
+/* ===== shareable links: the export code rides in the page link after #p= ===== */
+function toLink(obj){
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+  const b64 = btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.href.split('#')[0] + '#p=' + b64;
+}
+function fromLink(hash){
+  let b64 = hash.slice(3).replace(/-/g,'+').replace(/_/g,'/');
+  while (b64.length % 4) b64 += '=';
+  const bin = atob(b64);
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+}
+document.getElementById('dlink').onclick = () => {
+  const url = dlg.dataset.link, b = document.getElementById('dlink');
+  const done = () => { b.textContent = 'Link copied'; setTimeout(()=>b.textContent='Copy link',1400); };
+  const fallback = () => {
+    const ta = document.getElementById('dtext'); ta.value = url; ta.select(); document.execCommand('copy');
+    document.getElementById('dmsg').textContent = 'Here is the link. Send it to your group; opening it loads these protections.';
+    done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+  else fallback();
+};
 document.getElementById('imp').onclick = () => openDlg('import');
 document.getElementById('exp').onclick = () => {
   const mine = myTeams().filter(t => S.assign[t] === S.me);
@@ -842,6 +868,8 @@ document.getElementById('exp').onclick = () => {
     bad.length ? `Heads up: ${bad.length} team(s) not at ${PROT} - ${bad.join(', ')}.`
                : `${scope.length} team(s) exported.`,
     'PROTECTIONS ' + YEAR + '\n' + JSON.stringify(out, null, 1));
+  dlg.dataset.link = toLink(out);
+  document.getElementById('dlink').classList.remove('hide');
 };
 document.getElementById('expresults').onclick = () => {
   const people = S.people.filter(n => Object.keys(S.drafts[n]||{}).length);
@@ -913,6 +941,15 @@ const ft = document.getElementById('fteam');
 ft.innerHTML = '<option value="">All teams</option>' + TEAMS.map(t=>`<option>${esc(t)}</option>`).join('');
 renderPeople();
 setPhase('setup');
+if (location.hash.startsWith('#p=')){
+  let text = null;
+  try { text = fromLink(location.hash); } catch(err){ alert('That link looks broken or cut off, so nothing was loaded.'); }
+  history.replaceState(null, '', location.href.split('#')[0]);
+  if (text){
+    openDlg('import', 'Shared protections', 'Loading the protections from the link you opened.', 'PROTECTIONS ' + YEAR + '\n' + text);
+    document.getElementById('dok').click();
+  }
+}
 </script>
 <!-- Cloudflare Web Analytics - cookieless, no fingerprinting, no consent banner needed.
      Set the token with: python3 set_analytics.py <your-token> -->
