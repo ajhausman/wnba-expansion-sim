@@ -1,0 +1,24 @@
+"""Regenerate protection boards from the model, using the shipped HTML as the template.
+Usage: python3 -I gen_boards.py <template_repo_dir> <out_dir>"""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import model
+src, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True)
+dec = json.JSONDecoder()
+def swap(html, name, value):
+    m = re.search(r"\b" + name + r"\s*=\s*", html); start = m.end()
+    _, end = dec.raw_decode(html, start)
+    return html[:start] + json.dumps(value) + html[end:]
+for Y in (2028, 2029, 2030):
+    html = open(os.path.join(src, f"protection-board-{Y}.html")).read()
+    data = model.build(Y)
+    placeholders = [model.EXPANSION[y] for y in model.EXPANSION
+                    if y < Y and not os.path.exists(os.path.join(model.HERE, "drafts", f"{y}.json"))]
+    for t in placeholders: data.setdefault(t, [])
+    html = swap(html, "DATA", data)
+    html = swap(html, "EMPTY", placeholders)
+    notes_path = os.path.join(model.HERE, "notes", f"{Y}.json")
+    if os.path.exists(notes_path):
+        html = swap(html, "NOTES", json.load(open(notes_path)))
+    open(os.path.join(out, f"protection-board-{Y}.html"), "w").write(html)
+    print(Y, sum(len(v) for v in data.values()), "players,", "placeholders:", placeholders)

@@ -1,0 +1,803 @@
+{
+ "_note": "Confirmed changes after the 2 Aug 2026 data date. Applied only when build(refresh=True). Each item has a source. Contract, birth-year and rights fixes from research/contract_checks.csv (2026-12-15).",
+ "draft_2027_owner_by_pick": {
+  "_source": "https://www.wnba.com/news/2027-draft-lottery-results (lottery 2026-11-15)",
+  "1": "Toronto",
+  "2": "Houston",
+  "3": "Washington",
+  "4": "Seattle",
+  "5": "Portland",
+  "6": "Los Angeles",
+  "7": "Los Angeles",
+  "8": "New York",
+  "9": "Dallas",
+  "10": "Indiana",
+  "11": "Chicago",
+  "12": "Chicago",
+  "13": "Dallas",
+  "14": "Golden State",
+  "15": "Minnesota"
+ },
+ "players": {
+  "Nneka Ogwumike": {
+   "retired_after": 2026,
+   "_source": "https://www.wnba.com/news/nneka-ogwumike-announces-wnba-retirement (2026-08-19)",
+   "rights_after": "UFA"
+  },
+  "Betnijah Laney-Hamilton": {
+   "team_2026_08_02": "Washington",
+   "_source": "waived by NY 2026-08-06, claimed by WAS 2026-08-08, basketball-reference 2026 transactions",
+   "rights_after": "UFA",
+   "tier": "ROTATION",
+   "_tier_reason": "16.2 mpg, PER 8.0"
+  },
+  "DeWanna Bonner": {
+   "team_2026_08_02": "Atlanta",
+   "_source": "bought out by PHX, signed ATL rest-of-season 2026-08-27, ESPN transactions"
+  },
+  "Sonia Citron": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Georgia Amoore": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Kiki Iriafen": {
+   "birth_year": 2003,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/",
+   "tier": "STAR",
+   "_tier_reason": "All-Star, WS 4.9"
+  },
+  "Lauren Betts": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Angela Dugalic": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/",
+   "tier": "FRINGE",
+   "_tier_reason": "Rookie, 8.7 mpg, PER 10.9"
+  },
+  "Cotie McMahon": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Alicia Florez": {
+   "thru_year": 2027,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Cassandre Prosper": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Darianna Littlepage-Buggs": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Lucy Olsen": {
+   "thru_year": 2028,
+   "thru_confirmed": true,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Raegan Beers": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/connecticut-sun-11eaecc7-3562-4a0a-b611-2362f5011b0b/"
+  },
+  "Rori Harmon": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Brittney Sykes": {
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Marina Mabrey": {
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Aneesah Morrow": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/",
+   "tier": "ROTATION",
+   "_tier_reason": "10 starts in 27 games"
+  },
+  "Julie Allemand": {
+   "thru_year": 2027,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Kiki Rice": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Maria Conde": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/",
+   "tier": "ROTATION",
+   "_tier_reason": "WS -0.6"
+  },
+  "Nyara Sabally": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Isabelle Harrison": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Michaela Onyenwere": {
+   "thru_year": 2028,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/washington-mystics-11eaecc7-3568-d154-b611-2362f5011b0b/"
+  },
+  "Temi Fagbenle": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Aaliyah Nye": {
+   "thru_year": 2028,
+   "thru_confirmed": true,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/los-angeles-sparks-11eaecc7-3579-2ce8-b611-2362f5011b0b/"
+  },
+  "Mariella Fasoula": {
+   "birth_year": 1992,
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/golden-state-valkyries-11efb2ba-e2c6-f520-8806-9a93b15b3fec/"
+  },
+  "Teonni Key": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Bridget Carleton": {
+   "thru_year": 2028,
+   "thru_confirmed": true,
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Carla Leite": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Luisa Geiselsoder": {
+   "thru_year": 2028,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Sarah Ashlee Barker": {
+   "birth_year": 2001,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Emma Cechova": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/minnesota-lynx-11eaecc7-357c-772c-b611-2362f5011b0b/"
+  },
+  "Li Yueru": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/dallas-wings-11eaecc7-3583-13fc-b611-2362f5011b0b/"
+  },
+  "Pauline Astier": {
+   "birth_year": 2002,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/new-york-liberty-11eaecc7-356f-5524-b611-2362f5011b0b/",
+   "tier": "STARTER",
+   "_tier_reason": "All-Rookie, 39 starts, WS 3.5"
+  },
+  "Sania Feagin": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/",
+   "tier": "FRINGE",
+   "_tier_reason": "3 games"
+  },
+  "Serah Williams": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Frieda Buhner": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/",
+   "tier": "ROTATION",
+   "_tier_reason": "39 games, 15.5 mpg"
+  },
+  "Jordan Harrison": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "birth_year": 2004,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Kamiah Smalls": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "birth_year": 1998,
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Karlie Samuelson": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Nika Muhl": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Teja Oblak": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "birth_year": 1990,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Angel Reese": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/atlanta-dream-11eaecc7-356c-1364-b611-2362f5011b0b/"
+  },
+  "Caitlin Clark": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/indiana-fever-11eaecc7-3565-c004-b611-2362f5011b0b/"
+  },
+  "Jackie Young": {
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/"
+  },
+  "Kamilla Cardoso": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/chicago-sky-11eaecc7-355f-1c4a-b611-2362f5011b0b/"
+  },
+  "Kelsey Plum": {
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/"
+  },
+  "Olivia Miles": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/minnesota-lynx-11eaecc7-357c-772c-b611-2362f5011b0b/"
+  },
+  "Paige Bueckers": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/dallas-wings-11eaecc7-3583-13fc-b611-2362f5011b0b/"
+  },
+  "Awa Fam": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/seattle-storm-11eaecc7-3572-876c-b611-2362f5011b0b/"
+  },
+  "Flaujae Johnson": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/seattle-storm-11eaecc7-3572-876c-b611-2362f5011b0b/"
+  },
+  "Leila Lacan": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/connecticut-sun-11eaecc7-3562-4a0a-b611-2362f5011b0b/"
+  },
+  "NaLyssa Smith": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/"
+  },
+  "Natasha Cloud": {
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/chicago-sky-11eaecc7-355f-1c4a-b611-2362f5011b0b/"
+  },
+  "Saniya Rivers": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/connecticut-sun-11eaecc7-3562-4a0a-b611-2362f5011b0b/",
+   "tier": "ROTATION",
+   "_tier_reason": "WS -0.9"
+  },
+  "Aaliyah Edwards": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/connecticut-sun-11eaecc7-3562-4a0a-b611-2362f5011b0b/",
+   "tier": "STARTER",
+   "_tier_reason": "21 starts, PER 16.8"
+  },
+  "Anastasiia Olairi Kosu": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/minnesota-lynx-11eaecc7-357c-772c-b611-2362f5011b0b/"
+  },
+  "Awak Kuier": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/dallas-wings-11eaecc7-3583-13fc-b611-2362f5011b0b/"
+  },
+  "Dana Evans": {
+   "thru_year": 2027,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/"
+  },
+  "DiJonai Carrington": {
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/chicago-sky-11eaecc7-355f-1c4a-b611-2362f5011b0b/"
+  },
+  "Diamond Miller": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/connecticut-sun-11eaecc7-3562-4a0a-b611-2362f5011b0b/"
+  },
+  "Dorka Juhasz": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/minnesota-lynx-11eaecc7-357c-772c-b611-2362f5011b0b/"
+  },
+  "Emily Engstler": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Gabriela Jaquez": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/chicago-sky-11eaecc7-355f-1c4a-b611-2362f5011b0b/"
+  },
+  "Haley Jones": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/dallas-wings-11eaecc7-3583-13fc-b611-2362f5011b0b/",
+   "tier": "FRINGE",
+   "_tier_reason": "10 games, 7.9 mpg"
+  },
+  "Jordan Horston": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/seattle-storm-11eaecc7-3572-876c-b611-2362f5011b0b/"
+  },
+  "Katie Lou Samuelson": {
+   "thru_year": 2027,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/seattle-storm-11eaecc7-3572-876c-b611-2362f5011b0b/"
+  },
+  "Kia Nurse": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Kierstan Bell": {
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/"
+  },
+  "Kyara Linskens": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/"
+  },
+  "Laura Juskaite": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/toronto-tempo-11f12f9b-dc63-0fe8-a877-9a93b15b3fec/"
+  },
+  "Mackenzie Holmes": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/seattle-storm-11eaecc7-3572-876c-b611-2362f5011b0b/"
+  },
+  "Maddy Siegrist": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/dallas-wings-11eaecc7-3583-13fc-b611-2362f5011b0b/"
+  },
+  "Marine Johannes": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/new-york-liberty-11eaecc7-356f-5524-b611-2362f5011b0b/"
+  },
+  "Maya Caldwell": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/minnesota-lynx-11eaecc7-357c-772c-b611-2362f5011b0b/"
+  },
+  "Megan Gustafson": {
+   "thru_year": 2027,
+   "thru_confirmed": true,
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Myisha Hines-Allen": {
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/indiana-fever-11eaecc7-3565-c004-b611-2362f5011b0b/"
+  },
+  "Nia Coffey": {
+   "thru_year": 2027,
+   "thru_confirmed": true,
+   "_source": "https://abc7ny.com/post/wnba-free-agency-trade-tracker-2026-deals-news-moves/18862940/"
+  },
+  "Nyadiew Puoch": {
+   "thru_year": 2029,
+   "thru_confirmed": true,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+  },
+  "Rae Burrell": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/los-angeles-sparks-11eaecc7-3579-2ce8-b611-2362f5011b0b/",
+   "tier": "STARTER",
+   "_tier_reason": "35 starts, 28.8 mpg"
+  },
+  "Raquel Carrera": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/new-york-liberty-11eaecc7-356f-5524-b611-2362f5011b0b/",
+   "tier": "FRINGE",
+   "_tier_reason": "6.5 mpg"
+  },
+  "Raven Johnson": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/indiana-fever-11eaecc7-3565-c004-b611-2362f5011b0b/",
+   "tier": "FRINGE",
+   "_tier_reason": "Rookie, 10.9 mpg, PER 9.1"
+  },
+  "Sophie Cunningham": {
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/indiana-fever-11eaecc7-3565-c004-b611-2362f5011b0b/"
+  },
+  "Ta'Niya Latson": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/los-angeles-sparks-11eaecc7-3579-2ce8-b611-2362f5011b0b/",
+   "tier": "FRINGE",
+   "_tier_reason": "5.6 mpg on a development-type deal"
+  },
+  "Te-Hina Paopao": {
+   "thru_year": 2028,
+   "thru_confirmed": true,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/atlanta-dream-11eaecc7-356c-1364-b611-2362f5011b0b/"
+  },
+  "Valeriane Ayayi": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/"
+  },
+  "Zia Cooke": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/seattle-storm-11eaecc7-3572-876c-b611-2362f5011b0b/"
+  },
+  "Ashlon Jackson": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/connecticut-sun-11eaecc7-3562-4a0a-b611-2362f5011b0b/"
+  },
+  "Bree Hall": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/indiana-fever-11eaecc7-3565-c004-b611-2362f5011b0b/"
+  },
+  "Brianna Turner": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/"
+  },
+  "Chance Gray": {
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/los-angeles-sparks-11eaecc7-3579-2ce8-b611-2362f5011b0b/"
+  },
+  "Grace VanSlooten": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/indiana-fever-11eaecc7-3565-c004-b611-2362f5011b0b/"
+  },
+  "Hailey Van Lith": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/connecticut-sun-11eaecc7-3562-4a0a-b611-2362f5011b0b/"
+  },
+  "Janiah Barker": {
+   "thru_year": 2029,
+   "thru_confirmed": true,
+   "rights_after": "RFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/"
+  },
+  "Justine Pissott": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/"
+  },
+  "Kaitlyn Chen": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/golden-state-valkyries-11efb2ba-e2c6-f520-8806-9a93b15b3fec/",
+   "tier": "ROTATION",
+   "_tier_reason": "44 games, 15.3 mpg, WS 2.1"
+  },
+  "Kathryn Westbeld": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/"
+  },
+  "Liatu King": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/minnesota-lynx-11eaecc7-357c-772c-b611-2362f5011b0b/"
+  },
+  "Maddy Westbeld": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/"
+  },
+  "Marta Suarez": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/"
+  },
+  "Noemie Brochant": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/",
+   "tier": "ROTATION",
+   "_tier_reason": "33 starts but PER 9.8"
+  },
+  "Shay Ciezki": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/"
+  },
+  "Sika Kone": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/atlanta-dream-11eaecc7-356c-1364-b611-2362f5011b0b/"
+  },
+  "Stephanie Talbot": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/"
+  },
+  "Taina Mair": {
+   "rights_after": "reserved",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/seattle-storm-11eaecc7-3572-876c-b611-2362f5011b0b/"
+  },
+  "Tyasha Harris": {
+   "thru_year": 2026,
+   "thru_confirmed": true,
+   "rights_after": "UFA",
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/indiana-fever-11eaecc7-3565-c004-b611-2362f5011b0b/"
+  },
+  "Jessica Shepard": {
+   "tier": "STAR",
+   "_tier_reason": "MIP and All-Star starter, WS 7.0"
+  },
+  "Natasha Howard": {
+   "tier": "STAR",
+   "_tier_reason": "All-Star starter, PER 23.7"
+  },
+  "Courtney Williams": {
+   "tier": "STAR",
+   "_tier_reason": "All-Star, 43 starts"
+  },
+  "Kayla McBride": {
+   "tier": "STAR",
+   "_tier_reason": "WS 6.7, 44 starts; star production without the honor"
+  },
+  "Sydney Taylor": {
+   "tier": "STARTER",
+   "_tier_reason": "All-Rookie, 26 starts, 13.6 ppg"
+  },
+  "Kiah Stokes": {
+   "tier": "ROTATION",
+   "_tier_reason": "All-Defense 2nd and 43 starts, but 3.6 ppg and 35 in 2028; split the difference"
+  },
+  "Han Xu": {
+   "tier": "ROTATION",
+   "_tier_reason": "44 games, PER 18.3"
+  },
+  "Jacy Sheldon": {
+   "tier": "ROTATION",
+   "_tier_reason": "18 starts, PER 9.0"
+  },
+  "Alanna Smith": {
+   "tier": "STARTER",
+   "_tier_reason": "Down from STAR (PER 11.7, WS 1.0), not all the way to ROTATION after 18 starts"
+  },
+  "Arike Ogunbowale": {
+   "tier": "STARTER",
+   "_tier_reason": "No All-Star, WS 3.7"
+  },
+  "Juste Jocyte": {
+   "tier": "FRINGE",
+   "_tier_reason": "16 games, 8.1 mpg"
+  },
+  "Gianna Kneepkens": {
+   "tier": "FRINGE",
+   "_tier_reason": "Rookie, 10.2 mpg, PER 9.1"
+  },
+  "Chelsea Gray": {
+   "tier": "STARTER",
+   "_tier_reason": "PER 14.6, no honors, 36 in 2028"
+  },
+  "Cameron Brink": {
+   "tier": "ROTATION",
+   "_tier_reason": "1 start, 19.2 mpg"
+  },
+  "Dearica Hamby": {
+   "tier": "STARTER",
+   "_tier_reason": "No All-Star, WS 4.0"
+  },
+  "Monique Akoa Makani": {
+   "tier": "ROTATION",
+   "_tier_reason": "PER 8.7, WS -0.1"
+  },
+  "Ezi Magbegor": {
+   "tier": "STARTER",
+   "_tier_reason": "14 games and a September ACL tear; 2025 was a starter line too"
+  }
+ },
+ "signals": {
+  "_source": "research/signals_review.csv (2026-12-15). Only well-sourced changes applied; Griner, Collier, Clark pending.",
+  "Skylar Diggins": 1.0,
+  "Rebecca Allen": 1.0,
+  "Natasha Howard": 1.1
+ },
+ "draft_2027_class": {
+  "_source": "research/prospects.csv (Dec 2026 consensus of 4 mock drafts). Ruled 2026-12-15 (E: December list).",
+  "players": [
+   {
+    "pick": 1,
+    "name": "JuJu Watkins",
+    "pos": "G/W",
+    "birth_year": 2005,
+    "tier": "STAR",
+    "note": "PROJECTED DRAFTEE. USC, 2027 draft, consensus rank 1 (Dec 2026 mocks). Owner from real order. Only if she declares. NBC lists extra year (senior*), The IX says medical redshirt gives extra year. Athletic mock excludes her as not going pro. Nov 21: 'I don't know' about declaring. ACL torn Mar 2025; back and playing, 36.8 ppg in 5 games, no current injury reported. Declared status UNVERIFIED"
+   },
+   {
+    "pick": 2,
+    "name": "Madison Booker",
+    "pos": "F/W",
+    "birth_year": 2005,
+    "tier": "STAR",
+    "note": "PROJECTED DRAFTEE. Texas, 2027 draft, consensus rank 2 (Dec 2026 mocks). Owner from real order. Senior*; NBC says only if she declares"
+   },
+   {
+    "pick": 3,
+    "name": "Mikaylah Williams",
+    "pos": "G/W",
+    "birth_year": 2005,
+    "tier": "STARTER",
+    "note": "PROJECTED DRAFTEE. LSU, 2027 draft, consensus rank 3 (Dec 2026 mocks). Owner from real order. Senior*; declare status UNVERIFIED"
+   },
+   {
+    "pick": 4,
+    "name": "Hannah Hidalgo",
+    "pos": "G",
+    "birth_year": 2005,
+    "tier": "STARTER",
+    "note": "PROJECTED DRAFTEE. Notre Dame, 2027 draft, consensus rank 4 (Dec 2026 mocks). Owner from real order. Senior*; Athletic mock excludes her as not going pro; NBC notes questions about processing as pro lead guard"
+   },
+   {
+    "pick": 5,
+    "name": "Tessa Johnson",
+    "pos": "G",
+    "birth_year": 2005,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. South Carolina, 2027 draft, consensus rank 5 (Dec 2026 mocks). Owner from real order. Senior*; IX (May) listed her as 2028 draft year, newer mocks all 2027; class UNVERIFIED"
+   },
+   {
+    "pick": 6,
+    "name": "S'Mya Nichols",
+    "pos": "G/W",
+    "birth_year": 2004,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. Kansas, 2027 draft, consensus rank 6 (Dec 2026 mocks). Owner from real order. Senior*; NBC calls her a wildcard, shooting dipped"
+   },
+   {
+    "pick": 7,
+    "name": "Oluchi Okananwa",
+    "pos": "G/W",
+    "birth_year": 2004,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. Maryland, 2027 draft, consensus rank 7 (Dec 2026 mocks). Owner from real order. Senior*"
+   },
+   {
+    "pick": 8,
+    "name": "Clara Strack",
+    "pos": "C",
+    "birth_year": 2006,
+    "tier": "STARTER",
+    "note": "PROJECTED DRAFTEE. Kentucky, 2027 draft, consensus rank 8 (Dec 2026 mocks). Owner from real order. Senior season (BR); NBC/BR age 20 per BR, birth year approximate"
+   },
+   {
+    "pick": 9,
+    "name": "Chloe Kitts",
+    "pos": "F",
+    "birth_year": 2004,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. South Carolina, 2027 draft, consensus rank 9 (Dec 2026 mocks). Owner from real order. Fifth year; returned from ACL"
+   },
+   {
+    "pick": 10,
+    "name": "MiLaysia Fulwiley",
+    "pos": "G",
+    "birth_year": 2005,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. LSU, 2027 draft, consensus rank 10 (Dec 2026 mocks). Owner from real order. Senior*; arrested Nov 15 per NBC and BR, charges pending, outcome UNVERIFIED"
+   },
+   {
+    "pick": 11,
+    "name": "Ashlyn Watkins",
+    "pos": "F/C",
+    "birth_year": 2003,
+    "tier": "FRINGE",
+    "note": "PROJECTED DRAFTEE. South Carolina, 2027 draft, consensus rank 11 (Dec 2026 mocks). Owner from real order. Fifth year; ACL Jan 2025; NBC cites 2024 assault/kidnapping charges, disposition UNVERIFIED"
+   },
+   {
+    "pick": 12,
+    "name": "Sarah Cisse",
+    "pos": "F/C",
+    "birth_year": 2007,
+    "tier": "FRINGE",
+    "note": "PROJECTED DRAFTEE. BLMA (France), 2027 draft, consensus rank 12 (Dec 2026 mocks). Owner from real order. International, 19; draft-and-stash, may not report; eligibility UNVERIFIED"
+   },
+   {
+    "pick": 13,
+    "name": "Talaysia Cooper",
+    "pos": "G/W",
+    "birth_year": 2004,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. Ole Miss, 2027 draft, consensus rank 13 (Dec 2026 mocks). Owner from real order. Senior*; transferred from Tennessee"
+   },
+   {
+    "pick": 14,
+    "name": "Kymora Johnson",
+    "pos": "G",
+    "birth_year": 2005,
+    "tier": "FRINGE",
+    "note": "PROJECTED DRAFTEE. Virginia, 2027 draft, consensus rank 14 (Dec 2026 mocks). Owner from real order. Senior*"
+   },
+   {
+    "pick": 15,
+    "name": "Ainhoa Risacher",
+    "pos": "F/W",
+    "birth_year": 2007,
+    "tier": "FRINGE",
+    "note": "PROJECTED DRAFTEE. ASVEL (France), 2027 draft, consensus rank 15 (Dec 2026 mocks). Owner from real order. International, 19; stash candidate; eligibility UNVERIFIED"
+   },
+   {
+    "pick": null,
+    "name": "Khamil Pierre",
+    "pos": "PF",
+    "birth_year": 2005,
+    "tier": "ROTATION",
+    "owner": "Chicago",
+    "note": "PROJECTED DRAFTEE. NC State, 2027. Off the Dec 2026 first-round boards; kept because Cleveland took her in the 2028 session. Shown as a Chicago late pick. UNVERIFIED."
+   }
+  ]
+ },
+ "tier_pass": {
+  "_note": "Judgment pass on research/tier_review.csv, 2026-12-15. 34 applied, 8 rejected (below).",
+  "rejected": {
+   "Madina Okot": "Rookie, PER 19.2 in 9 mpg; efficient and signed thru 2029",
+   "Anastasiia Olairi Kosu": "Rookie, PER 15.9",
+   "Azzi Fudd": "No. 1 pick rookie, All-Rookie; one rookie year is not enough to drop her",
+   "Sabrina Ionescu": "31 games and a down year after years as a star",
+   "Lauren Betts": "No. 4 pick rookie, PER 16.9",
+   "NaLyssa Smith": "WS 4.5 but no honors; stays STARTER",
+   "Janelle Salaun": "Sixth Player of the Year off the bench; stays STARTER",
+   "Awak Kuier": "26 starts but 18.6 mpg; stays ROTATION"
+  }
+ }
+}

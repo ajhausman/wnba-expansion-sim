@@ -1,0 +1,146 @@
+{
+ "_note": "Recovered from the shipped boards 2026-12-15. Values marked OPEN are not settled.",
+ "draft": {
+  "protections_per_team": 5,
+  "rounds": 1,
+  "pufa_selections": 1,
+  "pufa_min_service_years": 5
+ },
+ "value": {
+  "tier_weight": {
+   "STAR": 100,
+   "STARTER": 68,
+   "ROTATION": 38,
+   "FRINGE": 14
+  },
+  "age_multiplier": [
+   [
+    26,
+    1.15
+   ],
+   [
+    29,
+    1.05
+   ],
+   [
+    31,
+    0.95
+   ],
+   [
+    33,
+    0.8
+   ],
+   [
+    35,
+    0.6
+   ],
+   [
+    99,
+    0.4
+   ]
+  ],
+  "_age_multiplier_note": "[max_age, multiplier]: first row whose max_age >= age in target year"
+ },
+ "p_roster": {
+  "resign_rate": {
+   "cored": 0.9,
+   "STAR": 0.7,
+   "STARTER": 0.7,
+   "ROTATION": 0.45,
+   "FRINGE": 0.45
+  },
+  "cycles": "max(0, target_year - thru_year)",
+  "unknown_thru_default": 2026,
+  "cap": 0.99,
+  "fa_signee_flat": 0.82,
+  "projected_draftee_flat": 0.99,
+  "age_survival": {
+   "_note": "Factor by age in target year, from 2028 board modes. HI = STAR/STARTER, LO = ROTATION/FRINGE. Ages below the first key = 1.0, above the last = 0.",
+   "HI": {
+    "29": 1.0,
+    "30": 0.97,
+    "31": 0.984,
+    "32": 0.956,
+    "33": 0.92,
+    "34": 0.89,
+    "35": 0.89,
+    "36": 0.78,
+    "37": 0.6,
+    "38": 0.38,
+    "39": 0.1,
+    "40": 0.0
+   },
+   "LO": {
+    "29": 1.0,
+    "30": 0.968,
+    "31": 0.968,
+    "32": 0.919,
+    "33": 0.884,
+    "34": 0.8,
+    "35": 0.711,
+    "36": 0.42,
+    "37": 0.42,
+    "38": 0.099,
+    "39": 0.099,
+    "40": 0.0
+   }
+  },
+  "player_signal": "See signals.json: per-player multipliers backed out of the 2028 board.",
+  "fa_signee_rule": "0.82 on the first board after signing (2028), then x tier re-signing rate per later year. Ruled 2026-12-15 (1-year deal, then tier rate).",
+  "restricted_rule": "rights_data",
+  "_restricted_rule_options": "cored_only (shipped) | rookie_deal (proxy) | rookie_deal_hi | rights_data (default: 0.90 when the cap sheet says RFA or reserved after the deal; rookie_deal proxy when unknown). OPEN item 7.",
+  "rookie_deal_max_service_at_expiry": 4,
+  "rookie_deal_max_age_at_expiry": 27,
+  "_rookie_deal_note": "Proxy until contract research lands: service at expiry <= 4, age at expiry <= 27, not a dev/camp/hardship/min deal.",
+  "resign_rate_sets": {
+   "shipped": {
+    "cored": 0.9,
+    "restricted": 0.9,
+    "STAR": 0.7,
+    "STARTER": 0.7,
+    "ROTATION": 0.45,
+    "FRINGE": 0.45
+   },
+   "history_same_team": {
+    "cored": 0.9,
+    "restricted": 0.58,
+    "STAR": 0.5,
+    "STARTER": 0.5,
+    "ROTATION": 0.16,
+    "FRINGE": 0.16,
+    "_source": "research/resign_rates.md, FA 2022-2025: RFA same team 15/26; UFA All-Star same team 6/11 ex-retirees; UFA non-All-Star 10/61. Cored kept at 0.90 (n=4 history too small; 2026 cores mostly stayed)."
+   },
+   "history_any_roster": {
+    "cored": 0.99,
+    "restricted": 0.8,
+    "STAR": 0.9,
+    "STARTER": 0.9,
+    "ROTATION": 0.7,
+    "FRINGE": 0.7,
+    "_source": "research/resign_rates.md: RFA any roster 21/26; UFA All-Star 11/11 ex-retirees; UFA non-All-Star 43/59 ex-retirees."
+   }
+  },
+  "resign_rate_set": "history_any_roster",
+  "stay_rate_set": "history_same_team",
+  "_hybrid_note": "Ruled 2026-12-15 (A: Hybrid). P column uses any-roster rates; the free-agency engine uses same-team rates to decide who leaves. Baseline test forces shipped rates."
+ },
+ "flags": {
+  "likely_cutoff": 0.4,
+  "_likely_cutoff_note": "OPEN item H: 0.40 kept pending Andrew.",
+  "suggest": "top N likely by value, N = protections_per_team"
+ },
+ "free_agency": {
+  "seed": 20261215,
+  "roster_guaranteed": 12,
+  "trajectory": "OPEN: original labels lost except via notes; recovered per team in teams.json",
+  "veteran_age": 28,
+  "fit_weight": 2.0,
+  "movable_tiers": [
+   "ROTATION",
+   "FRINGE"
+  ],
+  "_movable_note": "Ruled 2026-12-15 (F): stars, starters and cored players never move on a random draw."
+ },
+ "data_refresh": true,
+ "_data_refresh_note": "true applies updates.json (confirmed changes after 2 Aug 2026). Baseline test always runs with refresh off."
+}

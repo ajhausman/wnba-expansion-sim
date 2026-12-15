@@ -1,0 +1,41 @@
+{
+ "team_notes": {
+  "Washington": "Zero players 32+ in 2029 and nothing falls off naturally. The hardest protection call in the draft.",
+  "Seattle": "Magbegor, Malonga, Fam and Johnson are four automatics before you even reach the guards.",
+  "Atlanta": "Five stars, five slots - and no 2027 or 2028 first-rounder to replace whoever you lose.",
+  "Phoenix": "The oldest roster in the league. You may not have five players worth protecting.",
+  "Golden State": "Nobody signed past 2028. Almost every call here is a coin flip.",
+  "Indiana": "Clark and Boston are automatic. The question is whether the veteran guards deserve the rest.",
+  "Las Vegas": "Seven of twelve are 32+ in 2029. The championship core is aging out on cue.",
+  "Minnesota": "Olivia Miles is the lock. Behind her it gets old and thin fast.",
+  "New York": "Four stars signed through 2027-28. Whoever is sixth-best gets exposed by arithmetic.",
+  "Dallas": "Bueckers and Fudd anchor it. Two 2027 first-rounders give you replacement options.",
+  "Houston": "Very young roster two years into the move. Real depth means real exposure.",
+  "Chicago": "Five players 32+, but two 2027 first-rounders arriving.",
+  "Los Angeles": "Built to win now with the oldest supporting cast in the league.",
+  "Toronto": "Built to win in 2026. Most of that roster is aged out by 2029.",
+  "Portland": "Deliberately young, built for 2028+, but thin at the top. Birth years unsourced.",
+  "Cleveland": "Roster is entirely other teams' exposed players plus its own draftees. Now it has to protect them.",
+  "Detroit": "The whole reason for the project - the first time Detroit is on the losing side of one of these."
+ },
+ "boards": {
+  "2028": {
+   "expansion": "Cleveland",
+   "placeholder_teams": []
+  },
+  "2029": {
+   "expansion": "Detroit",
+   "placeholder_teams": [
+    "Cleveland"
+   ]
+  },
+  "2030": {
+   "expansion": "Philadelphia",
+   "placeholder_teams": [
+    "Cleveland",
+    "Detroit"
+   ]
+  }
+ },
+ "protections_per_team": 5
+}

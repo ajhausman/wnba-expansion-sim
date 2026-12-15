@@ -1,0 +1,1766 @@
+{
+ "board": 2028,
+ "source": "protection-board-2028.html, commit 3953702",
+ "rows": [
+  {
+   "name": "Rhyne Howard",
+   "board_team": "Atlanta",
+   "p_roster": 0.99,
+   "value": 104.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Angel Reese",
+   "board_team": "Atlanta",
+   "p_roster": 0.805,
+   "value": 92.6,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Allisha Gray",
+   "board_team": "Atlanta",
+   "p_roster": 0.956,
+   "value": 76.5,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Naz Hillmon",
+   "board_team": "Atlanta",
+   "p_roster": 0.99,
+   "value": 70.7,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Brionna Jones",
+   "board_team": "Atlanta",
+   "p_roster": 0.92,
+   "value": 50.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Madina Okot",
+   "board_team": "Atlanta",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Jordin Canada",
+   "board_team": "Atlanta",
+   "p_roster": 0.644,
+   "value": 35.0,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Laura Juskaite",
+   "board_team": "Atlanta",
+   "p_roster": 0.82,
+   "value": 29.6,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Teaira McCowan",
+   "board_team": "Atlanta",
+   "p_roster": 0.82,
+   "value": 24.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Te-Hina Paopao",
+   "board_team": "Atlanta",
+   "p_roster": 0.45,
+   "value": 19.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Valeriane Ayayi",
+   "board_team": "Atlanta",
+   "p_roster": 0.82,
+   "value": 18.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Isobel Borlase",
+   "board_team": "Atlanta",
+   "p_roster": 0.99,
+   "value": 15.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Indya Nivar",
+   "board_team": "Atlanta",
+   "p_roster": 0.121,
+   "value": 2.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Amy Okonkwo",
+   "board_team": "Atlanta",
+   "p_roster": 0.13,
+   "value": 1.5,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Madison Booker",
+   "board_team": "Chicago",
+   "p_roster": 0.99,
+   "value": 113.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Kamilla Cardoso",
+   "board_team": "Chicago",
+   "p_roster": 0.805,
+   "value": 84.5,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Jacy Sheldon",
+   "board_team": "Chicago",
+   "p_roster": 0.7,
+   "value": 50.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Azura Stevens",
+   "board_team": "Chicago",
+   "p_roster": 0.92,
+   "value": 50.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Rickea Jackson",
+   "board_team": "Chicago",
+   "p_roster": 0.63,
+   "value": 45.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Gabriela Jaquez",
+   "board_team": "Chicago",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Khamil Pierre",
+   "board_team": "Chicago",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Nyadiew Puoch",
+   "board_team": "Chicago",
+   "p_roster": 0.82,
+   "value": 35.8,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Kierstan Bell",
+   "board_team": "Chicago",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Raquel Carrera",
+   "board_team": "Chicago",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Skylar Diggins",
+   "board_team": "Chicago",
+   "p_roster": 0.461,
+   "value": 12.5,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Sydney Taylor",
+   "board_team": "Chicago",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Aicha Coulibaly",
+   "board_team": "Chicago",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Chloe Bibby",
+   "board_team": "Chicago",
+   "p_roster": 0.196,
+   "value": 2.6,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Rachel Banham",
+   "board_team": "Chicago",
+   "p_roster": 0.144,
+   "value": 1.2,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Courtney Vandersloot",
+   "board_team": "Chicago",
+   "p_roster": 0.045,
+   "value": 0.7,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Hannah Hidalgo",
+   "board_team": "Houston",
+   "p_roster": 0.99,
+   "value": 113.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Saniya Rivers",
+   "board_team": "Houston",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Leila Lacan",
+   "board_team": "Houston",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Gianna Kneepkens",
+   "board_team": "Houston",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Awak Kuier",
+   "board_team": "Houston",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Rae Burrell",
+   "board_team": "Houston",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Jordan Horston",
+   "board_team": "Houston",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Aaliyah Edwards",
+   "board_team": "Houston",
+   "p_roster": 0.45,
+   "value": 19.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Olivia Nelson-Ododa",
+   "board_team": "Houston",
+   "p_roster": 0.45,
+   "value": 18.0,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Nell Angloma",
+   "board_team": "Houston",
+   "p_roster": 0.99,
+   "value": 15.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Charlisse Leger-Walker",
+   "board_team": "Houston",
+   "p_roster": 0.99,
+   "value": 14.6,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Hailey Van Lith",
+   "board_team": "Houston",
+   "p_roster": 0.121,
+   "value": 1.8,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Brittney Griner",
+   "board_team": "Houston",
+   "p_roster": 0.049,
+   "value": 1.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Azzi Fudd",
+   "board_team": "Dallas",
+   "p_roster": 0.99,
+   "value": 113.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Paige Bueckers",
+   "board_team": "Dallas",
+   "p_roster": 0.99,
+   "value": 104.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Arike Ogunbowale",
+   "board_team": "Dallas",
+   "p_roster": 0.885,
+   "value": 84.1,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Alanna Smith",
+   "board_team": "Dallas",
+   "p_roster": 0.956,
+   "value": 76.5,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Aziaha James",
+   "board_team": "Dallas",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Audi Crooks",
+   "board_team": "Dallas",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Tessa Johnson",
+   "board_team": "Dallas",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Jessica Shepard",
+   "board_team": "Dallas",
+   "p_roster": 0.644,
+   "value": 35.0,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Zia Cooke",
+   "board_team": "Dallas",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Haley Jones",
+   "board_team": "Dallas",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Maddy Westbeld",
+   "board_team": "Dallas",
+   "p_roster": 0.82,
+   "value": 13.2,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Costanza Verona",
+   "board_team": "Dallas",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Sug Sutton",
+   "board_team": "Dallas",
+   "p_roster": 0.196,
+   "value": 2.6,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Odyssey Sims",
+   "board_team": "Dallas",
+   "p_roster": 0.085,
+   "value": 1.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Alysha Clark",
+   "board_team": "Dallas",
+   "p_roster": 0.0,
+   "value": 0.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Veronica Burton",
+   "board_team": "Golden State",
+   "p_roster": 0.99,
+   "value": 104.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Gabby Williams",
+   "board_team": "Golden State",
+   "p_roster": 0.956,
+   "value": 76.5,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Janelle Salaun",
+   "board_team": "Golden State",
+   "p_roster": 0.7,
+   "value": 50.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Juste Jocyte",
+   "board_team": "Golden State",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Addy Brown",
+   "board_team": "Golden State",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Kennedy Burke",
+   "board_team": "Golden State",
+   "p_roster": 0.82,
+   "value": 29.6,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Katie Lou Samuelson",
+   "board_team": "Golden State",
+   "p_roster": 0.82,
+   "value": 29.6,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Marine Johannes",
+   "board_team": "Golden State",
+   "p_roster": 0.82,
+   "value": 24.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Iliana Rupert",
+   "board_team": "Golden State",
+   "p_roster": 0.45,
+   "value": 18.0,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Kaila Charles",
+   "board_team": "Golden State",
+   "p_roster": 0.436,
+   "value": 15.8,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Ashlon Jackson",
+   "board_team": "Golden State",
+   "p_roster": 0.82,
+   "value": 13.2,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Kayla Thornton",
+   "board_team": "Golden State",
+   "p_roster": 0.206,
+   "value": 5.6,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Laeticia Amihere",
+   "board_team": "Golden State",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Ashten Prechtel",
+   "board_team": "Golden State",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Miela Sowah",
+   "board_team": "Golden State",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Kiah Stokes",
+   "board_team": "Golden State",
+   "p_roster": 0.32,
+   "value": 2.7,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Nadia Fingall",
+   "board_team": "Golden State",
+   "p_roster": 0.196,
+   "value": 2.6,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Tiffany Hayes",
+   "board_team": "Golden State",
+   "p_roster": 0.02,
+   "value": 0.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Caitlin Clark",
+   "board_team": "Indiana",
+   "p_roster": 0.945,
+   "value": 108.7,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Aliyah Boston",
+   "board_team": "Indiana",
+   "p_roster": 0.99,
+   "value": 104.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Kelsey Mitchell",
+   "board_team": "Indiana",
+   "p_roster": 0.774,
+   "value": 61.9,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Lexie Hull",
+   "board_team": "Indiana",
+   "p_roster": 0.7,
+   "value": 50.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Raven Johnson",
+   "board_team": "Indiana",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Ainhoa Risacher",
+   "board_team": "Indiana",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Monique Billings",
+   "board_team": "Indiana",
+   "p_roster": 0.644,
+   "value": 35.0,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Cecilia Zandalasini",
+   "board_team": "Indiana",
+   "p_roster": 0.82,
+   "value": 24.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Kyara Linskens",
+   "board_team": "Indiana",
+   "p_roster": 0.82,
+   "value": 24.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Makayla Timpson",
+   "board_team": "Indiana",
+   "p_roster": 0.45,
+   "value": 19.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Kaitlyn Chen",
+   "board_team": "Indiana",
+   "p_roster": 0.82,
+   "value": 13.2,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Justine Pissott",
+   "board_team": "Indiana",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Bree Hall",
+   "board_team": "Indiana",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Tyasha Harris",
+   "board_team": "Indiana",
+   "p_roster": 0.196,
+   "value": 2.6,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Damiris Dantas",
+   "board_team": "Indiana",
+   "p_roster": 0.189,
+   "value": 1.1,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "A'ja Wilson",
+   "board_team": "Las Vegas",
+   "p_roster": 0.99,
+   "value": 79.2,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Kelsey Plum",
+   "board_team": "Las Vegas",
+   "p_roster": 0.82,
+   "value": 49.2,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Jackie Young",
+   "board_team": "Las Vegas",
+   "p_roster": 0.482,
+   "value": 45.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Jewell Loyd",
+   "board_team": "Las Vegas",
+   "p_roster": 0.89,
+   "value": 36.3,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "NaLyssa Smith",
+   "board_team": "Las Vegas",
+   "p_roster": 0.49,
+   "value": 35.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Chelsea Gray",
+   "board_team": "Las Vegas",
+   "p_roster": 0.78,
+   "value": 31.2,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Maya Caldwell",
+   "board_team": "Las Vegas",
+   "p_roster": 0.82,
+   "value": 29.6,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Sophie Cunningham",
+   "board_team": "Las Vegas",
+   "p_roster": 0.82,
+   "value": 24.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Natasha Cloud",
+   "board_team": "Las Vegas",
+   "p_roster": 0.82,
+   "value": 22.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Janiah Barker",
+   "board_team": "Las Vegas",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Brianna Turner",
+   "board_team": "Las Vegas",
+   "p_roster": 0.186,
+   "value": 2.1,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Stephanie Talbot",
+   "board_team": "Las Vegas",
+   "p_roster": 0.162,
+   "value": 1.4,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Cheyenne Parker-Tyus",
+   "board_team": "Las Vegas",
+   "p_roster": 0.085,
+   "value": 1.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "S'Mya Nichols",
+   "board_team": "Los Angeles",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Mikaylah Williams",
+   "board_team": "Los Angeles",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Dearica Hamby",
+   "board_team": "Los Angeles",
+   "p_roster": 0.89,
+   "value": 53.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Ariel Atkins",
+   "board_team": "Los Angeles",
+   "p_roster": 0.956,
+   "value": 52.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Monique Akoa Makani",
+   "board_team": "Los Angeles",
+   "p_roster": 0.7,
+   "value": 50.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Cameron Brink",
+   "board_team": "Los Angeles",
+   "p_roster": 0.63,
+   "value": 45.0,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Ta'Niya Latson",
+   "board_team": "Los Angeles",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Mackenzie Holmes",
+   "board_team": "Los Angeles",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Chance Gray",
+   "board_team": "Los Angeles",
+   "p_roster": 0.99,
+   "value": 15.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Sika Kone",
+   "board_team": "Los Angeles",
+   "p_roster": 0.82,
+   "value": 13.2,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Erica Wheeler",
+   "board_team": "Los Angeles",
+   "p_roster": 0.42,
+   "value": 11.4,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Laura Ziegler",
+   "board_team": "Los Angeles",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Jihyun Park",
+   "board_team": "Los Angeles",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Emma Cannon",
+   "board_team": "Los Angeles",
+   "p_roster": 0.0,
+   "value": 0.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Olivia Miles",
+   "board_team": "Minnesota",
+   "p_roster": 0.99,
+   "value": 113.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Napheesa Collier",
+   "board_team": "Minnesota",
+   "p_roster": 0.968,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Anastasiia Olairi Kosu",
+   "board_team": "Minnesota",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Dana Evans",
+   "board_team": "Minnesota",
+   "p_roster": 0.82,
+   "value": 29.6,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Courtney Williams",
+   "board_team": "Minnesota",
+   "p_roster": 0.623,
+   "value": 25.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Myisha Hines-Allen",
+   "board_team": "Minnesota",
+   "p_roster": 0.82,
+   "value": 24.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Megan Gustafson",
+   "board_team": "Minnesota",
+   "p_roster": 0.82,
+   "value": 24.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Kymora Johnson",
+   "board_team": "Minnesota",
+   "p_roster": 0.99,
+   "value": 15.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Kayla McBride",
+   "board_team": "Minnesota",
+   "p_roster": 0.546,
+   "value": 14.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Natasha Howard",
+   "board_team": "Minnesota",
+   "p_roster": 0.546,
+   "value": 14.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Grace VanSlooten",
+   "board_team": "Minnesota",
+   "p_roster": 0.82,
+   "value": 13.2,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Liatu King",
+   "board_team": "Minnesota",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Eliska Hamzova",
+   "board_team": "Minnesota",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Antonia Delaere",
+   "board_team": "Minnesota",
+   "p_roster": 0.144,
+   "value": 1.2,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Sabrina Ionescu",
+   "board_team": "New York",
+   "p_roster": 0.984,
+   "value": 93.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Satou Sabally",
+   "board_team": "New York",
+   "p_roster": 0.688,
+   "value": 65.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Breanna Stewart",
+   "board_team": "New York",
+   "p_roster": 0.89,
+   "value": 53.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Jonquel Jones",
+   "board_team": "New York",
+   "p_roster": 0.89,
+   "value": 53.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Oluchi Okananwa",
+   "board_team": "New York",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Leonie Fiebich",
+   "board_team": "New York",
+   "p_roster": 0.56,
+   "value": 40.0,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "DiJonai Carrington",
+   "board_team": "New York",
+   "p_roster": 0.82,
+   "value": 29.6,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Chennedy Carter",
+   "board_team": "New York",
+   "p_roster": 0.82,
+   "value": 29.6,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Nia Coffey",
+   "board_team": "New York",
+   "p_roster": 0.82,
+   "value": 24.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Kia Nurse",
+   "board_team": "New York",
+   "p_roster": 0.82,
+   "value": 24.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Han Xu",
+   "board_team": "New York",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Anneli Maley",
+   "board_team": "New York",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Marine Fauthoux",
+   "board_team": "New York",
+   "p_roster": 0.132,
+   "value": 1.9,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Rebecca Allen",
+   "board_team": "New York",
+   "p_roster": 0.121,
+   "value": 1.8,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Rebekah Gardner",
+   "board_team": "New York",
+   "p_roster": 0.02,
+   "value": 0.1,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Kahleah Copper",
+   "board_team": "Phoenix",
+   "p_roster": 0.623,
+   "value": 37.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Betnijah Laney-Hamilton",
+   "board_team": "Phoenix",
+   "p_roster": 0.82,
+   "value": 33.5,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Nneka Ogwumike",
+   "board_team": "Phoenix",
+   "p_roster": 0.82,
+   "value": 32.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Maddy Siegrist",
+   "board_team": "Phoenix",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Alyssa Thomas",
+   "board_team": "Phoenix",
+   "p_roster": 0.78,
+   "value": 31.2,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Natasha Mack",
+   "board_team": "Phoenix",
+   "p_roster": 0.475,
+   "value": 30.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Elizabeth Williams",
+   "board_team": "Phoenix",
+   "p_roster": 0.82,
+   "value": 18.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Shay Ciezki",
+   "board_team": "Phoenix",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Lexi Held",
+   "board_team": "Phoenix",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Noemie Brochant",
+   "board_team": "Phoenix",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Sha Carter",
+   "board_team": "Phoenix",
+   "p_roster": 0.203,
+   "value": 3.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Marta Suarez",
+   "board_team": "Phoenix",
+   "p_roster": 0.142,
+   "value": 2.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Kathryn Westbeld",
+   "board_team": "Phoenix",
+   "p_roster": 0.111,
+   "value": 1.6,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Sami Whitcomb",
+   "board_team": "Phoenix",
+   "p_roster": 0.0,
+   "value": 0.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "DeWanna Bonner",
+   "board_team": "Phoenix",
+   "p_roster": 0.0,
+   "value": 0.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Dominique Malonga",
+   "board_team": "Seattle",
+   "p_roster": 0.99,
+   "value": 113.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "JuJu Watkins",
+   "board_team": "Seattle",
+   "p_roster": 0.99,
+   "value": 113.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Ezi Magbegor",
+   "board_team": "Seattle",
+   "p_roster": 0.99,
+   "value": 104.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Flaujae Johnson",
+   "board_team": "Seattle",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Awa Fam",
+   "board_team": "Seattle",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Natisha Hiedeman",
+   "board_team": "Seattle",
+   "p_roster": 0.679,
+   "value": 43.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Jade Melbourne",
+   "board_team": "Seattle",
+   "p_roster": 0.49,
+   "value": 38.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Diamond Miller",
+   "board_team": "Seattle",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Dorka Juhasz",
+   "board_team": "Seattle",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Emily Engstler",
+   "board_team": "Seattle",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Taina Mair",
+   "board_team": "Seattle",
+   "p_roster": 0.99,
+   "value": 15.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Taylor Thierry",
+   "board_team": "Seattle",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Joyner Holmes",
+   "board_team": "Seattle",
+   "p_roster": 0.196,
+   "value": 2.6,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Stefanie Dolson",
+   "board_team": "Seattle",
+   "p_roster": 0.085,
+   "value": 1.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Sonia Citron",
+   "board_team": "Washington",
+   "p_roster": 0.99,
+   "value": 113.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Shakira Austin",
+   "board_team": "Washington",
+   "p_roster": 0.99,
+   "value": 104.0,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Kiki Iriafen",
+   "board_team": "Washington",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Lauren Betts",
+   "board_team": "Washington",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Talaysia Cooper",
+   "board_team": "Washington",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Georgia Amoore",
+   "board_team": "Washington",
+   "p_roster": 0.95,
+   "value": 67.8,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Cotie McMahon",
+   "board_team": "Washington",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Angela Dugalic",
+   "board_team": "Washington",
+   "p_roster": 0.99,
+   "value": 39.5,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Cassandre Prosper",
+   "board_team": "Washington",
+   "p_roster": 0.99,
+   "value": 15.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Raegan Beers",
+   "board_team": "Washington",
+   "p_roster": 0.82,
+   "value": 13.2,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Rori Harmon",
+   "board_team": "Washington",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Darianna Littlepage-Buggs",
+   "board_team": "Washington",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Lucy Olsen",
+   "board_team": "Washington",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Alicia Florez",
+   "board_team": "Washington",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Aneesah Morrow",
+   "board_team": "Toronto",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Kiki Rice",
+   "board_team": "Toronto",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Clara Strack",
+   "board_team": "Toronto",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Marina Mabrey",
+   "board_team": "Toronto",
+   "p_roster": 0.669,
+   "value": 53.5,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Brittney Sykes",
+   "board_team": "Toronto",
+   "p_roster": 0.623,
+   "value": 37.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Nyara Sabally",
+   "board_team": "Toronto",
+   "p_roster": 0.49,
+   "value": 35.0,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Michaela Onyenwere",
+   "board_team": "Toronto",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Maria Conde",
+   "board_team": "Toronto",
+   "p_roster": 0.475,
+   "value": 30.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Julie Allemand",
+   "board_team": "Toronto",
+   "p_roster": 0.451,
+   "value": 24.5,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Teonni Key",
+   "board_team": "Toronto",
+   "p_roster": 0.99,
+   "value": 15.9,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Aaliyah Nye",
+   "board_team": "Toronto",
+   "p_roster": 0.82,
+   "value": 13.2,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Isabelle Harrison",
+   "board_team": "Toronto",
+   "p_roster": 0.144,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Mariella Fasoula",
+   "board_team": "Toronto",
+   "p_roster": 0.196,
+   "value": 2.6,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Temi Fagbenle",
+   "board_team": "Toronto",
+   "p_roster": 0.085,
+   "value": 1.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Carla Leite",
+   "board_team": "Portland",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "MiLaysia Fulwiley",
+   "board_team": "Portland",
+   "p_roster": 0.99,
+   "value": 77.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Sarah Ashlee Barker",
+   "board_team": "Portland",
+   "p_roster": 0.9,
+   "value": 70.4,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Serah Williams",
+   "board_team": "Portland",
+   "p_roster": 0.99,
+   "value": 43.3,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Sania Feagin",
+   "board_team": "Portland",
+   "p_roster": 0.82,
+   "value": 35.8,
+   "likely": true,
+   "suggest": true
+  },
+  {
+   "name": "Emma Cechova",
+   "board_team": "Portland",
+   "p_roster": 0.82,
+   "value": 35.8,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Luisa Geiselsoder",
+   "board_team": "Portland",
+   "p_roster": 0.49,
+   "value": 35.0,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Li Yueru",
+   "board_team": "Portland",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Pauline Astier",
+   "board_team": "Portland",
+   "p_roster": 0.82,
+   "value": 32.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Bridget Carleton",
+   "board_team": "Portland",
+   "p_roster": 0.475,
+   "value": 30.7,
+   "likely": true,
+   "suggest": false
+  },
+  {
+   "name": "Jordan Harrison",
+   "board_team": "Portland",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Frieda Buhner",
+   "board_team": "Portland",
+   "p_roster": 0.203,
+   "value": 3.3,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Karlie Samuelson",
+   "board_team": "Portland",
+   "p_roster": 0.179,
+   "value": 2.0,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Nika Muhl",
+   "board_team": "Portland",
+   "p_roster": 0.132,
+   "value": 1.9,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Kamiah Smalls",
+   "board_team": "Portland",
+   "p_roster": 0.137,
+   "value": 1.8,
+   "likely": false,
+   "suggest": false
+  },
+  {
+   "name": "Teja Oblak",
+   "board_team": "Portland",
+   "p_roster": 0.04,
+   "value": 0.2,
+   "likely": false,
+   "suggest": false
+  }
+ ]
+}

@@ -87,6 +87,7 @@ Tiers (STAR, STARTER, ROTATION, FRINGE) were reviewed against full 2026 season s
 | `protection-board-2029.html` | Detroit 2029, with Cleveland's roster from the 2028 draft |
 | `protection-board-2030.html` | Philadelphia 2030. Detroit is a placeholder until its 2029 draft is run |
 | `resolution-board-2028.html` | Settle three drafters' disagreements into one roster |
+| `pipeline/` | The model, data and research that build the boards. See `pipeline/README.md`. |
 
 Each board is a single self-contained file. No build step, nothing to install. Open one in a
 browser and it works.

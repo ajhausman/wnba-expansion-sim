@@ -1,0 +1,407 @@
+{
+ "year": 2028,
+ "expansion": "Cleveland",
+ "people": [
+  "Julia",
+  "Erin",
+  "Andrew"
+ ],
+ "rosterMax": 14,
+ "rosterGtd": 12,
+ "assign": {
+  "Atlanta": "Julia",
+  "Chicago": "Erin",
+  "Houston": "Andrew",
+  "Dallas": "Julia",
+  "Golden State": "Erin",
+  "Indiana": "Andrew",
+  "Las Vegas": "Julia",
+  "Los Angeles": "Erin",
+  "Minnesota": "Andrew",
+  "New York": "Julia",
+  "Phoenix": "Erin",
+  "Seattle": "Andrew",
+  "Washington": "Julia",
+  "Toronto": "Erin",
+  "Portland": "Andrew"
+ },
+ "protections": {
+  "Atlanta": [
+   "Rhyne Howard",
+   "Allisha Gray",
+   "Angel Reese",
+   "Naz Hillmon",
+   "Jordin Canada"
+  ],
+  "Chicago": [
+   "Rickea Jackson",
+   "Madison Booker",
+   "Skylar Diggins",
+   "Kamilla Cardoso",
+   "Gabriela Jaquez"
+  ],
+  "Houston": [
+   "Hannah Hidalgo",
+   "Aaliyah Edwards",
+   "Rae Burrell",
+   "Charlisse Leger-Walker",
+   "Olivia Nelson-Ododa"
+  ],
+  "Dallas": [
+   "Azzi Fudd",
+   "Paige Bueckers",
+   "Audi Crooks",
+   "Jessica Shepard",
+   "Tessa Johnson"
+  ],
+  "Golden State": [
+   "Veronica Burton",
+   "Gabby Williams",
+   "Tiffany Hayes",
+   "Marine Johannes",
+   "Kennedy Burke"
+  ],
+  "Indiana": [
+   "Caitlin Clark",
+   "Aliyah Boston",
+   "Kelsey Mitchell",
+   "Kaitlyn Chen",
+   "Monique Billings"
+  ],
+  "Las Vegas": [
+   "A'ja Wilson",
+   "Kelsey Plum",
+   "Jackie Young",
+   "Jewell Loyd",
+   "Chelsea Gray"
+  ],
+  "Los Angeles": [
+   "Mikaylah Williams",
+   "Dearica Hamby",
+   "Cameron Brink",
+   "Erica Wheeler",
+   "Ariel Atkins"
+  ],
+  "Minnesota": [
+   "Olivia Miles",
+   "Napheesa Collier",
+   "Kayla McBride",
+   "Natasha Howard",
+   "Courtney Williams"
+  ],
+  "New York": [
+   "Sabrina Ionescu",
+   "Breanna Stewart",
+   "Jonquel Jones",
+   "Leonie Fiebich",
+   "DiJonai Carrington"
+  ],
+  "Phoenix": [
+   "Kahleah Copper",
+   "Nneka Ogwumike",
+   "Alyssa Thomas",
+   "Maddy Siegrist",
+   "Marta Suarez"
+  ],
+  "Seattle": [
+   "JuJu Watkins",
+   "Dominique Malonga",
+   "Flaujae Johnson",
+   "Awa Fam",
+   "Dorka Juhasz"
+  ],
+  "Washington": [
+   "Sonia Citron",
+   "Shakira Austin",
+   "Kiki Iriafen",
+   "Lauren Betts",
+   "Georgia Amoore"
+  ],
+  "Toronto": [
+   "Marina Mabrey",
+   "Brittney Sykes",
+   "Kiki Rice",
+   "Nyara Sabally",
+   "Isabelle Harrison"
+  ],
+  "Portland": [
+   "Serah Williams",
+   "Bridget Carleton",
+   "MiLaysia Fulwiley",
+   "Carla Leite",
+   "Pauline Astier"
+  ]
+ },
+ "allDrafts": {
+  "Julia": {
+   "Atlanta": "Madina Okot",
+   "Chicago": "Khamil Pierre",
+   "Houston": "Awak Kuier",
+   "Dallas": "Arike Ogunbowale",
+   "Golden State": "Janelle Salaun",
+   "Indiana": "Raven Johnson",
+   "Las Vegas": "Natasha Cloud",
+   "Los Angeles": "S'Mya Nichols",
+   "Minnesota": "Megan Gustafson",
+   "New York": "Satou Sabally",
+   "Phoenix": "Betnijah Laney-Hamilton",
+   "Seattle": "Natisha Hiedeman",
+   "Washington": "Talaysia Cooper",
+   "Toronto": "Aneesah Morrow",
+   "Portland": "Li Yueru"
+  },
+  "Erin": {
+   "Atlanta": "Madina Okot",
+   "Chicago": "Jacy Sheldon",
+   "Houston": "Leila Lacan",
+   "Dallas": "Arike Ogunbowale",
+   "Golden State": "Janelle Salaun",
+   "Indiana": "Raven Johnson",
+   "Las Vegas": "Natasha Cloud",
+   "Los Angeles": "Monique Akoa Makani",
+   "Minnesota": "Dana Evans",
+   "New York": "Satou Sabally",
+   "Phoenix": "Betnijah Laney-Hamilton",
+   "Seattle": "Ezi Magbegor",
+   "Toronto": "Aneesah Morrow",
+   "Washington": "Talaysia Cooper",
+   "Portland": "Sarah Ashlee Barker"
+  },
+  "Andrew": {
+   "Atlanta": "Madina Okot",
+   "Chicago": "Khamil Pierre",
+   "Houston": "Saniya Rivers",
+   "Dallas": "Arike Ogunbowale",
+   "Golden State": "Janelle Salaun",
+   "Indiana": "Lexie Hull",
+   "Las Vegas": "NaLyssa Smith",
+   "Los Angeles": "S'Mya Nichols",
+   "Minnesota": "Anastasiia Olairi Kosu",
+   "New York": "Satou Sabally",
+   "Phoenix": "Betnijah Laney-Hamilton",
+   "Seattle": "Ezi Magbegor",
+   "Washington": "Talaysia Cooper",
+   "Toronto": "Clara Strack",
+   "Portland": "Sarah Ashlee Barker"
+  }
+ },
+ "decisions": [
+  {
+   "team": "Houston",
+   "status": "split",
+   "default_pick": "Awak Kuier",
+   "exposed_count": 6,
+   "options": {
+    "Awak Kuier": [
+     "Julia"
+    ],
+    "Leila Lacan": [
+     "Erin"
+    ],
+    "Saniya Rivers": [
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "Minnesota",
+   "status": "split",
+   "default_pick": "Megan Gustafson",
+   "exposed_count": 6,
+   "options": {
+    "Megan Gustafson": [
+     "Julia"
+    ],
+    "Dana Evans": [
+     "Erin"
+    ],
+    "Anastasiia Olairi Kosu": [
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "Chicago",
+   "status": "majority",
+   "default_pick": "Khamil Pierre",
+   "exposed_count": 6,
+   "options": {
+    "Khamil Pierre": [
+     "Julia",
+     "Andrew"
+    ],
+    "Jacy Sheldon": [
+     "Erin"
+    ]
+   }
+  },
+  {
+   "team": "Indiana",
+   "status": "majority",
+   "default_pick": "Raven Johnson",
+   "exposed_count": 6,
+   "options": {
+    "Raven Johnson": [
+     "Julia",
+     "Erin"
+    ],
+    "Lexie Hull": [
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "Las Vegas",
+   "status": "majority",
+   "default_pick": "Natasha Cloud",
+   "exposed_count": 4,
+   "options": {
+    "Natasha Cloud": [
+     "Julia",
+     "Erin"
+    ],
+    "NaLyssa Smith": [
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "Los Angeles",
+   "status": "majority",
+   "default_pick": "S'Mya Nichols",
+   "exposed_count": 6,
+   "options": {
+    "S'Mya Nichols": [
+     "Julia",
+     "Andrew"
+    ],
+    "Monique Akoa Makani": [
+     "Erin"
+    ]
+   }
+  },
+  {
+   "team": "Portland",
+   "status": "majority",
+   "default_pick": "Sarah Ashlee Barker",
+   "exposed_count": 5,
+   "options": {
+    "Sarah Ashlee Barker": [
+     "Erin",
+     "Andrew"
+    ],
+    "Li Yueru": [
+     "Julia"
+    ]
+   }
+  },
+  {
+   "team": "Seattle",
+   "status": "majority",
+   "default_pick": "Ezi Magbegor",
+   "exposed_count": 6,
+   "options": {
+    "Ezi Magbegor": [
+     "Erin",
+     "Andrew"
+    ],
+    "Natisha Hiedeman": [
+     "Julia"
+    ]
+   }
+  },
+  {
+   "team": "Toronto",
+   "status": "majority",
+   "default_pick": "Aneesah Morrow",
+   "exposed_count": 7,
+   "options": {
+    "Aneesah Morrow": [
+     "Julia",
+     "Erin"
+    ],
+    "Clara Strack": [
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "Atlanta",
+   "status": "agreed",
+   "default_pick": "Madina Okot",
+   "exposed_count": 7,
+   "options": {
+    "Madina Okot": [
+     "Julia",
+     "Erin",
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "Dallas",
+   "status": "agreed",
+   "default_pick": "Arike Ogunbowale",
+   "exposed_count": 6,
+   "options": {
+    "Arike Ogunbowale": [
+     "Julia",
+     "Erin",
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "Golden State",
+   "status": "agreed",
+   "default_pick": "Janelle Salaun",
+   "exposed_count": 7,
+   "options": {
+    "Janelle Salaun": [
+     "Julia",
+     "Erin",
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "New York",
+   "status": "agreed",
+   "default_pick": "Satou Sabally",
+   "exposed_count": 5,
+   "options": {
+    "Satou Sabally": [
+     "Julia",
+     "Erin",
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "Phoenix",
+   "status": "agreed",
+   "default_pick": "Betnijah Laney-Hamilton",
+   "exposed_count": 3,
+   "options": {
+    "Betnijah Laney-Hamilton": [
+     "Julia",
+     "Erin",
+     "Andrew"
+    ]
+   }
+  },
+  {
+   "team": "Washington",
+   "status": "agreed",
+   "default_pick": "Talaysia Cooper",
+   "exposed_count": 5,
+   "options": {
+    "Talaysia Cooper": [
+     "Julia",
+     "Erin",
+     "Andrew"
+    ]
+   }
+  }
+ ]
+}

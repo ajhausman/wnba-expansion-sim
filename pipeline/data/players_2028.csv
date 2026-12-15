@@ -1,0 +1,221 @@
+team,name,pos,age,birth_year,tier,thru,p_roster,value,conf,svc,cored,draftee,fa,likely,suggest,note
+Atlanta,Rhyne Howard,G,28,2000,STAR,2028,0.99,104.0,High,4,0,0,0,1,1,
+Atlanta,Angel Reese,F,26,2002,STAR,2027,0.805,92.6,High,2,0,0,0,1,1,Atlanta traded two firsts for her.
+Atlanta,Allisha Gray,G,33,1995,STAR,2028,0.956,76.5,High,9,1,0,0,1,1,"Cored 2026, then 3yr/$3.7M"
+Atlanta,Naz Hillmon,F,28,2000,STARTER,2028,0.99,70.7,Medium,4,0,0,0,1,1,Salary back-derived
+Atlanta,Brionna Jones,F/C,33,1995,STARTER,2028,0.92,50.0,Medium,9,0,0,0,1,1,Salary back-derived; meniscus tear Jan 2026
+Atlanta,Madina Okot,C,24,2004,ROTATION,2029,0.99,43.3,High,0,0,0,0,1,0,"EXPOSED PRIZE - signed thru 2029, age 25"
+Atlanta,Jordin Canada,G,33,1995,STARTER,2027,0.644,35.0,High,8,0,0,0,1,0,
+Atlanta,Laura Juskaite,W,31,1997,ROTATION,?,0.82,29.6,Low,0,0,0,1,1,0,"Left Toronto in free agency. Signed by Atlanta (contender, 3 roster spots open) - veteran fit, rotation tier."
+Atlanta,Teaira McCowan,C,32,1996,ROTATION,2026,0.82,24.9,Medium,6,0,0,1,1,0,"Left Minnesota in free agency. Signed by Atlanta (contender, 2 roster spots open) - veteran fit, rotation tier."
+Atlanta,Te-Hina Paopao,G,26,2002,ROTATION,2027 or 2028,0.45,19.7,Low,1,0,0,0,1,0,Contract expiry unresolved
+Atlanta,Valeriane Ayayi,G/F,34,1994,ROTATION,2026,0.82,18.7,Medium,1,0,0,1,1,0,"Left Phoenix in free agency. Signed by Atlanta (contender, 1 roster spots open) - veteran fit, rotation tier."
+Atlanta,Isobel Borlase,G,24,2004,FRINGE,2028,0.99,15.9,High,0,0,0,0,1,0,
+Atlanta,Indya Nivar,G,24,2004,FRINGE,2026,0.121,2.0,Medium,0,0,0,0,0,0,Waived 7/8/2026.
+Atlanta,Amy Okonkwo,F,32,1996,FRINGE,2026,0.13,1.5,Low,0,0,0,0,0,0,"Dev contract, birth year unconfirmed."
+Chicago,Madison Booker,SF,23,2005,STAR,2030,0.99,113.8,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. Texas, 2027 draft, pick 3. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Elite mid-range pull-up scorer."
+Chicago,Kamilla Cardoso,C,27,2001,STAR,2027,0.805,84.5,High,2,0,0,0,1,1,Chicago's best player and rebuild anchor.
+Chicago,Jacy Sheldon,G,28,2000,STARTER,2027,0.7,50.0,High,2,0,0,0,1,1,Acquired from WAS Apr 2026
+Chicago,Azura Stevens,F/C,32,1996,STARTER,2028,0.92,50.0,Medium,8,0,0,0,1,1,3yr/$3.15M
+Chicago,Rickea Jackson,F,27,2001,STARTER,2027,0.63,45.0,High,2,0,0,0,1,1,"Torn ACL, out for 2026."
+Chicago,Gabriela Jaquez,G,25,2003,ROTATION,2029,0.99,43.3,Medium,0,0,0,0,1,0,Yr-4 option status unresolved
+Chicago,Khamil Pierre,PF,23,2005,ROTATION,2030,0.99,43.3,Medium,0,0,1,0,1,0,"PROJECTED DRAFTEE. NC State, 2027 draft, pick 9. Acquired from Atlanta. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. 16.7 pts / 11.9 reb"
+Chicago,Nyadiew Puoch,F,24,2004,ROTATION,?,0.82,35.8,Low,2,0,0,1,1,0,"Left Portland in free agency. Signed by Chicago (rebuilding, 3 roster spots open) - youth fit, rotation tier."
+Chicago,Kierstan Bell,F,28,2000,ROTATION,2026,0.82,32.7,Medium,4,0,0,1,1,0,"Left Las Vegas in free agency. Signed by Chicago (rebuilding, 2 roster spots open) - veteran fit, rotation tier."
+Chicago,Raquel Carrera,F/C,27,2001,ROTATION,2026,0.82,32.7,Medium,0,0,0,1,1,0,"Left New York in free agency. Signed by Chicago (rebuilding, 1 roster spots open) - youth fit, rotation tier."
+Chicago,Skylar Diggins,G,38,1990,STARTER,2027,0.461,12.5,High,11,0,0,0,1,0,2yr/$1.86M
+Chicago,Sydney Taylor,G,27,2001,FRINGE,2026,0.203,3.0,Medium,0,0,0,0,0,0,
+Chicago,Aicha Coulibaly,G,27,2001,FRINGE,2026,0.203,3.0,Medium,0,0,0,0,0,0,Converted rest-of-season 6/28
+Chicago,Chloe Bibby,F,30,1998,FRINGE,2026,0.196,2.6,Medium,1,0,0,0,0,0,Dev contract 6/30; was POR expansion pick
+Chicago,Rachel Banham,G,35,1993,FRINGE,2026,0.144,1.2,High,10,0,0,0,0,0,
+Chicago,Courtney Vandersloot,G,39,1989,ROTATION,2027,0.045,0.7,High,15,0,0,0,0,0,Returned June 2026 from ACL
+Houston,Hannah Hidalgo,PG,23,2005,STAR,2030,0.99,113.8,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. Notre Dame, 2027 draft, pick 2. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Best guard defensive prospect on record."
+Houston,Saniya Rivers,G,25,2003,STARTER,2028,0.99,77.4,Medium,1,0,0,0,1,1,Pick number unverified
+Houston,Leila Lacan,G,24,2004,STARTER,2028,0.99,77.4,Medium,1,0,0,0,1,1,Pick number unverified
+Houston,Gianna Kneepkens,G,25,2003,ROTATION,2029,0.99,43.3,High,0,0,0,0,1,1,
+Houston,Awak Kuier,F,27,2001,ROTATION,2026,0.82,32.7,High,3,0,0,1,1,1,"Left Dallas in free agency. Signed by Houston (rebuilding, 3 roster spots open) - youth fit, rotation tier."
+Houston,Rae Burrell,G/F,27,2001,ROTATION,2026,0.82,32.7,Low,4,0,0,1,1,0,"Left Los Angeles in free agency. Signed by Houston (rebuilding, 2 roster spots open) - youth fit, rotation tier."
+Houston,Jordan Horston,F,27,2001,ROTATION,2026,0.82,32.7,Medium,2,0,0,1,1,0,"Left Seattle in free agency. Signed by Houston (rebuilding, 1 roster spots open) - youth fit, rotation tier."
+Houston,Aaliyah Edwards,F,26,2002,ROTATION,2027,0.45,19.7,Medium,2,0,0,0,1,0,Pick number unverified
+Houston,Olivia Nelson-Ododa,C,28,2000,ROTATION,2027,0.45,18.0,High,4,0,0,0,1,0,2yr extension
+Houston,Nell Angloma,F,22,2006,FRINGE,2029,0.99,15.9,High,0,0,0,0,1,0,
+Houston,Charlisse Leger-Walker,G,27,2001,FRINGE,2029,0.99,14.6,High,0,0,0,0,1,0,
+Houston,Hailey Van Lith,G,27,2001,FRINGE,?,0.121,1.8,Low,1,0,0,0,0,0,Sources conflict on whether she is still on the roster.
+Houston,Brittney Griner,C,38,1990,STARTER,2026,0.049,1.3,High,12,0,0,0,0,0,"RETIREMENT WATCH - age 36, expiring, relocation"
+Dallas,Azzi Fudd,G,26,2002,STAR,2029,0.99,113.8,High,0,0,0,0,1,1,"4yr fully guaranteed thru 2029. No.1 overall pick - graded STAR, not STARTER."
+Dallas,Paige Bueckers,G,27,2001,STAR,2028,0.99,104.0,High,1,0,0,0,1,1,"EPIC-eligible, No.1 pick, face of the Dallas rebuild."
+Dallas,Arike Ogunbowale,G,31,1997,STAR,2027,0.885,84.1,High,7,1,0,0,1,1,"Cored, signed BELOW supermax 2yr/$2.44M"
+Dallas,Alanna Smith,F,32,1996,STAR,2028,0.956,76.5,Medium,7,0,0,0,1,1,Exact salary unverified
+Dallas,Aziaha James,G,26,2002,ROTATION,2028,0.99,43.3,High,1,0,0,0,1,1,
+Dallas,Audi Crooks,C,23,2005,ROTATION,2030,0.99,43.3,Medium,0,0,1,0,1,0,"PROJECTED DRAFTEE. Oklahoma State, 2027 draft, pick 12. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. 25.8 ppg on 64.9%."
+Dallas,Tessa Johnson,SG,23,2005,ROTATION,2030,0.99,43.3,Medium,0,0,1,0,1,0,"PROJECTED DRAFTEE. South Carolina, 2027 draft, pick 13. Acquired from Las Vegas. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Best off-b"
+Dallas,Jessica Shepard,F,32,1996,STARTER,2027,0.644,35.0,High,5,0,0,0,1,0,
+Dallas,Zia Cooke,G,27,2001,ROTATION,2026,0.82,32.7,Low,3,0,0,1,1,0,"Left Seattle in free agency. Signed by Dallas (rising, 3 roster spots open) - youth fit, rotation tier."
+Dallas,Haley Jones,G,27,2001,ROTATION,?,0.82,32.7,Low,3,0,0,1,1,0,"Left Portland in free agency. Signed by Dallas (rising, 2 roster spots open) - youth fit, rotation tier."
+Dallas,Maddy Westbeld,F,26,2002,FRINGE,2026,0.82,13.2,Medium,1,0,0,1,1,0,"Left Chicago in free agency. Signed by Dallas (rising, 1 roster spots open) - youth fit, fringe tier."
+Dallas,Costanza Verona,G,29,1999,FRINGE,2026,0.203,3.0,Medium,0,0,0,0,0,0,Dev contract
+Dallas,Sug Sutton,G,30,1998,FRINGE,2026,0.196,2.6,Medium,4,0,0,0,0,0,"DUPE RESOLVED: opened 2026 on Portland's roster, signed rest-of-season with Dallas. Listed once, on Dallas. Expires 2026 either way."
+Dallas,Odyssey Sims,G,36,1992,ROTATION,2026,0.085,1.3,High,12,0,0,0,0,0,
+Dallas,Alysha Clark,F,41,1987,FRINGE,2026,0.0,0.0,High,13,0,0,0,0,0,RETIREMENT CANDIDATE - would be 42
+Golden State,Veronica Burton,G,28,2000,STAR,2028,0.99,104.0,High,4,0,0,0,1,1,3yr/$2.91M fully guaranteed
+Golden State,Gabby Williams,F,32,1996,STAR,2028,0.956,76.5,High,7,0,0,0,1,1,
+Golden State,Janelle Salaun,F,27,2001,STARTER,2027,0.7,50.0,High,1,0,0,0,1,1,
+Golden State,Juste Jocyte,G/F,23,2005,ROTATION,2028,0.99,43.3,Medium,0,0,0,0,1,1,
+Golden State,Addy Brown,PF/SF,23,2005,ROTATION,2030,0.99,43.3,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. UCLA?, 2027 draft, pick 14. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Point-forward. School unconfirmed."
+Golden State,Kennedy Burke,G/F,31,1997,ROTATION,2026,0.82,29.6,High,6,0,0,1,1,0,"Left Houston in free agency. Signed by Golden State (contender, 4 roster spots open) - veteran fit, rotation tier."
+Golden State,Katie Lou Samuelson,F,31,1997,ROTATION,2026,0.82,29.6,Low,6,0,0,1,1,0,"Left Seattle in free agency. Signed by Golden State (contender, 3 roster spots open) - veteran fit, rotation tier."
+Golden State,Marine Johannes,G,33,1995,ROTATION,2026,0.82,24.9,Medium,4,0,0,1,1,0,"Left New York in free agency. Signed by Golden State (contender, 2 roster spots open) - veteran fit, rotation tier."
+Golden State,Iliana Rupert,C,27,2001,ROTATION,2027,0.45,18.0,High,3,0,0,0,1,0,Out 2026 for pregnancy but keeps full salary and trade protection - no penalty applied.
+Golden State,Kaila Charles,G/F,30,1998,ROTATION,2027,0.436,15.8,Low,4,0,0,0,1,0,CONFLICT: Spotrac vs SF Standard ~$1.2M hardship
+Golden State,Ashlon Jackson,G,24,2004,FRINGE,2026-29?,0.82,13.2,Low,0,0,0,1,1,0,"Left Houston in free agency. Signed by Golden State (contender, 1 roster spots open) - youth fit, fringe tier."
+Golden State,Kayla Thornton,F,36,1992,STARTER,2026,0.206,5.6,High,10,0,0,0,0,0,
+Golden State,Laeticia Amihere,F/C,27,2001,FRINGE,2026,0.203,3.0,High,3,0,0,0,0,0,Then ERFA
+Golden State,Ashten Prechtel,F,27,2001,FRINGE,2026,0.203,3.0,Medium,0,0,0,0,0,0,Dev/hardship
+Golden State,Miela Sowah,G,28,2000,FRINGE,2026,0.203,3.0,Medium,0,0,0,0,0,0,Dev contract
+Golden State,Kiah Stokes,C,35,1993,FRINGE,2027,0.32,2.7,High,10,0,0,0,0,0,
+Golden State,Nadia Fingall,C,30,1998,FRINGE,2026,0.196,2.6,Medium,0,0,0,0,0,0,Signed 6/7
+Golden State,Tiffany Hayes,G,39,1989,ROTATION,2026,0.02,0.3,High,13,0,0,0,0,0,"Career-high salary, 14th season"
+Indiana,Caitlin Clark,G,26,2002,STAR,2027,0.945,108.7,High,2,0,0,0,1,1,Franchise player. EPIC-eligible. Indiana will not lose her.
+Indiana,Aliyah Boston,C/F,27,2001,STAR,2029,0.99,104.0,High,3,0,0,0,1,1,Already signed through 2029 on the first EPIC deal.
+Indiana,Kelsey Mitchell,G,33,1995,STAR,2026,0.774,61.9,High,8,1,0,0,1,1,Cored 1yr/$1.4M. Likely CANNOT be re-cored
+Indiana,Lexie Hull,G,29,1999,STARTER,2027,0.7,50.0,High,4,0,0,0,1,1,
+Indiana,Raven Johnson,G,25,2003,ROTATION,2029,0.99,43.3,Medium,0,0,0,0,1,1,Expiry likely but unverified
+Indiana,Ainhoa Risacher,SG,23,2005,ROTATION,2030,0.99,43.3,Medium,0,0,1,0,1,0,"PROJECTED DRAFTEE. ASVEL (FRA), 2027 draft, pick 11. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Top international prospect. Eligibilit"
+Indiana,Monique Billings,F,32,1996,STARTER,2027,0.644,35.0,Medium,8,0,0,0,1,0,2yr/$1.6M
+Indiana,Cecilia Zandalasini,F,32,1996,ROTATION,2026,0.82,24.9,High,4,0,0,1,1,0,"Left Golden State in free agency. Signed by Indiana (contender, 3 roster spots open) - veteran fit, rotation tier."
+Indiana,Kyara Linskens,C,32,1996,ROTATION,2026,0.82,24.9,Medium,1,0,0,1,1,0,"Left Phoenix in free agency. Signed by Indiana (contender, 2 roster spots open) - veteran fit, rotation tier."
+Indiana,Makayla Timpson,F/C,26,2002,ROTATION,2027,0.45,19.7,High,1,0,0,0,1,0,3yr
+Indiana,Kaitlyn Chen,G,26,2002,FRINGE,2026,0.82,13.2,High,1,0,0,1,1,0,"Left Golden State in free agency. Signed by Indiana (contender, 1 roster spots open) - youth fit, fringe tier."
+Indiana,Justine Pissott,G/F,24,2004,FRINGE,?,0.203,3.3,Low,0,0,0,0,0,0,Dev contract
+Indiana,Bree Hall,G,25,2003,FRINGE,?,0.203,3.3,Low,1,0,0,0,0,0,Dev contract
+Indiana,Tyasha Harris,G,30,1998,FRINGE,?,0.196,2.6,Low,6,0,0,0,0,0,Entire contract unverified
+Indiana,Damiris Dantas,C/F,36,1992,FRINGE,2027,0.189,1.1,High,10,0,0,0,0,0,
+Las Vegas,A'ja Wilson,C,32,1996,STAR,2028,0.99,79.2,High,8,0,0,0,1,1,"Contract expires after 2028 - a FA immediately before the draft, but Vegas retains her."
+Las Vegas,Kelsey Plum,G,34,1994,STAR,2026,0.82,49.2,High,8,0,0,1,1,1,"Left Phoenix in free agency. Signed by Las Vegas (contender, 6 roster spots open) - veteran fit, star tier."
+Las Vegas,Jackie Young,G,31,1997,STAR,2026,0.482,45.8,High,8,0,0,0,1,1,1yr deal - biggest LV variable
+Las Vegas,Jewell Loyd,G,35,1993,STARTER,2028,0.89,36.3,High,11,0,0,0,1,1,
+Las Vegas,NaLyssa Smith,F,28,2000,STARTER,2026-27?,0.49,35.0,Low,4,0,0,0,1,1,Contract unresolved
+Las Vegas,Chelsea Gray,G,36,1992,STAR,2028,0.78,31.2,High,11,1,0,0,1,0,3yr/$3M. No retirement talk
+Las Vegas,Maya Caldwell,G,30,1998,ROTATION,?,0.82,29.6,Low,4,0,0,1,1,0,"Left Minnesota in free agency. Signed by Las Vegas (contender, 4 roster spots open) - veteran fit, rotation tier."
+Las Vegas,Sophie Cunningham,G,32,1996,ROTATION,2026,0.82,24.9,High,7,0,0,1,1,0,"Left Indiana in free agency. Signed by Las Vegas (contender, 3 roster spots open) - veteran fit, rotation tier."
+Las Vegas,Natasha Cloud,G,36,1992,STARTER,2026,0.82,22.3,High,10,0,0,1,1,0,"Left Chicago in free agency. Signed by Las Vegas (contender, 5 roster spots open) - veteran fit, starter tier."
+Las Vegas,Janiah Barker,F,25,2003,FRINGE,?,0.203,3.3,Low,0,0,0,0,0,0,Identity conflict across sources
+Las Vegas,Brianna Turner,F,32,1996,FRINGE,?,0.186,2.1,Low,7,0,0,0,0,0,Contract unresolved
+Las Vegas,Stephanie Talbot,F,34,1994,FRINGE,?,0.162,1.4,Low,7,0,0,0,0,0,Contract unresolved
+Las Vegas,Cheyenne Parker-Tyus,F,36,1992,ROTATION,2026,0.085,1.3,Medium,11,0,0,0,0,0,Minimum
+Los Angeles,S'Mya Nichols,PG/SG,23,2005,STARTER,2030,0.99,77.4,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. Kansas, 2027 draft, pick 4. Acquired from Phoenix. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Downhill pick-and-rol"
+Los Angeles,Mikaylah Williams,SG/SF,23,2005,STARTER,2030,0.99,77.4,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. LSU, 2027 draft, pick 5. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Most versatile shot-maker in the class."
+Los Angeles,Dearica Hamby,F,35,1993,STAR,2028,0.89,53.4,High,11,0,0,0,1,1,
+Los Angeles,Ariel Atkins,G,32,1996,STARTER,2028,0.956,52.0,High,8,0,0,0,1,1,"Sign-and-trade Apr 2026, 3yr/$3.41M"
+Los Angeles,Monique Akoa Makani,G,27,2001,STARTER,2027,0.7,50.0,High,1,0,0,0,1,1,TRADED Aug 1-2 2026: Phoenix -> Los Angeles in the Kelsey Plum deal. 9.7ppg on 43.6% from three
+Los Angeles,Cameron Brink,F/C,27,2001,STARTER,2027,0.63,45.0,Medium,2,0,0,0,1,0,Chronic availability risk post-ACL.
+Los Angeles,Ta'Niya Latson,G,24,2004,ROTATION,2029,0.99,43.3,Medium,0,0,0,0,1,0,Expiry inferred from rookie scale
+Los Angeles,Mackenzie Holmes,F/C,28,2000,ROTATION,2026,0.82,32.7,Low,1,0,0,1,1,0,"Left Seattle in free agency. Signed by Los Angeles (middle, 2 roster spots open) - veteran fit, rotation tier."
+Los Angeles,Chance Gray,G,25,2003,FRINGE,2029,0.99,15.9,Medium,0,0,0,0,1,0,Expiry inferred
+Los Angeles,Sika Kone,F,26,2002,FRINGE,2026,0.82,13.2,Medium,3,0,0,1,1,0,"Left Atlanta in free agency. Signed by Los Angeles (middle, 1 roster spots open) - youth fit, fringe tier."
+Los Angeles,Erica Wheeler,G,37,1991,STARTER,2027,0.42,11.4,High,10,0,0,0,1,0,
+Los Angeles,Laura Ziegler,F,25,2003,FRINGE,2026,0.203,3.3,Medium,0,0,0,0,0,0,Dev contract
+Los Angeles,Jihyun Park,F,29,1999,FRINGE,2026,0.203,3.0,Low,0,0,0,0,0,0,
+Los Angeles,Emma Cannon,F,39,1989,FRINGE,2026,0.0,0.0,Low,7,0,0,0,0,0,Would be 40
+Minnesota,Olivia Miles,G,25,2003,STAR,2029,0.99,113.8,Medium,0,0,0,0,1,1,"ROY-calibre No.2 pick, Minnesota's PG of the future."
+Minnesota,Napheesa Collier,F,32,1996,STAR,2026,0.968,77.4,High,7,1,0,0,1,1,"UFA after 2026, but the franchise. Also a WNBPA leader."
+Minnesota,Anastasiia Olairi Kosu,F,23,2005,ROTATION,2028,0.99,43.3,Low,1,0,0,0,1,1,Expiry inferred
+Minnesota,Dana Evans,G,30,1998,ROTATION,?,0.82,29.6,Low,5,0,0,1,1,1,"Left Las Vegas in free agency. Signed by Minnesota (contender, 4 roster spots open) - veteran fit, rotation tier."
+Minnesota,Courtney Williams,G,34,1994,STARTER,2027,0.623,25.4,Medium,10,0,0,0,1,1,2yr/$2.4M max
+Minnesota,Myisha Hines-Allen,F,33,1995,ROTATION,2026,0.82,24.9,High,8,0,0,1,1,0,"Left Indiana in free agency. Signed by Minnesota (contender, 3 roster spots open) - veteran fit, rotation tier."
+Minnesota,Megan Gustafson,C,32,1996,ROTATION,?,0.82,24.9,Low,7,0,0,1,1,0,"Left Portland in free agency. Signed by Minnesota (contender, 2 roster spots open) - veteran fit, rotation tier."
+Minnesota,Kymora Johnson,PG,23,2005,FRINGE,2030,0.99,15.9,Medium,0,0,1,0,1,0,"PROJECTED DRAFTEE. Virginia, 2027 draft, pick 15. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Highest pull-up 3 volume in the class."
+Minnesota,Kayla McBride,G,36,1992,STARTER,2027,0.546,14.9,Medium,12,0,0,0,1,0,Salary unverified
+Minnesota,Natasha Howard,F,37,1991,STARTER,2027,0.546,14.9,Medium,12,0,0,0,1,0,2yr/$1.4M
+Minnesota,Grace VanSlooten,F,24,2004,FRINGE,2026,0.82,13.2,Medium,0,0,0,1,1,0,"Left Indiana in free agency. Signed by Minnesota (contender, 1 roster spots open) - youth fit, fringe tier."
+Minnesota,Liatu King,F,26,2002,FRINGE,?,0.203,3.3,Low,1,0,0,0,0,0,Dev converted
+Minnesota,Eliska Hamzova,G,27,2001,FRINGE,?,0.203,3.0,Low,0,0,0,0,0,0,
+Minnesota,Antonia Delaere,G/F,34,1994,FRINGE,2026,0.144,1.2,Low,0,0,0,0,0,0,Training camp contract
+New York,Sabrina Ionescu,G,31,1997,STAR,2028,0.984,93.4,High,6,1,0,0,1,1,"Cored Apr 2026, declined; took 3yr standard max ~17% of cap"
+New York,Satou Sabally,F,30,1998,STAR,2027,0.688,65.4,High,6,0,0,0,1,1,Signed with NY Apr 16 2026 - NOT Phoenix
+New York,Breanna Stewart,F,34,1994,STAR,2028,0.89,53.4,High,9,0,0,0,1,1,
+New York,Jonquel Jones,C,34,1994,STAR,2028,0.89,53.4,Medium,10,0,0,0,1,1,Spotrac says $1.19M; FOS reported she took less than Stewart/Ionescu
+New York,Oluchi Okananwa,SG,23,2005,ROTATION,2030,0.99,43.3,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. Maryland, 2027 draft, pick 10. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Guards anyone, rebounds like a big."
+New York,Leonie Fiebich,F,29,1999,STARTER,2027,0.56,40.0,Low,2,0,0,0,1,0,"Contract suspended for an overseas commitment, no timetable."
+New York,DiJonai Carrington,G/F,30,1998,ROTATION,2026,0.82,29.6,High,5,0,0,1,1,0,"Left Chicago in free agency. Signed by New York (contender, 5 roster spots open) - veteran fit, rotation tier."
+New York,Chennedy Carter,G,30,1998,ROTATION,2026,0.82,29.6,Medium,4,0,0,1,1,0,"Left Las Vegas in free agency. Signed by New York (contender, 4 roster spots open) - veteran fit, rotation tier."
+New York,Nia Coffey,F,33,1995,ROTATION,?,0.82,24.9,Low,9,0,0,1,1,0,"Left Minnesota in free agency. Signed by New York (contender, 3 roster spots open) - veteran fit, rotation tier."
+New York,Kia Nurse,G,32,1996,ROTATION,?,0.82,24.9,Low,7,0,0,1,1,0,"Left Toronto in free agency. Signed by New York (contender, 2 roster spots open) - veteran fit, rotation tier."
+New York,Han Xu,C,29,1999,FRINGE,2026,0.203,3.0,Low,4,0,0,0,0,0,Camp/min unconfirmed
+New York,Anneli Maley,F,29,1999,FRINGE,2026,0.203,3.0,Low,0,0,0,0,0,0,Dev contract
+New York,Marine Fauthoux,G,27,2001,FRINGE,2026,0.132,1.9,Low,0,0,0,0,0,0,"ACL, has never played a WNBA game."
+New York,Rebecca Allen,G,36,1992,ROTATION,2026,0.121,1.8,Medium,12,0,0,0,0,0,
+New York,Rebekah Gardner,G,38,1990,FRINGE,2026,0.02,0.1,Low,3,0,0,0,0,0,Qualifying offer
+Phoenix,Kahleah Copper,G/F,34,1994,STAR,2027,0.623,37.4,Medium,10,0,0,0,1,1,Expiry from Spotrac only. Knee arthroscopy 4-6 wks
+Phoenix,Betnijah Laney-Hamilton,G/F,35,1993,STARTER,2026,0.82,33.5,High,10,0,0,1,1,1,"Left New York in free agency. Signed by Phoenix (middle, 8 roster spots open) - veteran fit, starter tier."
+Phoenix,Nneka Ogwumike,F,38,1990,STAR,2026,0.82,32.8,Medium,14,0,0,1,1,1,"Left Los Angeles in free agency. Signed by Phoenix (middle, 7 roster spots open) - veteran fit, star tier."
+Phoenix,Maddy Siegrist,F,28,2000,ROTATION,2026,0.82,32.7,High,3,0,0,1,1,1,"Left Dallas in free agency. Signed by Phoenix (middle, 5 roster spots open) - veteran fit, rotation tier."
+Phoenix,Alyssa Thomas,F,36,1992,STAR,2028,0.78,31.2,Medium,12,0,0,0,1,1,Expiry from Spotrac only. Calf/shoulder/2021 Achilles
+Phoenix,Natasha Mack,F/C,31,1997,STARTER,2026,0.475,30.7,Medium,3,0,0,0,1,0,Back injury
+Phoenix,Elizabeth Williams,C/F,35,1993,ROTATION,2027,0.82,18.7,High,11,0,0,1,1,0,"Left Chicago in free agency. Signed by Phoenix (middle, 6 roster spots open) - veteran fit, rotation tier."
+Phoenix,Shay Ciezki,G,25,2003,FRINGE,?,0.203,3.3,Low,0,0,0,0,0,0,Dev contract
+Phoenix,Lexi Held,G,29,1999,FRINGE,2026,0.203,3.0,Low,1,0,0,0,0,0,"DUPE RESOLVED: taken by Toronto from Indiana in the 2026 expansion draft, ended 2026 on Phoenix. Listed once, on Phoenix. TOR->PHX mechanism still unconfirmed. Expires 2026 either way."
+Phoenix,Noemie Brochant,F/G,29,1999,FRINGE,?,0.203,3.0,Low,0,0,0,0,0,0,Contract unresolved
+Phoenix,Sha Carter,G/F,28,2000,FRINGE,?,0.203,3.0,Low,0,0,0,0,0,0,Contract unresolved
+Phoenix,Marta Suarez,F,26,2002,FRINGE,?,0.142,2.3,Low,0,0,0,0,0,0,"Waived by Golden State, on a Phoenix dev deal."
+Phoenix,Kathryn Westbeld,F,27,2001,FRINGE,?,0.111,1.6,Low,0,0,0,0,0,0,Out all 2026 with a knee injury; status beyond 2026 unknown.
+Phoenix,Sami Whitcomb,G,40,1988,ROTATION,2027,0.0,0.0,Medium,9,0,0,0,0,0,Age 41 in 2029. Knee scope. Retirement watch
+Phoenix,DeWanna Bonner,F,41,1987,ROTATION,2026,0.0,0.0,High,16,0,0,0,0,0,RETIREMENT STRONGLY HINTED - wants front-office role
+Seattle,Dominique Malonga,C,23,2005,STAR,2028,0.99,113.8,Medium,1,0,0,0,1,1,Seattle's rebuild centrepiece.
+Seattle,JuJu Watkins,G,23,2005,STAR,2030,0.99,113.8,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. USC, 2027 draft, pick 1. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Consensus No.1 - but MAY DECLARE 2028 INSTEAD. "
+Seattle,Ezi Magbegor,F/C,29,1999,STAR,2028,0.99,104.0,High,6,1,0,0,1,1,Core offer declined; 3yr/$3.75M instead. Right foot 6-8 wks
+Seattle,Flaujae Johnson,G,25,2003,STARTER,2029,0.99,77.4,Low,0,0,0,0,1,1,Expiry assumes 4-yr rookie scale - UNVERIFIED
+Seattle,Awa Fam,C,22,2006,STARTER,2029,0.99,77.4,Low,0,0,0,0,1,1,Expiry assumes 4-yr rookie scale - UNVERIFIED
+Seattle,Natisha Hiedeman,G,31,1997,STARTER,2027,0.679,43.9,Medium,7,0,0,0,1,0,
+Seattle,Jade Melbourne,G,26,2002,STARTER,2026,0.49,38.3,High,3,0,0,0,1,0,
+Seattle,Diamond Miller,F,27,2001,ROTATION,2026,0.82,32.7,Medium,3,0,0,1,1,0,"Left Houston in free agency. Signed by Seattle (rebuilding, 3 roster spots open) - youth fit, rotation tier."
+Seattle,Dorka Juhasz,C,29,1999,ROTATION,?,0.82,32.7,Low,2,0,0,1,1,0,"Left Minnesota in free agency. Signed by Seattle (rebuilding, 2 roster spots open) - veteran fit, rotation tier."
+Seattle,Emily Engstler,F,28,2000,ROTATION,?,0.82,32.7,Low,4,0,0,1,1,0,"Left Portland in free agency. Signed by Seattle (rebuilding, 1 roster spots open) - veteran fit, rotation tier."
+Seattle,Taina Mair,G,25,2003,FRINGE,2029,0.99,15.9,Low,0,0,0,0,1,0,Expiry assumes 4-yr rookie scale - UNVERIFIED
+Seattle,Taylor Thierry,F,25,2003,FRINGE,2026,0.203,3.3,Low,1,0,0,0,0,0,"Dev, no cap hit"
+Seattle,Joyner Holmes,F,30,1998,FRINGE,2026,0.196,2.6,Low,6,0,0,0,0,0,Hardship signing
+Seattle,Stefanie Dolson,C,36,1992,ROTATION,2026,0.085,1.3,High,12,0,0,0,0,0,Retirement watch - 13th season
+Washington,Sonia Citron,G,25,2003,STAR,2028,0.99,113.8,Medium,1,0,0,0,1,1,Washington core.
+Washington,Shakira Austin,F/C,28,2000,STAR,2028,0.99,104.0,High,4,1,0,0,1,1,WSH matched Toronto offer sheet Apr 13 - only offer sheet signed in 2026
+Washington,Kiki Iriafen,F,26,2002,STARTER,2028,0.99,77.4,Medium,1,0,0,0,1,1,Washington core.
+Washington,Lauren Betts,C,25,2003,STARTER,2029,0.99,77.4,Low,0,0,0,0,1,1,"2026 No.4, signed through 2029."
+Washington,Talaysia Cooper,SG,23,2005,STARTER,2030,0.99,77.4,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. Ole Miss, 2027 draft, pick 8. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Athletic two-way wing."
+Washington,Georgia Amoore,G,27,2001,STARTER,2028,0.95,67.8,Medium,0,0,0,0,1,0,Returning from a torn ACL that cost her all of 2025.
+Washington,Cotie McMahon,F,24,2004,ROTATION,2029,0.99,43.3,Low,0,0,0,0,1,0,"Injury May 7, nature/timeline unretrieved"
+Washington,Angela Dugalic,F,27,2001,ROTATION,2029,0.99,39.5,Low,0,0,0,0,1,0,Pick #9 provenance unconfirmed
+Washington,Cassandre Prosper,G,23,2005,FRINGE,2029,0.99,15.9,Low,0,0,0,0,1,0,
+Washington,Raegan Beers,F/C,25,2003,FRINGE,2026,0.82,13.2,High,0,0,0,1,1,0,"Left Houston in free agency. Signed by Washington (rising, 1 roster spots open) - youth fit, fringe tier."
+Washington,Rori Harmon,G,25,2003,FRINGE,?,0.203,3.3,Low,0,0,0,0,0,0,
+Washington,Darianna Littlepage-Buggs,F,25,2003,FRINGE,?,0.203,3.3,Low,0,0,0,0,0,0,Dev contract
+Washington,Lucy Olsen,G,25,2003,FRINGE,?,0.203,3.3,Low,1,0,0,0,0,0,
+Washington,Alicia Florez,G,24,2004,FRINGE,?,0.203,3.3,Low,0,0,0,0,0,0,Dev contract
+Toronto,Aneesah Morrow,F,25,2003,STARTER,2028,0.99,77.4,High,1,0,0,0,1,1,TRADED July 31 2026: Connecticut/Houston -> Toronto for the rights to Maria Kliundikova + TOR 2028 2nd. 11.6pts/8.9reb in 20 games. Pick number of her original draft slot unverified
+Toronto,Kiki Rice,G,24,2004,STARTER,2029,0.99,77.4,Low,0,0,0,0,1,1,Expiry assumes 4-yr rookie scale - UNVERIFIED
+Toronto,Clara Strack,C,23,2005,STARTER,2030,0.99,77.4,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. Kentucky, 2027 draft, pick 7. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Best true center in the class."
+Toronto,Marina Mabrey,G,32,1996,STAR,2027,0.669,53.5,High,7,0,0,0,1,1,2yr/$2.4M max. 2026 All-Star
+Toronto,Brittney Sykes,G/W,34,1994,STAR,2027,0.623,37.4,Medium,9,0,0,0,1,1,"~max, expiry unconfirmed"
+Toronto,Nyara Sabally,F,28,2000,STARTER,?,0.49,35.0,Low,3,0,0,0,1,0,Taken 4th overall in 2026 expansion draft
+Toronto,Michaela Onyenwere,F,29,1999,ROTATION,2026 or 2027,0.82,32.7,Low,5,0,0,1,1,0,"Left Washington in free agency. Signed by Toronto (middle, 2 roster spots open) - veteran fit, rotation tier."
+Toronto,Maria Conde,W,31,1997,STARTER,?,0.475,30.7,Low,0,0,0,0,1,0,Contract unresolved
+Toronto,Julie Allemand,G,32,1996,STARTER,?,0.451,24.5,Low,3,0,0,0,1,0,Contract unresolved
+Toronto,Teonni Key,F,25,2003,FRINGE,2029,0.99,15.9,Low,0,0,0,0,1,0,Expiry assumes 4-yr rookie scale - UNVERIFIED
+Toronto,Aaliyah Nye,G,26,2002,FRINGE,?,0.82,13.2,Low,1,0,0,1,1,0,"Left Atlanta in free agency. Signed by Toronto (middle, 1 roster spots open) - youth fit, fringe tier."
+Toronto,Isabelle Harrison,F,35,1993,ROTATION,?,0.144,3.3,Low,8,0,0,0,0,0,Retirement watch by 2029
+Toronto,Mariella Fasoula,C,31,1997,FRINGE,?,0.196,2.6,Low,0,0,0,0,0,0,Dev contract
+Toronto,Temi Fagbenle,C,36,1992,ROTATION,?,0.085,1.3,Low,5,0,0,0,0,0,Age 36 in 2029 - retirement watch
+Portland,Carla Leite,G,24,2004,STARTER,2028,0.99,77.4,Medium,1,0,0,0,1,1,Scored first points in Fire history
+Portland,MiLaysia Fulwiley,PG/SG,23,2005,STARTER,2030,0.99,77.4,Medium,0,0,1,0,1,1,"PROJECTED DRAFTEE. LSU, 2027 draft, pick 6. Rookie scale assumed 4 years, running through 2030 - UNVERIFIED, the new CBA scale is unpublished. Highest variance in the class."
+Portland,Sarah Ashlee Barker,G,26,2002,STARTER,2028,0.9,70.4,Medium,1,0,0,0,1,1,"Season-ending ACL, July 2026."
+Portland,Serah Williams,C,24,2004,ROTATION,2029,0.99,43.3,Low,0,0,0,0,1,1,Traded for on draft night
+Portland,Sania Feagin,F,25,2003,ROTATION,?,0.82,35.8,Low,1,0,0,1,1,1,"Left Los Angeles in free agency. Signed by Portland (rebuilding, 5 roster spots open) - youth fit, rotation tier."
+Portland,Emma Cechova,C,24,2004,ROTATION,?,0.82,35.8,Low,0,0,0,1,1,0,"Left Minnesota in free agency. Signed by Portland (rebuilding, 4 roster spots open) - youth fit, rotation tier."
+Portland,Luisa Geiselsoder,F/C,28,2000,STARTER,?,0.49,35.0,Low,2,0,0,0,1,0,Birth year unsourced
+Portland,Li Yueru,C,29,1999,ROTATION,2026,0.82,32.7,High,3,0,0,1,1,0,"Left Dallas in free agency. Signed by Portland (rebuilding, 3 roster spots open) - veteran fit, rotation tier."
+Portland,Pauline Astier,G,27,2001,ROTATION,2026,0.82,32.7,Medium,0,0,0,1,1,0,"Left New York in free agency. Signed by Portland (rebuilding, 2 roster spots open) - youth fit, rotation tier."
+Portland,Bridget Carleton,F,31,1997,STARTER,?,0.475,30.7,Medium,7,0,0,0,1,0,Taken No.1 as Portland's UFA selection; POR then gained right to core her. 3yr max
+Portland,Jordan Harrison,G,25,2003,FRINGE,?,0.203,3.3,Low,0,0,0,0,0,0,Camp converted
+Portland,Frieda Buhner,PF,24,2004,FRINGE,?,0.203,3.3,Low,0,0,0,0,0,0,"Dev, 12-game cap"
+Portland,Karlie Samuelson,G,33,1995,FRINGE,?,0.179,2.0,Low,5,0,0,0,0,0,Min
+Portland,Nika Muhl,G,27,2001,FRINGE,?,0.132,1.9,Low,2,0,0,0,0,0,"ACL, contract suspended all 2026."
+Portland,Kamiah Smalls,G,31,1997,FRINGE,?,0.137,1.8,Low,2,0,0,0,0,0,"Suspended contract, injury."
+Portland,Teja Oblak,G,36,1992,FRINGE,?,0.04,0.2,Low,0,0,0,0,0,0,"Suspended, injury"

@@ -1,0 +1,22 @@
+{
+ "_note": "Trajectory labels recovered from shipped FA notes (most common per team).",
+ "trajectory": {
+  "Atlanta": "contender",
+  "Chicago": "rebuilding",
+  "Houston": "rebuilding",
+  "Dallas": "rising",
+  "Golden State": "contender",
+  "Indiana": "contender",
+  "Las Vegas": "contender",
+  "Los Angeles": "middle",
+  "Minnesota": "contender",
+  "New York": "contender",
+  "Phoenix": "middle",
+  "Seattle": "rebuilding",
+  "Washington": "rising",
+  "Toronto": "middle",
+  "Portland": "rebuilding",
+  "Cleveland": "rebuilding",
+  "Detroit": "middle"
+ }
+}
