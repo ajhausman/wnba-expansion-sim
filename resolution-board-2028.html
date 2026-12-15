@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2028 Resolution Board — Cleveland</title>
+<title>2028 Resolution Board - Cleveland</title>
 <style>
 :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--ink:#e8eaf0;--dim:#9aa3b2;
 --accent:#4da3ff;--good:#6ee7b7;--warn:#f0c078;--bad:#f0a0a0;
@@ -84,7 +84,7 @@ footer{color:var(--dim);font-size:12.5px;margin-top:32px;padding-top:16px;border
 
 <h1>2028 Resolution Board</h1>
 <p class="sub1">Three rosters into one. Settle the disagreements, respect the roster limit,
-record why — then export the canonical roster.</p>
+record why - then export the canonical roster.</p>
 
 <div class="how"><b>Suggested order</b>
 <ol>
@@ -116,7 +116,7 @@ record why — then export the canonical roster.</p>
 
 <div id="decisions"></div>
 
-<h2>Roster — cut to the limit</h2>
+<h2>Roster - cut to the limit</h2>
 <div class="rosterwrap">
   <p class="small">Maximum <b id="rmax"></b> players: <b id="rgtd"></b> guaranteed plus 2
   development spots that don't count against the cap. Click <b>Cut</b> to drop a player.
@@ -125,17 +125,17 @@ record why — then export the canonical roster.</p>
     <th>Tier</th><th>Value</th><th>Conf</th><th></th></tr></thead><tbody></tbody></table>
 </div>
 
-<dialog id="dlg"><h3>Canonical roster — paste this back to Claude</h3>
+<dialog id="dlg"><h3>Canonical roster - paste this back to Claude</h3>
 <p class="small" id="dmsg"></p>
 <textarea id="dtext" spellcheck="false"></textarea>
 <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
 <button id="dcopy">Copy</button><button id="dok" class="primary">Done</button></div></dialog>
 
 <footer>Built from the 2028 session export. Value = tier weight x age curve x probability
-the player is on a 2028 roster — it rewards young certainty, so read it next to the tier
+the player is on a 2028 roster - it rewards young certainty, so read it next to the tier
 and age columns rather than on its own. Nothing saves automatically; export before closing.
 <br><br>Player data current to 2 August 2026. The WNBA has published no rules for this
-expansion draft — protection counts and format are assumptions based on the 2026 precedent.
+expansion draft - protection counts and format are assumptions based on the 2026 precedent.
 Not affiliated with the WNBA. Team and player names are used descriptively.</footer>
 </div>
 <script>
@@ -189,11 +189,11 @@ function renderStats(){
   if (s.n > rosterMax)
     f.push(['err', `${s.n} players selected but the maximum is ${rosterMax}. Cut ${s.n-rosterMax} in the table below.`]);
   else if (s.n === rosterMax)
-    f.push(['ok', `At the ${rosterMax}-player limit — ${rosterGtd} guaranteed plus 2 development spots.`]);
+    f.push(['ok', `At the ${rosterMax}-player limit - ${rosterGtd} guaranteed plus 2 development spots.`]);
   if (s.C === 0) f.push(['err', 'No true centre on the roster.']);
   else if (s.C === 1) f.push(['warn', 'Only one true centre. If she sits or gets hurt you have no five.']);
   const guards = live().filter(p => grp(p.pos)==='G');
-  if (guards.length < 3) f.push(['warn', 'Thin at guard — fewer than three.']);
+  if (guards.length < 3) f.push(['warn', 'Thin at guard - fewer than three.']);
   if (s.old >= 6) f.push(['warn', `${s.old} players will be 30 or older. That is an old roster for an expansion team.`]);
   if (s.star === 0) f.push(['warn', 'No stars selected.']);
   const unres = decisions.filter(d => !sel[d.team]).length;
@@ -202,7 +202,7 @@ function renderStats(){
   if (!nonotes && decisions.some(d => d.status!=='agreed'))
     f.push(['ok', 'Every contested pick has a note. That is your article.']);
   else if (nonotes)
-    f.push(['warn', `${nonotes} contested pick(s) have no note yet — write down the argument while you remember it.`]);
+    f.push(['warn', `${nonotes} contested pick(s) have no note yet - write down the argument while you remember it.`]);
   document.getElementById('flags').innerHTML =
     f.map(([c,t]) => `<div class="flag ${c}">${esc(t)}</div>`).join('');
 }
@@ -226,7 +226,7 @@ function renderDecisions(){
   document.getElementById('decisions').innerHTML = `
     <h2>Open decisions</h2>` +
     decisions.filter(d=>d.status!=='agreed').map(cardHTML).join('') + `
-    <h2>Agreed — all three of you picked the same player</h2>` +
+    <h2>Agreed - all three of you picked the same player</h2>` +
     decisions.filter(d=>d.status==='agreed').map(cardHTML).join('');
   renderStats(); renderRoster();
 }
@@ -234,7 +234,7 @@ function cardHTML(d){
   const label = {split:'THREE-WAY SPLIT', majority:'MAJORITY', agreed:'AGREED'}[d.status];
   return `<section class="card ${d.status}">
     <header><div><h3>${esc(d.team)}</h3>
-      <div class="small">${d.exposed} exposed · protected by ${esc(assign[d.team]||'—')}</div></div>
+      <div class="small">${d.exposed} exposed · protected by ${esc(assign[d.team]||'-')}</div></div>
       <span class="badge b-${d.status}">${label}</span></header>
     <div class="opts">${d.options.map(o=>optHTML(d.team,o)).join('')}</div>
     ${d.status!=='agreed'
@@ -318,7 +318,7 @@ document.getElementById('dok').onclick = () => dlg.close();
 
 renderDecisions();
 </script>
-<!-- Cloudflare Web Analytics — cookieless, no fingerprinting, no consent banner needed.
+<!-- Cloudflare Web Analytics - cookieless, no fingerprinting, no consent banner needed.
      Set the token with: python3 set_analytics.py <your-token> -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon='{"token": "CLOUDFLARE_TOKEN_HERE"}'></script>

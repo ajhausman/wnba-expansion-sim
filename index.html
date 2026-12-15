@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WNBA Expansion Draft Simulator — Cleveland 2028, Detroit 2029, Philadelphia 2030</title>
+<title>WNBA Expansion Draft Simulator - Cleveland 2028, Detroit 2029, Philadelphia 2030</title>
 <meta name="description" content="Run the WNBA expansion drafts yourself. Protect five players per team, draft a roster, compare with friends. Built on 236 modelled players and stated assumptions.">
 <meta property="og:title" content="WNBA Expansion Draft Simulator">
 <meta property="og:description" content="Cleveland 2028, Detroit 2029, Philadelphia 2030. Protect five per team, draft a roster, argue about it.">
@@ -44,7 +44,7 @@ footer a{color:var(--accent)}
 team protects five players. Everyone else is available. You make the calls.</p>
 
 <div class="banner"><b>These are assumptions, not rules.</b> The WNBA has published nothing about
-these drafts — no rules, no dates, no protection number. This model assumes five protections per
+these drafts - no rules, no dates, no protection number. This model assumes five protections per
 team (the 2026 precedent, down from six in 2024), a single round, and one free-agent selection.
 It also assumes retention rates rather than contracts, because the March 2026 CBA reset produced
 almost no deals running through 2029. Everything here is a projection with its reasoning shown.</div>
@@ -53,18 +53,17 @@ almost no deals running through 2029. Everything here is a projection with its r
 <div class="grid">
   <a class="card" href="protection-board-2028.html">
     <div class="ct"><h3>Cleveland 2028</h3><span class="tag t-ready">Ready</span></div>
-    <div class="cd">15 teams, 220 candidates. Start here — this draft's results feed the next two.
+    <div class="cd">15 teams, 220 candidates. Start here - this draft's results feed the next two.
     Split the teams between friends, protect blind, reveal at once, then draft.</div></a>
 
   <a class="card soon" href="protection-board-2029.html">
-    <div class="ct"><h3>Detroit 2029</h3><span class="tag t-prov">Provisional</span></div>
-    <div class="cd">16 teams. Cleveland is in the pool, but with a placeholder roster until the
-    2028 draft is run. Playable, not yet accurate.</div></a>
+    <div class="ct"><h3>Detroit 2029</h3><span class="tag t-ready">Ready</span></div>
+    <div class="cd">16 teams. Cleveland is in the pool with the roster from our 2028 draft.</div></a>
 
   <a class="card soon" href="protection-board-2030.html">
     <div class="ct"><h3>Philadelphia 2030</h3><span class="tag t-prov">Provisional</span></div>
-    <div class="cd">17 teams — the first time Detroit has to expose players of its own. Needs both
-    earlier drafts run first.</div></a>
+    <div class="cd">17 teams - the first time Detroit has to expose players of its own. Needs the 2029
+    draft run first. Detroit is a placeholder until then.</div></a>
 
   <a class="card" href="resolution-board-2028.html">
     <div class="ct"><h3>Resolution board</h3><span class="tag t-res">Example</span></div>
@@ -75,7 +74,7 @@ almost no deals running through 2029. Everything here is a projection with its r
 <h2>How it works</h2>
 <ul>
 <li><b>Pick your protections.</b> Five per team. Players the model expects to be retired or gone
-by the draft year are greyed out — protect them anyway if you disagree.</li>
+by the draft year are greyed out - protect them anyway if you disagree.</li>
 <li><b>Draft.</b> One player from each team, plus one PUFA selection: a veteran whose contract has
 expired can be taken as a free agent, and you then hold exclusive negotiating rights.</li>
 <li><b>Compare.</b> Everyone drafts from the same exposed pool, so overlaps show agreement and
@@ -85,31 +84,29 @@ gaps show where someone saw something the others didn't.</li>
 
 <h2>What the numbers mean</h2>
 <ul>
-<li><b>P(roster)</b> — the odds she is on a roster at all that year. Driven by age and by how many
+<li><b>P(roster)</b> - the odds she is on a roster at all that year. Driven by age and by how many
 times she has to be re-signed first. Not a quality rating.</li>
-<li><b>Value</b> — tier weight × age curve × P(roster). Who you'd lose sleep over. It rewards
+<li><b>Value</b> - tier weight × age curve × P(roster). Who you'd lose sleep over. It rewards
 young certainty, so a 24-year-old under contract can outrank a better 34-year-old.</li>
-<li><b>Confidence</b> — how good the underlying <em>data</em> is, not how likely the projection.
+<li><b>Confidence</b> - how good the underlying <em>data</em> is, not how likely the projection.
 A player can be near-certain to be rostered and still be red, if that certainty rests on an
 unpublished CBA figure.</li>
 </ul>
 
 <h2>What this doesn't know</h2>
-<p class="small">No salaries — the constraint is roster spots, because the 2029 cap is a formula on
-revenue nobody can compute yet. No trade engine. Rookie-scale contract lengths are assumed to be
-four years, which the league has never published, and that assumption underpins the most certain
-players in the pool. Portland's birth years are unsourced. Roughly 70% of contract expirations for
-Washington, Toronto and Portland are unconfirmed and default to the pessimistic case.</p>
+<p class="small">No salaries: the constraint is roster spots, because future caps can't be known yet.
+No trade engine. Rookie deals are four seasons (confirmed), but whether the fourth year is a team
+option isn't. The 2027 and 2028 draft classes are projections from mock drafts.</p>
 
 <footer>
-Player data current to <b>2 August 2026</b>, including the Kelsey Plum and Aneesah Morrow trades
-at that day's deadline. Built by a Detroit fan, not by anyone with access.
+Player data current to <b>15 December 2026</b>, including the 2027 draft order and contracts
+checked against team cap sheets. Built by a Detroit fan, not by anyone with access.
 Not affiliated with the WNBA, the Detroit franchise, or any team. Team and player names are used
 descriptively. No league imagery is used anywhere on this site.
 </footer>
 </div>
 
-<!-- Cloudflare Web Analytics — cookieless, no fingerprinting, no consent banner needed.
+<!-- Cloudflare Web Analytics - cookieless, no fingerprinting, no consent banner needed.
      Set the token with: python3 set_analytics.py <your-token> -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon='{"token": "CLOUDFLARE_TOKEN_HERE"}'></script>
