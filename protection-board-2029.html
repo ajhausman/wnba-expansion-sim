@@ -833,24 +833,41 @@ function openDlg(mode, title, msg, text){
   dlg.showModal();
 }
 /* ===== shareable links: the export code rides in the page link after #p= ===== */
-function toLink(obj){
-  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+// #z= is compressed (shorter, for texting); #p= is plain, used by older browsers and older links
+async function toLink(obj){
+  let bytes = new TextEncoder().encode(JSON.stringify(obj)), tag = 'p';
+  if (window.CompressionStream){
+    const s = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    bytes = new Uint8Array(await new Response(s).arrayBuffer()); tag = 'z';
+  }
   let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
   const b64 = btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  return location.href.split('#')[0] + '#p=' + b64;
+  return location.href.split('#')[0] + '#' + tag + '=' + b64;
 }
-function fromLink(hash){
+async function fromLink(hash){
+  const tag = hash[1];
   let b64 = hash.slice(3).replace(/-/g,'+').replace(/_/g,'/');
   while (b64.length % 4) b64 += '=';
-  const bin = atob(b64);
-  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+  let bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  if (tag === 'z'){
+    if (!window.DecompressionStream) throw new Error('This browser is too old to open short links.');
+    const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    bytes = new Uint8Array(await new Response(s).arrayBuffer());
+  }
+  return new TextDecoder().decode(bytes);
+}
+function offerLink(obj){
+  toLink(obj).then(url => {
+    dlg.dataset.link = url;
+    document.getElementById('dlink').classList.remove('hide');
+  }).catch(() => {});
 }
 document.getElementById('dlink').onclick = () => {
   const url = dlg.dataset.link, b = document.getElementById('dlink');
   const done = () => { b.textContent = 'Link copied'; setTimeout(()=>b.textContent='Copy link',1400); };
   const fallback = () => {
     const ta = document.getElementById('dtext'); ta.value = url; ta.select(); document.execCommand('copy');
-    document.getElementById('dmsg').textContent = 'Here is the link. Send it to your group; opening it loads these protections.';
+    document.getElementById('dmsg').textContent = 'Here is the link. Send it to your group; opening it loads what you exported.';
     done();
   };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
@@ -868,8 +885,7 @@ document.getElementById('exp').onclick = () => {
     bad.length ? `Heads up: ${bad.length} team(s) not at ${PROT} - ${bad.join(', ')}.`
                : `${scope.length} team(s) exported.`,
     'PROTECTIONS ' + YEAR + '\n' + JSON.stringify(out, null, 1));
-  dlg.dataset.link = toLink(out);
-  document.getElementById('dlink').classList.remove('hide');
+  offerLink(out);
 };
 document.getElementById('expresults').onclick = () => {
   const people = S.people.filter(n => Object.keys(S.drafts[n]||{}).length);
@@ -884,10 +900,11 @@ document.getElementById('expresults').onclick = () => {
                people:S.people, assign:S.assign};
   TEAMS.forEach(t => out.protections[t] = [...S.picked[t]]);
   setPhase('done');
-  openDlg('export', 'Draft results - paste this back to Claude',
+  openDlg('export', 'Draft results',
     (missing.length ? `${missing.length} team(s) still have exposed players and no pick in the canonical roster: ${missing.join(', ')}. ` : '')
     + `Canonical roster is ${S.canonical}'s${people.length>1?` - the other ${people.length-1} are included for the record but do not carry forward.`:'.'}`,
     'RESULTS ' + YEAR + '\n' + JSON.stringify(out, null, 1));
+  offerLink(out);
 };
 document.getElementById('dcopy').onclick = () => {
   const ta=document.getElementById('dtext'); ta.select(); document.execCommand('copy');
@@ -930,6 +947,11 @@ document.getElementById('dok').onclick = () => {
     dlg.close();
     if (!S.me) S.me = obj.owner || S.people[0] || null;
     renderPeople();
+    if (obj.kind === 'results'){
+      setPhase('compare');
+      alert(`Loaded the draft results: ${Object.keys(S.drafts).length} roster(s), canonical is ${S.canonical || 'not set'}.`);
+      return;
+    }
     setPhase(S.phase === 'setup' ? 'reveal' : S.phase);
     alert(`Merged protections for ${merged} team(s).`);
     return;
@@ -941,14 +963,14 @@ const ft = document.getElementById('fteam');
 ft.innerHTML = '<option value="">All teams</option>' + TEAMS.map(t=>`<option>${esc(t)}</option>`).join('');
 renderPeople();
 setPhase('setup');
-if (location.hash.startsWith('#p=')){
-  let text = null;
-  try { text = fromLink(location.hash); } catch(err){ alert('That link looks broken or cut off, so nothing was loaded.'); }
+if (/^#[pz]=/.test(location.hash)){
+  const hash = location.hash;
   history.replaceState(null, '', location.href.split('#')[0]);
-  if (text){
-    openDlg('import', 'Shared protections', 'Loading the protections from the link you opened.', 'PROTECTIONS ' + YEAR + '\n' + text);
+  fromLink(hash).then(text => {
+    openDlg('import', 'Shared link', 'Loading what was shared in the link you opened.', text);
     document.getElementById('dok').click();
-  }
+  }).catch(err => alert('That link looks broken or cut off, so nothing was loaded.' +
+    (/too old/.test(err.message) ? ' ' + err.message : '')));
 }
 </script>
 <!-- Cloudflare Web Analytics - cookieless, no fingerprinting, no consent banner needed.
