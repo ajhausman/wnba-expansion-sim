@@ -109,14 +109,19 @@ def apply_updates(players, moves26):
     U = load("updates.json", {})
     owner = U.get("draft_2027_owner_by_pick", {})
     new27 = U.get("draft_2027_class", {}).get("players")
-    if new27:
-        players = [p for p in players if not (p["projected_draftee"] and p["projected_draftee"]["class"] == 2027)]
-        for d in new27:
+    for cls in (2027, 2028):
+        new = U.get(f"draft_{cls}_class", {}).get("players")
+        if not new:
+            continue
+        slot_owner = {p["projected_draftee"]["pick"]: p["projected_draftee"]["pick_owner"]
+                      for p in players if p["projected_draftee"] and p["projected_draftee"]["class"] == cls}
+        players = [p for p in players if not (p["projected_draftee"] and p["projected_draftee"]["class"] == cls)]
+        for d in new:
+            own = d.get("owner") or (owner[str(d["pick"])] if cls == 2027 else slot_owner[d["pick"]])
             players.append({"name": d["name"], "pos": d["pos"], "birth_year": d["birth_year"],
-                            "team_2026_08_02": None, "tier": d["tier"], "thru_raw": "2030", "thru_year": 2030,
+                            "team_2026_08_02": None, "tier": d["tier"], "thru_raw": str(cls + 3), "thru_year": cls + 3,
                             "thru_confirmed": False, "service_years": 0, "cored": False,
-                            "projected_draftee": {"class": 2027, "pick": d["pick"],
-                                                  "pick_owner": d.get("owner") or owner[str(d["pick"])]},
+                            "projected_draftee": {"class": cls, "pick": d["pick"], "pick_owner": own},
                             "confidence": "Low", "note": d["note"], "free_agent_after_2026": False})
     for p in players:
         d = p["projected_draftee"]

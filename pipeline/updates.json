@@ -799,5 +799,138 @@
    "Janelle Salaun": "Sixth Player of the Year off the bench; stays STARTER",
    "Awak Kuier": "26 starts but 18.6 mpg; stays ROTATION"
   }
+ },
+ "draft_2028_class": {
+  "_source": "research/prospects.csv, 2028 rows (Nov-Dec 2026 consensus of the two dated boards). Ruled 2026-12-15: refresh the 2028 class. Slots and owners stay as on the August board.",
+  "players": [
+   {
+    "pick": 1,
+    "name": "Sarah Strong",
+    "pos": "F",
+    "birth_year": 2006,
+    "tier": "STAR",
+    "note": "PROJECTED DRAFTEE. UConn, 2028 draft, consensus rank 1 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 2,
+    "name": "Mikayla Blakes",
+    "pos": "G",
+    "birth_year": 2005,
+    "tier": "STAR",
+    "note": "PROJECTED DRAFTEE. Vanderbilt, 2028 draft, consensus rank 2 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 3,
+    "name": "Toby Fournier",
+    "pos": "F",
+    "birth_year": 2005,
+    "tier": "STARTER",
+    "note": "PROJECTED DRAFTEE. Duke, 2028 draft, consensus rank 3 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 4,
+    "name": "Joyce Edwards",
+    "pos": "F",
+    "birth_year": 2006,
+    "tier": "STARTER",
+    "note": "PROJECTED DRAFTEE. South Carolina, 2028 draft, consensus rank 4 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 5,
+    "name": "Jaloni Cambridge",
+    "pos": "G",
+    "birth_year": 2006,
+    "tier": "STARTER",
+    "note": "PROJECTED DRAFTEE. Ohio State, 2028 draft, consensus rank 5 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 6,
+    "name": "Olivia Olson",
+    "pos": "G/W",
+    "birth_year": 2006,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. Michigan, 2028 draft, consensus rank 6 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 7,
+    "name": "Liv McGill",
+    "pos": "G",
+    "birth_year": 2006,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. Oklahoma State (boards disagree: some list Florida), 2028 draft, consensus rank 7 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 8,
+    "name": "Syla Swords",
+    "pos": "G",
+    "birth_year": 2006,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. Michigan, 2028 draft, consensus rank 8 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 9,
+    "name": "Kennedy Smith",
+    "pos": "W",
+    "birth_year": 2006,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. USC, 2028 draft, consensus rank 9 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 10,
+    "name": "Tilda Trygger",
+    "pos": "F",
+    "birth_year": 2006,
+    "tier": "FRINGE",
+    "note": "PROJECTED DRAFTEE. school UNVERIFIED, 2028 draft, consensus rank 10 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Single-source pick, low confidence. Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 11,
+    "name": "Jazzy Davidson",
+    "pos": "G/W",
+    "birth_year": 2006,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. USC, 2028 draft, consensus rank 11 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Single-source pick, low confidence. Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 12,
+    "name": "Sienna Betts",
+    "pos": "F/C",
+    "birth_year": 2006,
+    "tier": "ROTATION",
+    "note": "PROJECTED DRAFTEE. UCLA, 2028 draft, consensus rank 12 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Single-source pick, low confidence. Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 13,
+    "name": "Kiyomi McMiller",
+    "pos": "G",
+    "birth_year": 2006,
+    "tier": "FRINGE",
+    "note": "PROJECTED DRAFTEE. Penn State (one board lists Florida), 2028 draft, consensus rank 13 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 14,
+    "name": "Britt Prince",
+    "pos": "G",
+    "birth_year": 2006,
+    "tier": "FRINGE",
+    "note": "PROJECTED DRAFTEE. Nebraska, 2028 draft, consensus rank 14 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 15,
+    "name": "Berry Wallace",
+    "pos": "W",
+    "birth_year": 2006,
+    "tier": "FRINGE",
+    "note": "PROJECTED DRAFTEE. Illinois, 2028 draft, consensus rank 15 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   },
+   {
+    "pick": 16,
+    "name": "Te'Yala Delfosse",
+    "pos": "G",
+    "birth_year": 2006,
+    "tier": "FRINGE",
+    "note": "PROJECTED DRAFTEE. Michigan, 2028 draft, consensus rank 16 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Single-source pick, low confidence. Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
+   }
+  ]
  }
 }
