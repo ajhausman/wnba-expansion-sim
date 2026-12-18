@@ -57,6 +57,7 @@ def is_rookie_deal(p):
 
 RATESET = None
 LEGACY = False
+PICK_VIEW = False
 
 
 def resign_rate(p, rule, purpose="p"):
@@ -67,6 +68,8 @@ def resign_rate(p, rule, purpose="p"):
     if rs != "shipped":
         r = C["p_roster"]["resign_rate_sets"][rs]
     rr = r.get("restricted", r["cored"])
+    if PICK_VIEW and purpose == "p":
+        rr = 0.99  # the expansion team takes over the rights, so a restricted player counts as controlled
     if p["cored"]:
         return r["cored"]
     if rule == "rookie_deal" and is_rookie_deal(p):
@@ -208,6 +211,8 @@ def build(Y, rule=None, seed=None, refresh=None, legacy=False):
     data = {}
     for p in pool:
         P = p_roster(p, Y, rule, signals)
+        global PICK_VIEW
+        PICK_VIEW = True; Pp = p_roster(p, Y, rule, signals); PICK_VIEW = False
         age = Y - p["birth_year"]
         row = {"name": p["name"], "pos": p["pos"], "age": age, "tier": p["tier"],
                "thru": p["thru_raw"] if p["_fa_signed_after"] is None else str(p["_fa_signed_after"] + 1),
@@ -216,6 +221,8 @@ def build(Y, rule=None, seed=None, refresh=None, legacy=False):
                "cored": p["cored"], "draftee": bool(p["projected_draftee"]),
                "fa": p["_fa_signed_after"] is not None, "carried": False, "note": p["note"],
                "likely": P >= cut}
+        if not legacy:  # backtest fix B: the expansion team's view, used for the "likely pick" tag
+            row["pick"] = round(C["value"]["tier_weight"][p["tier"]] * age_mult(age) * Pp, 1)
         data.setdefault(p["team"], []).append(row)
     for t, ps in data.items():
         ps.sort(key=lambda r: (-r["likely"], -r["value"]))

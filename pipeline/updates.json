@@ -515,7 +515,9 @@
    "thru_year": 2026,
    "thru_confirmed": true,
    "rights_after": "reserved",
-   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/"
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/las-vegas-aces-11eaecc7-3575-e2fe-b611-2362f5011b0b/",
+   "team_2026_08_02": "Las Vegas",
+   "_source_fixC": "ESPN offseason guides, 1 Nov 2026 (abc7.com copy): rights status after 2026"
   },
   "Kaitlyn Chen": {
    "rights_after": "reserved",
@@ -536,7 +538,9 @@
   },
   "Maddy Westbeld": {
    "rights_after": "reserved",
-   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/"
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/phoenix-mercury-11eaecc7-357f-c1ca-b611-2362f5011b0b/",
+   "team_2026_08_02": "Phoenix",
+   "_source_fixC": "ESPN offseason guides, 1 Nov 2026 (abc7.com copy): rights status after 2026"
   },
   "Marta Suarez": {
    "thru_year": 2026,
@@ -596,7 +600,9 @@
   },
   "Sydney Taylor": {
    "tier": "STARTER",
-   "_tier_reason": "All-Rookie, 26 starts, 13.6 ppg"
+   "_tier_reason": "All-Rookie, 26 starts, 13.6 ppg",
+   "rights_after": "reserved",
+   "_source_fixC": "ESPN offseason guides, 1 Nov 2026 (abc7.com copy): rights status after 2026"
   },
   "Kiah Stokes": {
    "tier": "ROTATION",
@@ -604,7 +610,9 @@
   },
   "Han Xu": {
    "tier": "ROTATION",
-   "_tier_reason": "44 games, PER 18.3"
+   "_tier_reason": "44 games, PER 18.3",
+   "rights_after": "reserved",
+   "_source_fixC": "ESPN offseason guides, 1 Nov 2026 (abc7.com copy): rights status after 2026"
   },
   "Jacy Sheldon": {
    "tier": "ROTATION",
@@ -645,6 +653,23 @@
   "Ezi Magbegor": {
    "tier": "STARTER",
    "_tier_reason": "14 games and a September ACL tear; 2025 was a starter line too"
+  },
+  "Chloe Bibby": {
+   "team_2026_08_02": "Minnesota",
+   "rights_after": "reserved",
+   "_source_fixC": "ESPN offseason guides, 1 Nov 2026 (abc7.com copy): rights status after 2026"
+  },
+  "Antonia Delaere": {
+   "rights_after": "reserved",
+   "_source_fixC": "ESPN offseason guides, 1 Nov 2026 (abc7.com copy): rights status after 2026"
+  },
+  "Lexi Held": {
+   "rights_after": "reserved",
+   "_source_fixC": "ESPN offseason guides, 1 Nov 2026 (abc7.com copy): rights status after 2026"
+  },
+  "Taylor Thierry": {
+   "rights_after": "reserved",
+   "_source_fixC": "ESPN offseason guides, 1 Nov 2026 (abc7.com copy): rights status after 2026"
   }
  },
  "signals": {
