@@ -55,20 +55,6 @@
    "exposed": 1.0,
    "likely_pick": 1.0
   },
-  "DiJonai Carrington": {
-   "board_team": "Atlanta",
-   "same_team": 0.007,
-   "other_teams": {
-    "New York": 0.456,
-    "Las Vegas": 0.397,
-    "Indiana": 0.06,
-    "Houston": 0.056
-   },
-   "likely": 1.0,
-   "protected": 0.402,
-   "exposed": 0.598,
-   "likely_pick": 0.0
-  },
   "Jordin Canada": {
    "board_team": "Atlanta",
    "same_team": 1.0,
@@ -247,6 +233,19 @@
    "protected": 0.0,
    "exposed": 1.0,
    "likely_pick": 0.0
+  },
+  "Awak Kuier": {
+   "board_team": "Cleveland",
+   "same_team": 0.607,
+   "other_teams": {
+    "Houston": 0.241,
+    "Las Vegas": 0.038,
+    "New York": 0.034
+   },
+   "likely": 1.0,
+   "protected": 0.046,
+   "exposed": 0.954,
+   "likely_pick": 0.015
   },
   "Raven Johnson": {
    "board_team": "Cleveland",
@@ -793,19 +792,6 @@
    "protected": 0.992,
    "exposed": 0.008,
    "likely_pick": 0.008
-  },
-  "Awak Kuier": {
-   "board_team": "Houston",
-   "same_team": 0.241,
-   "other_teams": {
-    "Cleveland": 0.607,
-    "Las Vegas": 0.038,
-    "New York": 0.034
-   },
-   "likely": 1.0,
-   "protected": 0.046,
-   "exposed": 0.954,
-   "likely_pick": 0.015
   },
   "Jordan Horston": {
    "board_team": "Houston",
@@ -1523,20 +1509,6 @@
    "exposed": 1.0,
    "likely_pick": 1.0
   },
-  "Dana Evans": {
-   "board_team": "Seattle",
-   "same_team": 0.007,
-   "other_teams": {
-    "Las Vegas": 0.403,
-    "New York": 0.328,
-    "Indiana": 0.125,
-    "Houston": 0.098
-   },
-   "likely": 1.0,
-   "protected": 0.013,
-   "exposed": 0.987,
-   "likely_pick": 0.351
-  },
   "Diamond Miller": {
    "board_team": "Seattle",
    "same_team": 0.708,
@@ -1812,6 +1784,19 @@
    "exposed": 0.598,
    "likely_pick": 0.396
   },
+  "Dana Evans": {
+   "board_team": "Las Vegas",
+   "same_team": 0.403,
+   "other_teams": {
+    "New York": 0.328,
+    "Indiana": 0.125,
+    "Houston": 0.098
+   },
+   "likely": 1.0,
+   "protected": 0.013,
+   "exposed": 0.987,
+   "likely_pick": 0.351
+  },
   "Janiah Barker": {
    "board_team": "Las Vegas",
    "same_team": 1.0,
@@ -1941,6 +1926,19 @@
    "protected": 0.0,
    "exposed": 1.0,
    "likely_pick": 1.0
+  },
+  "DiJonai Carrington": {
+   "board_team": "New York",
+   "same_team": 0.456,
+   "other_teams": {
+    "Las Vegas": 0.397,
+    "Indiana": 0.06,
+    "Houston": 0.056
+   },
+   "likely": 1.0,
+   "protected": 0.402,
+   "exposed": 0.598,
+   "likely_pick": 0.0
   },
   "Chennedy Carter": {
    "board_team": "New York",
@@ -2298,13 +2296,13 @@
    "likely_players_min": 11,
    "median": 12,
    "max": 13,
-   "board": 13
+   "board": 12
   },
   "Cleveland": {
    "likely_players_min": 13,
    "median": 15,
    "max": 15,
-   "board": 14
+   "board": 15
   },
   "Chicago": {
    "likely_players_min": 10,
@@ -2328,7 +2326,7 @@
    "likely_players_min": 11,
    "median": 12,
    "max": 13,
-   "board": 12
+   "board": 11
   },
   "Los Angeles": {
    "likely_players_min": 11,
@@ -2358,7 +2356,7 @@
    "likely_players_min": 12,
    "median": 13,
    "max": 14,
-   "board": 14
+   "board": 13
   },
   "Indiana": {
    "likely_players_min": 11,
@@ -2370,13 +2368,13 @@
    "likely_players_min": 10,
    "median": 11,
    "max": 12,
-   "board": 10
+   "board": 11
   },
   "New York": {
    "likely_players_min": 11,
    "median": 12,
    "max": 13,
-   "board": 11
+   "board": 12
   },
   "Washington": {
    "likely_players_min": 15,

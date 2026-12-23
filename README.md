@@ -7,7 +7,7 @@ friends. Static HTML, no backend, no cookies. A cookie-free visitor counter coun
 (see Privacy below).
 
 **Live:** https://ajhausman.github.io/wnba-expansion-sim/
-**Player data current to:** 15 December 2026 (2027 draft order, contracts checked against team cap sheets)
+**Player data current to:** 23 December 2026 (2027 draft order, contracts and salaries checked against Spotrac team cap sheets)
 
 ---
 
@@ -19,6 +19,7 @@ number. The league usually announces the mechanics a week or two before.
 So everything here is an assumption, stated openly:
 
 - **5 protections per team.** That's the 2026 precedent (Toronto and Portland), down from 6 in 2024.
+  Each board lets you switch to 4 or 6, and turn the free-agent pick off, before protecting starts.
 - **Single round**, one selection per existing team. 2026 used two rounds because two teams
   entered together. These teams enter alone.
 - **One PUFA selection.** A player with 5+ years of service whose contract is done can be taken
@@ -36,7 +37,10 @@ There is no precedent for a cored player being taken in an expansion draft.
 |---|---|
 | **P(roster)** | Odds she is on a WNBA roster that year at all. Driven by age and by how many re-signing decisions stand between now and then. Not a quality rating. |
 | **Value** | Tier weight × age curve × P(roster). Protection priority. Rewards young certainty, so a 24-year-old under contract can outrank a better 34-year-old. |
+| **Pay % cap** | Her cap hit for the draft season as a share of that season's cap (Spotrac, December 2026). A * marks an estimate: past her contract she keeps her last known share, draftees use the rookie scale, and anyone unknown gets the minimum. |
 | **Confidence** | Quality of the underlying data, not of the projection. |
+| **here in N% of runs** | Shown when a player lands on that team in under 80% of 1,000 simulated free agencies. |
+| **likely pick** | In the draft step, the player the model expects the expansion team to take from each team. |
 
 ## How the model works
 
@@ -63,19 +67,28 @@ There is no precedent for a cored player being taken in an expansion draft.
 - **Draft results carry forward.** The Cleveland draft you resolve becomes Cleveland's roster on
   the 2029 board.
 - The random draws are seeded per player, so the boards come out the same every time, and
-  changing one player doesn't reshuffle anyone else.
+  changing one player doesn't reshuffle anyone else. The boards show the most typical of 1,000
+  runs, so no player sits somewhere she lands only rarely.
+- **Core rule (2026 CBA):** from 2027 on, only a player with six or fewer years of service can be
+  cored, so today's cored veterans lose that protection when their deals end.
+- **The likely pick** uses the expansion team's view: rights it takes over count as controlled,
+  and a big salary lowers a player's appeal by up to a quarter. Checked against the real 2024 and
+  2026 drafts (the salary part couldn't be, since past salaries weren't collected).
 
 Tiers (STAR, STARTER, ROTATION, FRINGE) were reviewed against full 2026 season stats and honors.
 
 ## Known limitations
 
-- **No salaries.** The constraint is roster spots. The future caps can't be known yet, so salary
-  matching would be invented precision.
+- **Salaries are shares of the cap, not a hard limit.** Nothing stops a roster from going over.
+  The 2027 and 2028 caps are Spotrac projections ($8.25M and $9.75M); later seasons are estimates.
+- **Guessing the pick is the weak part.** In the backtest, the model's top exposed player was the
+  real pick 8 of 33 times. Its protections matched or beat ESPN's predictions.
 - **No trade engine.** Completed trades are in the data. Future ones aren't modeled.
 - **Rookie deals are four seasons.** That's confirmed. Whether the fourth year is a team option
   under the 2026 CBA isn't.
 - **2027 and 2028 draft classes are projections** from December 2026 mock drafts. JuJu Watkins
-  and Hannah Hidalgo may stay in school. The 2028 class still uses August 2026 names.
+  and Hannah Hidalgo may stay in school. The 2028 class uses November and December 2026 rankings;
+  picks 10 to 16 come from a single source.
 - **No overseas departures** and no EPIC extensions beyond deals already signed.
 
 ## Files
@@ -100,7 +113,8 @@ browser and it works.
 3. **Reveal.** All protection lists at once.
 4. **Draft.** Each person builds their own roster from the same exposed pool.
 5. **Compare.** Side by side, with consensus and solo picks flagged. Pick one as canonical.
-6. **Export.** Nothing saves automatically.
+6. **Export or share.** Nothing saves automatically. "Copy link" makes a link that opens your
+   protections or draft results on any device. "Computer drafts the rest" fills any team you skip.
 
 ## Privacy
 

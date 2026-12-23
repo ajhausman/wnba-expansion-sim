@@ -31,3 +31,9 @@ The shown board is one run (seed 20261215). Some of its free-agent landings are 
 
 ## Open question for Andrew
 The shown board could use the most typical run instead of one fixed seed, so rare landings like Miller in Atlanta stop showing. Not changed.
+
+## Update 2026-12-23: boards now show the most typical run
+`typical.py` scores each of 1,000 runs by how common its landings are and picks the highest. Seed 865
+(score 0.962) replaced 20261215 (0.954, ranked 425th). Likely players in a rare spot (under 20% of
+runs): 2029 went from 2 to 0, 2030 from 4 to 0. Six team notes rewritten. Odds were rerun after the
+salary, core-rule and Spotrac contract fixes, so the rare landings listed above are out of date.
