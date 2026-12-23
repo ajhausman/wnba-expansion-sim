@@ -1,0 +1,2426 @@
+{
+ "runs": 1000,
+ "players": {
+  "Rhyne Howard": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Angel Reese": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Allisha Gray": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Naz Hillmon": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Brionna Jones": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.99,
+   "exposed": 0.01,
+   "likely_pick": 0.007
+  },
+  "Jordin Canada": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.395
+  },
+  "Diamond Miller": {
+   "board_team": "Atlanta",
+   "same_team": 0.002,
+   "other_teams": {
+    "Seattle": 0.75,
+    "New York": 0.087,
+    "Detroit": 0.06,
+    "Houston": 0.043
+   },
+   "likely": 1.0,
+   "protected": 0.21,
+   "exposed": 0.79,
+   "likely_pick": 0.009
+  },
+  "Laura Juskaite": {
+   "board_team": "Atlanta",
+   "same_team": 0.975,
+   "other_teams": {
+    "Detroit": 0.008,
+    "Golden State": 0.007,
+    "Indiana": 0.007
+   },
+   "likely": 1.0,
+   "protected": 0.012,
+   "exposed": 0.988,
+   "likely_pick": 0.002
+  },
+  "Isobel Borlase": {
+   "board_team": "Atlanta",
+   "same_team": 0.606,
+   "other_teams": {
+    "Detroit": 0.244,
+    "Houston": 0.112,
+    "Dallas": 0.014
+   },
+   "likely": 1.0,
+   "protected": 0.173,
+   "exposed": 0.827,
+   "likely_pick": 0.031
+  },
+  "Indya Nivar": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Teaira McCowan": {
+   "board_team": "Atlanta",
+   "same_team": 0.994,
+   "other_teams": {
+    "Detroit": 0.002,
+    "Houston": 0.002,
+    "Las Vegas": 0.001
+   },
+   "likely": 0.006,
+   "protected": 0.0,
+   "exposed": 0.006,
+   "likely_pick": 0.0
+  },
+  "Valeriane Ayayi": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Amy Okonkwo": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "DeWanna Bonner": {
+   "board_team": "Atlanta",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Ezi Magbegor": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Satou Sabally": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Arike Ogunbowale": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sarah Ashlee Barker": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "S'Mya Nichols": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Talaysia Cooper": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Khamil Pierre": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Syla Swords": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Janelle Salaun": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 1.0
+  },
+  "Madina Okot": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Raven Johnson": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Megan Gustafson": {
+   "board_team": "Cleveland",
+   "same_team": 0.976,
+   "other_teams": {
+    "Detroit": 0.006,
+    "Golden State": 0.005,
+    "Las Vegas": 0.004
+   },
+   "likely": 0.024,
+   "protected": 0.004,
+   "exposed": 0.02,
+   "likely_pick": 0.001
+  },
+  "Natasha Cloud": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Betnijah Laney-Hamilton": {
+   "board_team": "Cleveland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Azzi Fudd": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Paige Bueckers": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Chloe Kitts": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Jessica Shepard": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Te-Hina Paopao": {
+   "board_team": "Dallas",
+   "same_team": 0.028,
+   "other_teams": {
+    "Atlanta": 0.59,
+    "Detroit": 0.208,
+    "Houston": 0.153
+   },
+   "likely": 1.0,
+   "protected": 0.377,
+   "exposed": 0.623,
+   "likely_pick": 0.612
+  },
+  "Alanna Smith": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.869,
+   "exposed": 0.131,
+   "likely_pick": 0.0
+  },
+  "Zia Cooke": {
+   "board_team": "Dallas",
+   "same_team": 0.999,
+   "other_teams": {
+    "Atlanta": 0.001
+   },
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.428
+  },
+  "Berry Wallace": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Haley Jones": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Costanza Verona": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sug Sutton": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Odyssey Sims": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Alysha Clark": {
+   "board_team": "Dallas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kamilla Cardoso": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Jazzy Davidson": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Rickea Jackson": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Gabriela Jaquez": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Azura Stevens": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sydney Taylor": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 1.0
+  },
+  "Nyadiew Puoch": {
+   "board_team": "Chicago",
+   "same_team": 0.995,
+   "other_teams": {
+    "Detroit": 0.003,
+    "New York": 0.001,
+    "Minnesota": 0.001
+   },
+   "likely": 1.0,
+   "protected": 0.004,
+   "exposed": 0.996,
+   "likely_pick": 0.001
+  },
+  "Jacy Sheldon": {
+   "board_team": "Chicago",
+   "same_team": 0.931,
+   "other_teams": {
+    "Detroit": 0.018,
+    "Golden State": 0.013,
+    "Seattle": 0.013
+   },
+   "likely": 1.0,
+   "protected": 0.032,
+   "exposed": 0.968,
+   "likely_pick": 0.014
+  },
+  "Sarah Cisse": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Ashlyn Watkins": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Raquel Carrera": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Aicha Coulibaly": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Kierstan Bell": {
+   "board_team": "Chicago",
+   "same_team": 0.925,
+   "other_teams": {
+    "Detroit": 0.039,
+    "Golden State": 0.012,
+    "Indiana": 0.009
+   },
+   "likely": 0.075,
+   "protected": 0.05,
+   "exposed": 0.025,
+   "likely_pick": 0.005
+  },
+  "Rachel Banham": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Skylar Diggins": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Courtney Vandersloot": {
+   "board_team": "Chicago",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Olivia Miles": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Napheesa Collier": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sienna Betts": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Anastasiia Olairi Kosu": {
+   "board_team": "Minnesota",
+   "same_team": 0.563,
+   "other_teams": {
+    "Detroit": 0.354,
+    "Houston": 0.079,
+    "Indiana": 0.003
+   },
+   "likely": 1.0,
+   "protected": 0.996,
+   "exposed": 0.004,
+   "likely_pick": 0.003
+  },
+  "Courtney Williams": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.976,
+   "exposed": 0.024,
+   "likely_pick": 0.023
+  },
+  "DiJonai Carrington": {
+   "board_team": "Minnesota",
+   "same_team": 0.018,
+   "other_teams": {
+    "New York": 0.569,
+    "Detroit": 0.257,
+    "Houston": 0.075,
+    "Dallas": 0.031
+   },
+   "likely": 0.431,
+   "protected": 0.232,
+   "exposed": 0.199,
+   "likely_pick": 0.047
+  },
+  "Ainhoa Risacher": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.375,
+   "exposed": 0.625,
+   "likely_pick": 0.587
+  },
+  "Grace VanSlooten": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Liatu King": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.375
+  },
+  "Kayla McBride": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Myisha Hines-Allen": {
+   "board_team": "Minnesota",
+   "same_team": 0.994,
+   "other_teams": {
+    "Detroit": 0.002,
+    "Golden State": 0.001,
+    "Indiana": 0.001
+   },
+   "likely": 0.006,
+   "protected": 0.001,
+   "exposed": 0.005,
+   "likely_pick": 0.0
+  },
+  "Chloe Bibby": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Eliska Hamzova": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Natasha Howard": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Antonia Delaere": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Madison Booker": {
+   "board_team": "Houston",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Joyce Edwards": {
+   "board_team": "Houston",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Leila Lacan": {
+   "board_team": "Houston",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Aaliyah Edwards": {
+   "board_team": "Houston",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Aziaha James": {
+   "board_team": "Houston",
+   "same_team": 0.068,
+   "other_teams": {
+    "Dallas": 0.553,
+    "Detroit": 0.376,
+    "Las Vegas": 0.001
+   },
+   "likely": 1.0,
+   "protected": 0.423,
+   "exposed": 0.577,
+   "likely_pick": 0.574
+  },
+  "Saniya Rivers": {
+   "board_team": "Houston",
+   "same_team": 0.58,
+   "other_teams": {
+    "Detroit": 0.327,
+    "Dallas": 0.053,
+    "Indiana": 0.023
+   },
+   "likely": 1.0,
+   "protected": 0.703,
+   "exposed": 0.297,
+   "likely_pick": 0.268
+  },
+  "Jordan Horston": {
+   "board_team": "Houston",
+   "same_team": 0.927,
+   "other_teams": {
+    "Seattle": 0.027,
+    "Detroit": 0.015,
+    "Golden State": 0.014
+   },
+   "likely": 1.0,
+   "protected": 0.09,
+   "exposed": 0.91,
+   "likely_pick": 0.549
+  },
+  "Nell Angloma": {
+   "board_team": "Houston",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.043
+  },
+  "Gianna Kneepkens": {
+   "board_team": "Houston",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Charlisse Leger-Walker": {
+   "board_team": "Houston",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Hailey Van Lith": {
+   "board_team": "Houston",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Olivia Nelson-Ododa": {
+   "board_team": "Houston",
+   "same_team": 0.995,
+   "other_teams": {
+    "Minnesota": 0.002,
+    "Chicago": 0.001,
+    "Golden State": 0.001
+   },
+   "likely": 0.005,
+   "protected": 0.004,
+   "exposed": 0.001,
+   "likely_pick": 0.0
+  },
+  "Brittney Griner": {
+   "board_team": "Houston",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Awak Kuier": {
+   "board_team": "Detroit",
+   "same_team": 0.152,
+   "other_teams": {
+    "Cleveland": 0.608,
+    "Houston": 0.141,
+    "Las Vegas": 0.035
+   },
+   "likely": 1.0,
+   "protected": 0.321,
+   "exposed": 0.679,
+   "likely_pick": 0.028
+  },
+  "Aneesah Morrow": {
+   "board_team": "Detroit",
+   "same_team": 0.375,
+   "other_teams": {
+    "Cleveland": 0.554,
+    "Houston": 0.07,
+    "Atlanta": 0.001
+   },
+   "likely": 1.0,
+   "protected": 0.419,
+   "exposed": 0.581,
+   "likely_pick": 0.022
+  },
+  "Dana Evans": {
+   "board_team": "Detroit",
+   "same_team": 0.372,
+   "other_teams": {
+    "Minnesota": 0.391,
+    "Houston": 0.103,
+    "Dallas": 0.045
+   },
+   "likely": 0.609,
+   "protected": 0.367,
+   "exposed": 0.242,
+   "likely_pick": 0.022
+  },
+  "Juste Jocyte": {
+   "board_team": "Detroit",
+   "same_team": 0.233,
+   "other_teams": {
+    "Golden State": 0.59,
+    "Houston": 0.113,
+    "Atlanta": 0.036
+   },
+   "likely": 1.0,
+   "protected": 0.685,
+   "exposed": 0.315,
+   "likely_pick": 0.071
+  },
+  "Jaloni Cambridge": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Oluchi Okananwa": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Ariel Atkins": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Rae Burrell": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Monique Akoa Makani": {
+   "board_team": "Los Angeles",
+   "same_team": 0.995,
+   "other_teams": {
+    "Detroit": 0.002,
+    "Indiana": 0.001,
+    "Houston": 0.001
+   },
+   "likely": 1.0,
+   "protected": 0.974,
+   "exposed": 0.026,
+   "likely_pick": 0.026
+  },
+  "Cameron Brink": {
+   "board_team": "Los Angeles",
+   "same_team": 0.608,
+   "other_teams": {
+    "Detroit": 0.134,
+    "Houston": 0.131,
+    "Dallas": 0.048
+   },
+   "likely": 1.0,
+   "protected": 0.308,
+   "exposed": 0.692,
+   "likely_pick": 0.635
+  },
+  "Mackenzie Holmes": {
+   "board_team": "Los Angeles",
+   "same_team": 0.983,
+   "other_teams": {
+    "Indiana": 0.008,
+    "Atlanta": 0.004,
+    "Detroit": 0.002
+   },
+   "likely": 1.0,
+   "protected": 0.004,
+   "exposed": 0.996,
+   "likely_pick": 0.367
+  },
+  "Dearica Hamby": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.001,
+   "exposed": 0.999,
+   "likely_pick": 0.0
+  },
+  "Chance Gray": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Sika Kone": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Ta'Niya Latson": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.003
+  },
+  "Jihyun Park": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Laura Ziegler": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Erica Wheeler": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Emma Cannon": {
+   "board_team": "Los Angeles",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Toby Fournier": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Natasha Mack": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kahleah Copper": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kelsey Plum": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Maddy Siegrist": {
+   "board_team": "Phoenix",
+   "same_team": 0.983,
+   "other_teams": {
+    "Golden State": 0.004,
+    "Los Angeles": 0.003,
+    "Indiana": 0.003
+   },
+   "likely": 1.0,
+   "protected": 0.992,
+   "exposed": 0.008,
+   "likely_pick": 0.001
+  },
+  "Maddy Westbeld": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.014,
+   "exposed": 0.986,
+   "likely_pick": 0.986
+  },
+  "Shay Ciezki": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.014
+  },
+  "Marta Suarez": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Noemie Brochant": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Alyssa Thomas": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Lexi Held": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kathryn Westbeld": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sha Carter": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Elizabeth Williams": {
+   "board_team": "Phoenix",
+   "same_team": 0.607,
+   "other_teams": {
+    "Seattle": 0.133,
+    "New York": 0.129,
+    "Indiana": 0.049
+   },
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sami Whitcomb": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Veronica Burton": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Gabby Williams": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kymora Johnson": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.993,
+   "exposed": 0.007,
+   "likely_pick": 0.003
+  },
+  "Britt Prince": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.972,
+   "exposed": 0.028,
+   "likely_pick": 0.021
+  },
+  "Ashlon Jackson": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.364,
+   "exposed": 0.636,
+   "likely_pick": 0.0
+  },
+  "Laeticia Amihere": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.938
+  },
+  "Iliana Rupert": {
+   "board_team": "Golden State",
+   "same_team": 0.825,
+   "other_teams": {
+    "Detroit": 0.097,
+    "Houston": 0.022,
+    "Indiana": 0.015
+   },
+   "likely": 0.175,
+   "protected": 0.132,
+   "exposed": 0.043,
+   "likely_pick": 0.002
+  },
+  "Kennedy Burke": {
+   "board_team": "Golden State",
+   "same_team": 0.98,
+   "other_teams": {
+    "Detroit": 0.009,
+    "Seattle": 0.005,
+    "Indiana": 0.004
+   },
+   "likely": 0.02,
+   "protected": 0.008,
+   "exposed": 0.012,
+   "likely_pick": 0.0
+  },
+  "Katie Lou Samuelson": {
+   "board_team": "Golden State",
+   "same_team": 0.928,
+   "other_teams": {
+    "Detroit": 0.042,
+    "Houston": 0.009,
+    "Indiana": 0.008
+   },
+   "likely": 0.073,
+   "protected": 0.037,
+   "exposed": 0.036,
+   "likely_pick": 0.007
+  },
+  "Kaila Charles": {
+   "board_team": "Golden State",
+   "same_team": 0.903,
+   "other_teams": {
+    "Detroit": 0.048,
+    "Indiana": 0.015,
+    "Houston": 0.013
+   },
+   "likely": 0.097,
+   "protected": 0.04,
+   "exposed": 0.057,
+   "likely_pick": 0.009
+  },
+  "Marine Johannes": {
+   "board_team": "Golden State",
+   "same_team": 0.985,
+   "other_teams": {
+    "Detroit": 0.007,
+    "Indiana": 0.007,
+    "Los Angeles": 0.001
+   },
+   "likely": 0.021,
+   "protected": 0.006,
+   "exposed": 0.015,
+   "likely_pick": 0.003
+  },
+  "Kayla Thornton": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Ashten Prechtel": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Miela Sowah": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Nadia Fingall": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kiah Stokes": {
+   "board_team": "Golden State",
+   "same_team": 0.923,
+   "other_teams": {
+    "New York": 0.076,
+    "Houston": 0.001
+   },
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Tiffany Hayes": {
+   "board_team": "Golden State",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Aliyah Boston": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Caitlin Clark": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kelsey Mitchell": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Lexie Hull": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "MiLaysia Fulwiley": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Monique Billings": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.002
+  },
+  "Kaitlyn Chen": {
+   "board_team": "Indiana",
+   "same_team": 0.944,
+   "other_teams": {
+    "Golden State": 0.019,
+    "Houston": 0.015,
+    "Detroit": 0.014
+   },
+   "likely": 1.0,
+   "protected": 0.041,
+   "exposed": 0.959,
+   "likely_pick": 0.009
+  },
+  "Makayla Timpson": {
+   "board_team": "Indiana",
+   "same_team": 0.981,
+   "other_teams": {
+    "Detroit": 0.007,
+    "Golden State": 0.003,
+    "Chicago": 0.003
+   },
+   "likely": 1.0,
+   "protected": 0.014,
+   "exposed": 0.986,
+   "likely_pick": 0.981
+  },
+  "Kiyomi McMiller": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Kyara Linskens": {
+   "board_team": "Indiana",
+   "same_team": 0.971,
+   "other_teams": {
+    "Golden State": 0.013,
+    "Detroit": 0.007,
+    "Chicago": 0.005
+   },
+   "likely": 1.0,
+   "protected": 0.005,
+   "exposed": 0.995,
+   "likely_pick": 0.003
+  },
+  "Bree Hall": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Cecilia Zandalasini": {
+   "board_team": "Indiana",
+   "same_team": 0.314,
+   "other_teams": {
+    "Detroit": 0.437,
+    "Dallas": 0.113,
+    "Houston": 0.077
+   },
+   "likely": 0.687,
+   "protected": 0.336,
+   "exposed": 0.351,
+   "likely_pick": 0.066
+  },
+  "Tyasha Harris": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Damiris Dantas": {
+   "board_team": "Indiana",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Jackie Young": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "A'ja Wilson": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "NaLyssa Smith": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Te'Yala Delfosse": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.995,
+   "exposed": 0.005,
+   "likely_pick": 0.005
+  },
+  "Maya Caldwell": {
+   "board_team": "Las Vegas",
+   "same_team": 0.976,
+   "other_teams": {
+    "Golden State": 0.012,
+    "Detroit": 0.006,
+    "Atlanta": 0.003
+   },
+   "likely": 1.0,
+   "protected": 0.9,
+   "exposed": 0.1,
+   "likely_pick": 0.091
+  },
+  "Jewell Loyd": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.006,
+   "exposed": 0.994,
+   "likely_pick": 0.0
+  },
+  "Janiah Barker": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Justine Pissott": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.907
+  },
+  "Chelsea Gray": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sophie Cunningham": {
+   "board_team": "Las Vegas",
+   "same_team": 0.994,
+   "other_teams": {
+    "Detroit": 0.004,
+    "Chicago": 0.001,
+    "New York": 0.001
+   },
+   "likely": 0.006,
+   "protected": 0.0,
+   "exposed": 0.006,
+   "likely_pick": 0.0
+  },
+  "Brianna Turner": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Stephanie Talbot": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Cheyenne Parker-Tyus": {
+   "board_team": "Las Vegas",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Clara Strack": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sabrina Ionescu": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Leonie Fiebich": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Pauline Astier": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Breanna Stewart": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.906,
+   "exposed": 0.094,
+   "likely_pick": 0.085
+  },
+  "Jonquel Jones": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.82
+  },
+  "Tilda Trygger": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Marine Fauthoux": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Han Xu": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Chennedy Carter": {
+   "board_team": "New York",
+   "same_team": 0.337,
+   "other_teams": {
+    "Detroit": 0.418,
+    "Houston": 0.094,
+    "Dallas": 0.071
+   },
+   "likely": 0.663,
+   "protected": 0.357,
+   "exposed": 0.306,
+   "likely_pick": 0.056
+  },
+  "Kia Nurse": {
+   "board_team": "New York",
+   "same_team": 0.917,
+   "other_teams": {
+    "Detroit": 0.035,
+    "Houston": 0.015,
+    "Golden State": 0.014
+   },
+   "likely": 0.084,
+   "protected": 0.007,
+   "exposed": 0.077,
+   "likely_pick": 0.009
+  },
+  "Nia Coffey": {
+   "board_team": "New York",
+   "same_team": 0.996,
+   "other_teams": {
+    "Los Angeles": 0.001,
+    "Minnesota": 0.001,
+    "Detroit": 0.001
+   },
+   "likely": 0.005,
+   "protected": 0.0,
+   "exposed": 0.005,
+   "likely_pick": 0.001
+  },
+  "Anneli Maley": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Rebecca Allen": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Rebekah Gardner": {
+   "board_team": "New York",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sarah Strong": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Hannah Hidalgo": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Dominique Malonga": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Awa Fam": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Flaujae Johnson": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Natisha Hiedeman": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Jade Melbourne": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 1.0
+  },
+  "Emma Cechova": {
+   "board_team": "Seattle",
+   "same_team": 0.024,
+   "other_teams": {
+    "Portland": 0.905,
+    "Detroit": 0.033,
+    "Houston": 0.014
+   },
+   "likely": 1.0,
+   "protected": 0.061,
+   "exposed": 0.939,
+   "likely_pick": 0.003
+  },
+  "Dorka Juhasz": {
+   "board_team": "Seattle",
+   "same_team": 0.805,
+   "other_teams": {
+    "New York": 0.062,
+    "Detroit": 0.045,
+    "Indiana": 0.033
+   },
+   "likely": 1.0,
+   "protected": 0.073,
+   "exposed": 0.927,
+   "likely_pick": 0.065
+  },
+  "Emily Engstler": {
+   "board_team": "Seattle",
+   "same_team": 0.911,
+   "other_teams": {
+    "New York": 0.025,
+    "Detroit": 0.022,
+    "Indiana": 0.016
+   },
+   "likely": 1.0,
+   "protected": 0.034,
+   "exposed": 0.966,
+   "likely_pick": 0.025
+  },
+  "Taina Mair": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Taylor Thierry": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Joyner Holmes": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Stefanie Dolson": {
+   "board_team": "Seattle",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Mikayla Blakes": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Shakira Austin": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Mikaylah Williams": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Sonia Citron": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kiki Iriafen": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Lauren Betts": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 1.0
+  },
+  "Georgia Amoore": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Kennedy Smith": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Cotie McMahon": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Cassandre Prosper": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Angela Dugalic": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Lucy Olsen": {
+   "board_team": "Washington",
+   "same_team": 0.593,
+   "other_teams": {
+    "Detroit": 0.252,
+    "Houston": 0.083,
+    "Atlanta": 0.034
+   },
+   "likely": 1.0,
+   "protected": 0.158,
+   "exposed": 0.842,
+   "likely_pick": 0.033
+  },
+  "Alicia Florez": {
+   "board_team": "Washington",
+   "same_team": 0.995,
+   "other_teams": {
+    "Atlanta": 0.003,
+    "Dallas": 0.001,
+    "Detroit": 0.001
+   },
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Raegan Beers": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Rori Harmon": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Darianna Littlepage-Buggs": {
+   "board_team": "Washington",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "JuJu Watkins": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kiki Rice": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Liv McGill": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Marina Mabrey": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Julie Allemand": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Brittney Sykes": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 1.0
+  },
+  "Teonni Key": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Aaliyah Nye": {
+   "board_team": "Toronto",
+   "same_team": 0.999,
+   "other_teams": {
+    "Houston": 0.001
+   },
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Nyara Sabally": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Michaela Onyenwere": {
+   "board_team": "Toronto",
+   "same_team": 0.984,
+   "other_teams": {
+    "Detroit": 0.003,
+    "Indiana": 0.003,
+    "Las Vegas": 0.003
+   },
+   "likely": 0.016,
+   "protected": 0.01,
+   "exposed": 0.006,
+   "likely_pick": 0.002
+  },
+  "Maria Conde": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Isabelle Harrison": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Temi Fagbenle": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Mariella Fasoula": {
+   "board_team": "Toronto",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Carla Leite": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Tessa Johnson": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Olivia Olson": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Bridget Carleton": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Luisa Geiselsoder": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 1.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Serah Williams": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 1.0
+  },
+  "Li Yueru": {
+   "board_team": "Portland",
+   "same_team": 0.982,
+   "other_teams": {
+    "Golden State": 0.005,
+    "Detroit": 0.005,
+    "Atlanta": 0.003
+   },
+   "likely": 1.0,
+   "protected": 0.011,
+   "exposed": 0.989,
+   "likely_pick": 0.0
+  },
+  "Frieda Buhner": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Sania Feagin": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Jordan Harrison": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
+  "Nika Muhl": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Kamiah Smalls": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Karlie Samuelson": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
+  "Teja Oblak": {
+   "board_team": "Portland",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  }
+ },
+ "teams": {
+  "Atlanta": {
+   "likely_players_min": 8,
+   "median": 9,
+   "max": 11,
+   "board": 10
+  },
+  "Cleveland": {
+   "likely_players_min": 11,
+   "median": 12,
+   "max": 13,
+   "board": 11
+  },
+  "Houston": {
+   "likely_players_min": 9,
+   "median": 11,
+   "max": 15,
+   "board": 11
+  },
+  "Chicago": {
+   "likely_players_min": 11,
+   "median": 12,
+   "max": 12,
+   "board": 12
+  },
+  "Minnesota": {
+   "likely_players_min": 7,
+   "median": 8,
+   "max": 10,
+   "board": 9
+  },
+  "Detroit": {
+   "likely_players_min": 1,
+   "median": 4,
+   "max": 12,
+   "board": 4
+  },
+  "Los Angeles": {
+   "likely_players_min": 9,
+   "median": 11,
+   "max": 11,
+   "board": 11
+  },
+  "Dallas": {
+   "likely_players_min": 8,
+   "median": 9,
+   "max": 10,
+   "board": 9
+  },
+  "Phoenix": {
+   "likely_players_min": 7,
+   "median": 8,
+   "max": 8,
+   "board": 8
+  },
+  "Golden State": {
+   "likely_players_min": 6,
+   "median": 7,
+   "max": 12,
+   "board": 6
+  },
+  "Indiana": {
+   "likely_players_min": 10,
+   "median": 11,
+   "max": 14,
+   "board": 11
+  },
+  "Las Vegas": {
+   "likely_players_min": 7,
+   "median": 8,
+   "max": 9,
+   "board": 8
+  },
+  "New York": {
+   "likely_players_min": 8,
+   "median": 8,
+   "max": 11,
+   "board": 8
+  },
+  "Seattle": {
+   "likely_players_min": 10,
+   "median": 12,
+   "max": 14,
+   "board": 12
+  },
+  "Washington": {
+   "likely_players_min": 14,
+   "median": 16,
+   "max": 16,
+   "board": 16
+  },
+  "Toronto": {
+   "likely_players_min": 8,
+   "median": 8,
+   "max": 8,
+   "board": 8
+  },
+  "Portland": {
+   "likely_players_min": 9,
+   "median": 11,
+   "max": 11,
+   "board": 10
+  }
+ }
+}

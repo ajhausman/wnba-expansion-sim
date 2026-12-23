@@ -12,6 +12,14 @@ def swap(html, name, value):
 for Y in (2028, 2029, 2030):
     html = open(os.path.join(src, f"protection-board-{Y}.html")).read()
     data = model.build(Y)
+    odds_path = os.path.join(model.HERE, "odds", f"{Y}.json")  # item 7: from runs.py
+    if os.path.exists(odds_path):
+        O = json.load(open(odds_path))["players"]
+        for ps in data.values():
+            for r in ps:
+                o = O.get(r["name"])
+                if o and o["board_team"] == r["team"]:
+                    r["odds"] = {"same": o["same_team"], "prot": o["protected"], "pick": o["likely_pick"]}
     placeholders = [model.EXPANSION[y] for y in model.EXPANSION
                     if y < Y and not os.path.exists(os.path.join(model.HERE, "drafts", f"{y}.json"))]
     for t in placeholders: data.setdefault(t, [])

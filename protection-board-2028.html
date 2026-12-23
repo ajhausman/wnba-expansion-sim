@@ -234,6 +234,7 @@ Working separately? Each person exports their code and you merge them at reveal.
   <div class="prog"><span id="dtxt"></span><div class="track"><i id="dfill"></i></div></div>
   <label class="tm">Drafting as <select id="whodrafts"></select></label>
   <button id="backprot">Back to protections</button>
+  <button id="autodraft" title="Fills every team you haven't picked from with the model's likely pick. Your own picks stay.">Computer drafts the rest</button>
   <button id="clrdraft" class="warn">Clear my picks</button>
   <button id="tocompare" class="go">Compare rosters</button>
 </div>
@@ -371,9 +372,10 @@ function tags(p, ctx){
   if (p.cored) s += ' <span class="tag core">cored</span>';
   if (p.draftee) s += ' <span class="tag draft">draftee</span>';
   if (p.fa) s += ' <span class="tag fa">FA signing</span>';
+  if (p.odds && p.odds.same < 0.8) s += ' <span class="tag fa" title="In 1,000 runs with different free-agent moves, she ends up on this team this often">here in '+Math.round(p.odds.same*100)+'% of runs</span>';
   if (p.carried) s += ' <span class="tag car">from earlier draft</span>';
   if (ctx==='protect' && isSug(p)) s += ' <span class="tag sug">model pick</span>';
-  if (ctx==='draft' && topPick(p.team)===p.name) s += ' <span class="tag sug" title="The player the model thinks '+esc(EXPANSION)+' is most likely to take from this team">likely pick</span>';
+  if (ctx==='draft' && topPick(p.team)===p.name) s += ' <span class="tag sug" title="The player the model thinks '+esc(EXPANSION)+' is most likely to take from this team'+(p.odds?' (the likely pick in '+Math.round(p.odds.pick*100)+'% of 1,000 runs)':'')+'">likely pick</span>';
   if (ctx==='draft' && PUFA_ON && S.pufas[S.drafter]===p.team && curDraft()[p.team]===p.name)
     s += ' <span class="tag pufa">PUFA</span>';
   return s;
@@ -581,7 +583,7 @@ function renderDraft(){
        ? `You get <b>one PUFA selection</b>: a player with 5+ years service whose contract has expired can be
      taken as a free agent, and ${esc(EXPANSION)} then holds exclusive negotiating rights. Mark it
      on whichever pick you want.`
-       : 'The free-agent (PUFA) pick is off, so only exposed players can be taken.'} ${S.people.length>1
+       : 'The free-agent (PUFA) pick is off, so only exposed players can be taken.'} The "likely pick" tag marks the player the model expects ${esc(EXPANSION)} to take, and "Computer drafts the rest" fills any team you skip with it. ${S.people.length>1
        ? 'Everyone drafts their own roster from the same pool - switch person above when you hand over, then compare at the end.'
        : ''}`;
   document.getElementById('draftview').innerHTML = TEAMS.map(draftCard).join('');
@@ -820,6 +822,19 @@ document.getElementById('clr').onclick = () => {
   if (!confirm(`Clear protections on ${ts.length} team(s)?`)) return;
   ts.forEach(t=>S.picked[t].clear());
   renderTeams(); renderLeague();
+};
+document.getElementById('autodraft').onclick = () => {
+  // item 5: the computer takes the model's likely pick (expansion team's view) from every team still open
+  const d = curDraft(); let n = 0;
+  TEAMS.forEach(t => { if (!d[t]){ const p = topPick(t); if (p){ d[t] = p; n++; } } });
+  if (PUFA_ON && !S.pufas[S.drafter]){
+    // free-agent pick: the best-valued pick with 5+ years of service whose deal ended before this draft
+    const ok = TEAMS.filter(t => d[t]).map(t => byName[d[t]]).filter(p => p && (+p.svc||0) >= 5
+                 && /^\d{4}$/.test(String(p.thru)) && +p.thru < YEAR);
+    if (ok.length){ const best = ok.reduce((a,b)=>((b.pick??b.value)>(a.pick??a.value)?b:a)); S.pufas[S.drafter] = best.team; }
+  }
+  renderDraft();
+  if (!n) alert('Every team already has a pick, or no team has an exposed player left.');
 };
 document.getElementById('clrdraft').onclick = () => {
   if (!confirm(`Clear all of ${S.drafter}'s selections?`)) return;
