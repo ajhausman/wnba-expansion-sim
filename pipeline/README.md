@@ -12,31 +12,91 @@ cd pipeline
 python3 build_players.py data/players_2028.csv data/draftees_2028_class.csv .
 python3 validate.py players.json controls.json
 python3 test_model.py
+python3 runs.py 1000
 python3 gen_boards.py .. ..
 ```
 
-`test_model.py` checks the model still reproduces the original 2028 board (220 players, exact).
-`gen_boards.py` uses the boards in the repo root as templates and rewrites them in place.
+- `test_model.py` checks the model still reproduces the original 2028 board (220 players, exact).
+  It runs the model in its original form, so later changes don't affect it.
+- `runs.py` reruns the 2029 and 2030 boards 1,000 times with different free-agent moves and writes
+  `odds/`. Run it before `gen_boards.py`, because the boards show those odds. About 10 seconds.
+- `gen_boards.py` uses the boards in the repo root as templates and rewrites them in place.
+  Running it twice in a row should change nothing.
+
+## Monthly refresh
+
+A scheduled task runs on the 1st of each month. It researches changes, tests them in a scratch
+copy, and reports. Nothing goes live until Andrew replies OK. Then it applies the changes, runs
+the steps above (plus the salary and note steps below when needed), checks the build, and pushes.
+
+## Salaries
+
+Spotrac's team cap tables can't be pulled with a plain web lookup, so they're read in a browser and
+saved as text, one block per team and season (see `research/spotrac_caps_2026-12-23.txt`).
+
+```
+python3 salaries.py research/spotrac_caps_<date>.txt
+```
+
+This writes `salaries.json`: each player's cap hit per season as a share of that season's cap.
+The model shows the share for the draft season. Past a player's contract or the data, it uses her
+last known share and marks it as an estimate. Draftees use the 2026 rookie scale, and anyone
+unknown gets the minimum (3.9%).
+
+## Most typical run
+
+The 2029 and 2030 boards show one free-agency run. `typical.py` scores all 1,000 runs by how common
+their landings are and reports the best seed.
+
+```
+python3 typical.py 1000
+```
+
+To switch, set `free_agency.seed` in `controls.json`, rerun `runs.py` and `gen_boards.py`, and
+rewrite any team notes that break (see below). Switching reshuffles free agency, so ask first.
+
+## Team notes
+
+`notes/<year>.json` holds one short note per team. Each note should name that team's best exposed
+player (highest value among likely players not suggested) and its fifth protection (lowest value
+among suggested players). After any change, check every team against the new board and rewrite the
+notes that no longer match. Plain words, no em dashes.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `model.py` | The model. Builds the board for any target year. |
-| `controls.json` | Every setting: re-signing rates, age curve, tier weights, free-agency rules. |
-| `updates.json` | Confirmed changes since 2 Aug 2026: contracts, draft order, tiers, retirements. Each has a source. |
+| `controls.json` | Every setting: re-signing rates, age curve, tier weights, free-agency rules, seed. |
+| `updates.json` | Confirmed changes since 2 Aug 2026, each with a source: contracts, teams, draft order, the 2027 and 2028 draft classes, tiers, retirements, and `new_players` (players missing from the August data). |
 | `signals.json` / `signal_updates.json` | Per-player adjustments, and the reviewed overrides. |
-| `moves_2026.json` | The 2026 free-agency moves from the original board, kept so 2028 reproduces. |
+| `moves_2026.json` | The 2026 free-agency guesses from the original board. Skipped for anyone signed past 2026, and for stars, starters and cored players. |
 | `teams.json` | Team direction (contender, rising, middle, rebuilding) used in free agency. |
-| `drafts/` | Resolved expansion drafts. Each one carries into the next board. |
+| `salaries.py` / `salaries.json` | Cap tables to salary shares (see above). |
+| `runs.py` / `odds/` | The 1,000-run odds and their write-up. |
+| `typical.py` | Finds the most typical run. |
+| `drafts/` | Resolved expansion drafts. Each one carries into the next board by player name. |
 | `notes/` | Team notes shown on each board. |
 | `build_players.py` | Builds `players.json` and the 2028 test baseline from `data/`. |
 | `validate.py` | Sanity checks on `players.json`. |
 | `extract_boards.py` | Pulls the data back out of a finished board page. |
 | `data/` | Player data as of 2 Aug 2026, the 2028 draft class, and the 2028 draft session. |
-| `research/` | December 2026 research: re-signing history, contracts, tiers, prospects, transactions. |
+| `research/` | Research behind the data: re-signing history, contracts, tiers, prospects, transactions, Spotrac cap tables. |
+
+## Rules the model applies
+
+- Stars, starters and cored players never move on a random free-agent draw.
+- From 2027 on, only a player with six or fewer years of service can be cored (2026 CBA).
+- The "likely pick" uses the expansion team's view: rights it takes over count as controlled, and a
+  big salary lowers the score by up to a quarter (judgment, not backtested).
 
 ## Adding a draft
 
 After a group resolves a draft, save the picks as `drafts/<year>.json` in the same shape as
-`drafts/2028.json`, then rerun `gen_boards.py`. The next board picks it up.
+`drafts/2028.json`, then rerun `runs.py` and `gen_boards.py`. The next board picks it up.
+
+## Adding a missing player
+
+Add an entry to `new_players` in `updates.json` with name, position, birth year, team, tier,
+contract end year, service years, rights after the deal, a short note and a source. See Jovana
+Nogic for the shape.
