@@ -310,6 +310,8 @@ function computeSuggest(){
 }
 // DATA has suggest flags for exactly 5 per team. Other sizes are recomputed.
 const isSug = p => PROT===5 ? !!p.suggest : SUGG.has(p.team+'|'+p.name);
+// a team with fewer players than the protection count is complete once all of them are protected
+const need = t => Math.min(PROT, DATA[t].length);
 const rulesText = () => `${PROT} protected, free-agent pick ${PUFA_ON?'on':'off'}`;
 const rulesLocked = () => S.phase!=='setup' || TEAMS.some(t=>S.picked[t].size) ||
   Object.keys(S.drafts).length>0;
@@ -390,7 +392,7 @@ function row(p, withTeam, ctx){
   const cls = ctx==='draft' ? (on?'taken':'') : (on?'on':'');
   return `<tr class="pick ${cls} ${p.likely?'':'unlikely'}" data-t="${esc(p.team)}" data-n="${esc(p.name)}" data-ctx="${ctx}">
     <td><span class="box"></span></td>
-    ${withTeam?`<td class="tm">${esc(p.team)} <span class="${S.picked[p.team].size>=PROT?'full5':''}">${S.picked[p.team].size}/${PROT}</span></td>`:''}
+    ${withTeam?`<td class="tm">${esc(p.team)} <span class="${S.picked[p.team].size>=need(p.team)?'full5':''}">${S.picked[p.team].size}/${need(p.team)}</span></td>`:''}
     <td class="nm">${esc(p.name)}${tags(p,ctx)}<div class="sub">${esc(p.note)}</div></td>
     <td>${esc(p.pos)}</td><td class="num">${p.age}</td>
     <td><span class="tier t${esc(p.tier)}">${esc(p.tier)}</span></td>
@@ -492,7 +494,7 @@ function cardHTML(t){
   return `<section class="card ${mine?'mine':''}" id="${slug('c',t)}">
     <header><div><h3>${esc(t)}${own}</h3>
       <div class="meta">${lk.length} projected ${YEAR} players · ${ps.length} candidates</div></div>
-      <div class="cnt"><b>0</b><span>of ${PROT}</span></div></header>
+      <div class="cnt"><b>0</b><span>of ${need(t)}</span></div></header>
     <p class="note">${esc(NOTES[t]||'')}</p>${warn}${none}
     ${ps.length?`<table><thead>${head(COLS, sortState[t], 'team:'+t)}</thead>
       <tbody>${teamBody(t,'protect')}</tbody></table>`:''}</section>`;
@@ -533,10 +535,10 @@ function refresh(){
     if (card){
       const c=card.querySelector('.cnt');
       c.querySelector('b').textContent=n;
-      c.className='cnt'+(n===PROT?' full':n>PROT?' over':'');
-      card.classList.toggle('done', n===PROT);
+      c.className='cnt'+(n===need(t)?' full':n>PROT?' over':'');
+      card.classList.toggle('done', n===need(t));
     }
-    if (n===PROT) done++;
+    if (n===need(t)) done++;
   });
   document.getElementById('ptxt').textContent =
     `${done} of ${ts.length} teams complete · ${ts.reduce((a,t)=>a+S.picked[t].size,0)} protected`;
@@ -743,7 +745,7 @@ function setPhase(p){
 document.getElementById('whoami').onchange = e => { S.me = e.target.value; renderTeams(); renderLeague(); };
 document.getElementById('toreveal').onclick = () => {
   if (S.phase === 'reveal') return setPhase('draft');
-  const bad = TEAMS.filter(t => DATA[t].length && S.picked[t].size !== PROT);
+  const bad = TEAMS.filter(t => DATA[t].length && S.picked[t].size !== need(t));
   if (bad.length && !confirm(`${bad.length} team(s) are not at ${PROT} protections: ${bad.join(', ')}.\n\nReveal anyway?`)) return;
   setPhase('reveal');
 };
@@ -910,7 +912,7 @@ document.getElementById('exp').onclick = () => {
   const out = {kind:'protections', draft:YEAR, expansion:EXPANSION, owner:S.me,
                people:S.people, assign:S.assign, rules:{prot:PROT, pufa:PUFA_ON}, protections:{}};
   scope.forEach(t => out.protections[t] = [...S.picked[t]]);
-  const bad = scope.filter(t => DATA[t].length && S.picked[t].size !== PROT);
+  const bad = scope.filter(t => DATA[t].length && S.picked[t].size !== need(t));
   openDlg('export', 'Export protections',
     bad.length ? `Heads up: ${bad.length} team(s) not at ${PROT} - ${bad.join(', ')}.`
                : `${scope.length} team(s) exported.`,

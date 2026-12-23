@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the model works - WNBA Expansion Draft Simulator</title>
+<meta name="description" content="How the WNBA expansion draft simulator decides who is on each team, who to protect, and who the expansion team is likely to take.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--ink:#e8eaf0;--dim:#9aa3b2;
+--accent:#4da3ff;--good:#6ee7b7;--warn:#f0c078}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 90px}
+a{color:var(--accent)}
+h1{font-size:34px;margin:0 0 8px;letter-spacing:-.025em;line-height:1.15}
+h2{font-size:21px;margin:36px 0 10px;letter-spacing:-.01em}
+.lede{font-size:18px;color:#c3cad6;margin:0 0 22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 18px;margin:14px 0}
+.box b{color:#fff}
+ul{padding-left:20px}li{margin:6px 0}
+table{border-collapse:collapse;margin:10px 0;font-size:15px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+th{color:var(--dim);font-weight:600;font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{color:var(--dim);font-size:14px}
+footer{color:var(--dim);font-size:13.5px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:640px){h1{font-size:28px}table{font-size:14px}th,td{padding:6px 6px}}
+</style></head><body><div class="wrap">
+
+<p class="small"><a href="./">Back to the drafts</a></p>
+<h1>How the model works</h1>
+<p class="lede">Every board starts with the model's best guess at each team's roster and its five
+most important players. Here's how it gets there, and how well it has done on real drafts.</p>
+
+<div class="box"><b>The short version.</b> For every player, the model asks two things: how good is
+she, and how likely is she to still be on a roster in the draft year? Multiply those, adjust for
+age, and you get her <b>Value</b>. Each team's five highest-value players are the suggested
+protections. Everything is a projection. You can protect whoever you want.</div>
+
+<h2>1. Who's on each team</h2>
+<ul>
+<li>Rosters and contracts start from 2 August 2026, then add every confirmed change since, each with
+a source: trades, signings, extensions, retirements, the real 2027 draft order.</li>
+<li>Contracts and salaries were checked against Spotrac's team cap sheets in December 2026.</li>
+<li>Players a team holds the rights to but who didn't play (overseas stars, unsigned picks) are
+included, because expansion teams take them. A third of the real picks in 2024 and 2026 were
+players like this.</li>
+<li>Future draft picks are filled in with the players mock drafts expect, marked as projected
+draftees.</li>
+</ul>
+
+<h2>2. Will she still be on a roster?</h2>
+<p>That's the <b>P(roster)</b> column. It's the chance she's on any WNBA roster in the draft year.
+It isn't a quality rating. Two things lower it.</p>
+<ul>
+<li><b>Contracts running out.</b> Each time a deal ends before the draft, she has to re-sign
+somewhere. The rates come from what really happened in free agency from 2022 to 2025:</li>
+</ul>
+<table>
+<tr><th>Player type</th><th>Stays on some roster</th><th>Stays with the same team</th></tr>
+<tr><td>Cored player</td><td class="n">99%</td><td class="n">90%</td></tr>
+<tr><td>Restricted free agent (her team keeps her rights)</td><td class="n">80%</td><td class="n">58%</td></tr>
+<tr><td>Star or starter, unrestricted</td><td class="n">90%</td><td class="n">50%</td></tr>
+<tr><td>Rotation or bench, unrestricted</td><td class="n">70%</td><td class="n">16%</td></tr>
+</table>
+<ul>
+<li><b>Age.</b> The older she is in the draft year, the more likely she's retired. Stars and
+starters last longer than bench players.</li>
+<li>Projected draftees count as 99% likely. A free agent who has newly signed counts as 82% on the next
+board.</li>
+<li>A player at 40% or higher counts as <b>likely</b>. Only likely players are suggested for
+protection or can be drafted in the draft step.</li>
+</ul>
+
+<h2>3. Value</h2>
+<p>Value = tier weight x age multiplier x P(roster).</p>
+<table>
+<tr><th>Tier</th><th>Weight</th><th>Age in the draft year</th><th>Multiplier</th></tr>
+<tr><td>Star</td><td class="n">100</td><td>26 or younger</td><td class="n">1.15</td></tr>
+<tr><td>Starter</td><td class="n">68</td><td>27 to 29</td><td class="n">1.05</td></tr>
+<tr><td>Rotation</td><td class="n">38</td><td>30 to 31</td><td class="n">0.95</td></tr>
+<tr><td>Bench</td><td class="n">14</td><td>32 to 33</td><td class="n">0.80</td></tr>
+<tr><td></td><td></td><td>34 to 35</td><td class="n">0.60</td></tr>
+<tr><td></td><td></td><td>36 or older</td><td class="n">0.40</td></tr>
+</table>
+<p>Value rewards young players who are sure to be around. A 24-year-old starter under contract can
+outrank a better 35-year-old whose deal runs out. That's on purpose: an expansion draft is about
+the next few years, not this one.</p>
+
+<h2>4. Free agency between drafts</h2>
+<ul>
+<li>The 2029 and 2030 boards look further ahead, so the model has to guess free agency in between.</li>
+<li>Stars, starters and cored players never move on a random draw. Rotation and bench players can
+leave, using the same-team rates above, and sign with a team that has room. Veterans lean toward
+contenders, young players toward rebuilding teams.</li>
+<li>The model ran free agency 1,000 times. The boards show the most typical run. If a player lands
+on a team in under 80% of runs, her row says so ("here in 45% of runs").</li>
+<li>From 2027 on, only a player with six or fewer years in the league can be cored, under the 2026
+labor deal. Today's cored veterans lose that protection when their deals end.</li>
+</ul>
+
+<h2>5. The likely pick</h2>
+<p>In the draft step, one exposed player per team is tagged <b>likely pick</b>: the one the model
+expects the expansion team to take. It looks at the draft from the expansion team's side:</p>
+<ul>
+<li>Rights the expansion team takes over count as controlled, so a restricted or reserved player
+is worth more to it than to the team that exposed her.</li>
+<li>A big salary makes a player less appealing, by up to a quarter for a max contract. This part is
+a judgment call. It couldn't be tested, because past salaries weren't collected.</li>
+<li>"Computer drafts the rest" fills any team you skip with its likely pick.</li>
+</ul>
+
+<h2>6. Salaries</h2>
+<p>The <b>Pay % cap</b> column is her cap hit for the draft season as a share of that season's
+cap: $7.0 million in 2026, and Spotrac's projections of $8.25 million for 2027 and $9.75 million
+for 2028. Shares stay meaningful even though later caps aren't known. A * marks an estimate: past
+her contract she keeps her last known share, draftees use the rookie scale, and anyone unknown gets
+the minimum. The draft step adds up the payroll you've taken. Nothing stops a roster from going over.</p>
+
+<h2>7. How well it does</h2>
+<p>The model was run on the real 2024 (Golden State) and 2026 (Portland and Toronto) drafts, using
+each team's real rights list from before the draft. The league never publishes the real protected
+lists, so it was scored against the 33 real picks.</p>
+<table>
+<tr><th>Test</th><th>Model</th><th>ESPN's predictions</th></tr>
+<tr><td>Real pick was left unprotected</td><td class="n">26 of 33</td><td class="n">23 of 33</td></tr>
+<tr><td>Real pick was the model's top exposed player</td><td class="n">8 of 33</td><td class="n">n/a</td></tr>
+<tr><td>Real pick was in the model's top 3</td><td class="n">19 of 33</td><td class="n">n/a</td></tr>
+</table>
+<p>Protections are as good as an expert's. Guessing the exact pick is the weak part. Picking at
+random would hit about 1 in 8, so the model does better than chance but misses often. Golden State
+in 2024 mostly took cheap overseas players with no WNBA minutes, which no stats-based model would
+rank highly.</p>
+
+<h2>8. What it doesn't know</h2>
+<ul>
+<li>The real rules. The league hasn't announced the protection count, rounds or free-agent pick for
+any of these drafts. The boards assume 5, one round and one free-agent pick, and let you change
+the count to 4 or 6.</li>
+<li>Trades. There's no trade engine.</li>
+<li>Injuries beyond the ones already reported.</li>
+<li>Who will actually go in the 2027 and 2028 drafts. Those classes come from mock drafts.</li>
+</ul>
+
+<footer>The data is checked for changes on the 1st of each month. The full code and data are in
+the <a href="https://github.com/ajhausman/wnba-expansion-sim">repo</a>. Not affiliated with the
+WNBA or any team.</footer>
+</div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "CLOUDFLARE_TOKEN_HERE"}'></script>
+</body></html>

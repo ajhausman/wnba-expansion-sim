@@ -76,6 +76,7 @@ notes that no longer match. Plain words, no em dashes.
 | `runs.py` / `odds/` | The 1,000-run odds and their write-up. |
 | `typical.py` | Finds the most typical run. |
 | `drafts/` | Resolved expansion drafts. Each one carries into the next board by player name. |
+| `gen_resolution.py` | Builds a results board from a draft export, and saves the resolved picks. |
 | `notes/` | Team notes shown on each board. |
 | `build_players.py` | Builds `players.json` and the 2028 test baseline from `data/`. |
 | `validate.py` | Sanity checks on `players.json`. |
@@ -89,6 +90,24 @@ notes that no longer match. Plain words, no em dashes.
 - From 2027 on, only a player with six or fewer years of service can be cored (2026 CBA).
 - The "likely pick" uses the expansion team's view: rights it takes over count as controlled, and a
   big salary lowers the score by up to a quarter (judgment, not backtested).
+
+## Results board for a new draft
+
+After a group finishes a draft on a protection board, export the draft results (the text or the
+link) to a file, then:
+
+```
+python3 gen_resolution.py results.txt
+```
+
+This writes `resolution-board-<year>.html` in the repo root: the picks everyone agreed on, the
+splits, and a live roster readout. Once the group settles it there and exports the canonical roster:
+
+```
+python3 gen_resolution.py --save-draft resolved.txt
+```
+
+That writes `drafts/<year>.json`, which the next board picks up (see below).
 
 ## Adding a draft
 
