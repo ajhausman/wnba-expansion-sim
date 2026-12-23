@@ -1,0 +1,377 @@
+# Spotrac WNBA team cap tables, read 2026-12-23 in the browser. One block per team and season.
+# Header: #season,team,total allocations,cap space. Row: section|player|contract type|cap hit (A = active roster).
+# 2027 cap implied by Spotrac: allocations + space = 8,250,000.
+#2027,atlanta-dream,6180830,2069170
+A|Allisha Gray|EXT|1240000
+A|Rhyne Howard|EXT|1125000
+A|Brionna Jones|FA|1025000
+A|Naz Hillmon|FA|850000
+A|Jordin Canada|FA|650000
+A|Angel Reese|RK|396282
+A|Te-Hina Paopao|RK|305250
+A|Madina Okot|RK|300698
+A|Isobel Borlase|RK|288600
+#2027,chicago-sky,5197624,3052376
+A|Azurá Stevens|FA|1050000
+A|Skylar Diggins|FA|940000
+A|Courtney Vandersloot|FA|750000
+A|Elizabeth Williams|FA|600000
+A|Kamilla Cardoso|RK|521123
+A|Rickea Jackson|RK|486638
+A|Jacy Sheldon|RK|454435
+A|Gabriela Jaquez|EXT|395428
+#2027,dallas-wings,4937046,3312954
+A|Arike Ogunbowale|EXT|1249500
+A|Alanna Smith|FA|1249500
+A|Jessica Shepard|FA|1050000
+A|Paige Bueckers|RK|550000
+A|Azzi Fudd|RK|520000
+A|Aziaha James|RK|318046
+#2027,golden-state-valkyries,4609928,3300072
+A|Gabby Williams|FA|1249500
+A|Veronica Burton|EXT|971250
+A|Kaila Charles|FA|615000
+A|Janelle Salaun|EXT|520000
+A|Iliana Rupert|EXT|472500
+A|Juste Jocyte|RK|395428
+A|Kiah Stokes|FA|386250
+#2027,houston-comets,2672989,5577011
+A|Olivia Nelson-Ododa|EXT|700000
+A|Aaliyah Edwards|RK|424362
+A|Saniya Rivers|RK|340585
+A|Leila Lacan|RK|318046
+A|Nell Angloma|RK|300698
+A|Gianna Kneepkens|RK|300698
+A|Charlisse Leger-Walker|RK|288600
+#2027,indiana-fever,4645394,3604606
+A|Aliyah Boston|EXT|1550000
+A|Lexie Hull|FA|803250
+A|Monique Billings|FA|800000
+A|Caitlin Clark|RK|597596
+A|Makayla Timpson|RK|305250
+A|Raven Johnson|RK|300698
+A|Damiris Dantas|FA|288600
+#2027,las-vegas-aces,4227600,2772400
+A|A'ja Wilson|FA|1650000
+A|Chelsea Gray|FA|1050000
+A|Jewell Loyd|FA|840000
+A|Dana Evans|FA|399000
+A|Janiah Barker|RK|288600
+#2027,los-angeles-sparks,4615601,3634399
+A|Ariel Atkins|EXT|1139000
+A|Dearica Hamby|FA|1122500
+A|Erica Wheeler|FA|625000
+A|Cameron Brink|RK|558051
+A|Aaliyah Nye|RK|305250
+A|Monique Akoa-Makani|EXT|288600
+A|Chance Gray|RK|288600
+A|Tonie Morgan||288600
+#2027,minnesota-lynx,4392340,3857660
+A|Kayla McBride|FA|1249500
+A|Courtney Williams|FA|1249500
+A|Natasha Howard|FA|735000
+A|Olivia Miles|RK|485590
+A|Nia Coffey|FA|367500
+A|Anastasiia Kosu|RK|305250
+#2027,new-york-liberty,5224516,3025484
+A|Sabrina Ionescu|EXT|1249500
+A|Jonquel Jones|FA|1249500
+A|Breanna Stewart|FA|1249500
+A|Satou Sabally|FA|855750
+A|Leonie Fiebich|RK|331666
+A|Marine Fauthoux|FA|288600
+#2027,phoenix-mercury,3737200,3262800
+A|Kahleah Copper|FA|1260000
+A|Alyssa Thomas|FA|1200000
+A|Sami Whitcomb|FA|700000
+A|Natasha Mack|EXT|288600
+#2027,portland-fire,3672806,4577194
+A|Bridget Carleton|FA|1249500
+A|Megan Gustafson|FA|525000
+A|Luisa Geiselsoder|QO|341250
+A|Nika Mühl|RK|331666
+A|Sarah Ashlee Barker|RK|318046
+A|Carla Leite|RK|318046
+A|Nyadiew Puoch|EXT|300698
+A|Serah Williams|RK|288600
+#2027,seattle-storm,3734069,4515931
+A|Ezi Magbegor|EXT|1250000
+A|Natisha Hiedeman|FA|775000
+A|Dominique Malonga|RK|513605
+A|Awa Fam Thiam|RK|453457
+A|Katie Lou Samuelson|FA|420000
+A|Flau'jae Johnson|RK|322007
+#2027,toronto-tempo,3837580,4412420
+A|Marina Mabrey|EXT|1200000
+A|Brittney Sykes|FA|1190000
+A|Julie Allemand|FA|425000
+A|Kiki Rice|RK|369260
+A|Aneesah Morrow|RK|364720
+A|Teonni Key|RK|288600
+#2027,washington-mystics,4861757,3388243
+A|Shakira Austin|FA|1190000
+A|Michaela Onyenwere|FA|735000
+A|Sonia Citron|RK|479618
+A|Kiki Iriafen|RK|447880
+A|Lauren Betts|RK|423450
+A|Georgia Amoore|RK|390563
+A|Lucy Olsen|RK|305250
+A|Angela Dugalic|RK|300698
+A|Cotie McMahon|RK|300698
+A|Cassandre Prosper|RK|288600
+#2028,atlanta-dream,5323161,4426839
+A|Allisha Gray|EXT|1270000
+A|Rhyne Howard|EXT|1150000
+A|Brionna Jones|FA|1050000
+A|Naz Hillmon|FA|860000
+A|Te-Hina Paopao|RK|344933
+A|Madina Okot|RK|330768
+A|Isobel Borlase|RK|317460
+#2028,chicago-sky,1534971,8215029
+A|Azurá Stevens|FA|1100000
+A|Gabriela Jaquez|EXT|434971
+#2028,dallas-wings,2861892,6888108
+A|Alanna Smith|FA|1309000
+A|Paige Bueckers|RK|621500
+A|Azzi Fudd|RK|572000
+A|Aziaha James|RK|359392
+#2028,golden-state-valkyries,2761471,6988529
+A|Gabby Williams|FA|1309000
+A|Veronica Burton|EXT|1017500
+A|Juste Jocyte|RK|434971
+#2028,houston-comets,1723249,8026751
+A|Saniya Rivers|RK|384861
+A|Leila Lacan|RK|359392
+A|Nell Angloma|RK|330768
+A|Gianna Kneepkens|RK|330768
+A|Charlisse Leger-Walker|RK|317460
+#2028,indiana-fever,2375701,0
+A|Aliyah Boston|EXT|1700000
+A|Makayla Timpson|RK|344933
+A|Raven Johnson|RK|330768
+#2028,las-vegas-aces,4227460,0
+A|A'ja Wilson|FA|1950000
+A|Chelsea Gray|FA|1100000
+A|Jewell Loyd|FA|860000
+A|Janiah Barker|RK|317460
+#2028,los-angeles-sparks,3032893,6717107
+A|Ariel Atkins|EXT|1193000
+A|Dearica Hamby|FA|1177500
+A|Aaliyah Nye|RK|344933
+A|Chance Gray|RK|317460
+#2028,minnesota-lynx,879082,0
+A|Olivia Miles|RK|534149
+A|Anastasiia Kosu|RK|344933
+#2028,new-york-liberty,3927000,0
+A|Sabrina Ionescu|EXT|1309000
+A|Jonquel Jones|FA|1309000
+A|Breanna Stewart|FA|1309000
+#2028,phoenix-mercury,1200000,0
+A|Alyssa Thomas|FA|1200000
+#2028,portland-fire,3033512,6716488
+A|Bridget Carleton|FA|1309000
+A|Sarah Ashlee Barker|RK|359392
+A|Carla Leite|RK|359392
+A|Luisa Geiselsoder|QO|357500
+A|Nyadiew Puoch|EXT|330768
+A|Serah Williams|RK|317460
+#2028,seattle-storm,2683384,7066616
+A|Ezi Magbegor|EXT|1250000
+A|Dominique Malonga|RK|580373
+A|Awa Fam Thiam|RK|498803
+A|Flau'jae Johnson|RK|354208
+#2028,toronto-tempo,1135780,8614220
+A|Aneesah Morrow|RK|412134
+A|Kiki Rice|RK|406186
+A|Teonni Key|RK|317460
+#2028,washington-mystics,4469133,5280867
+A|Shakira Austin|FA|1190000
+A|Sonia Citron|RK|541968
+A|Kiki Iriafen|RK|506104
+A|Lauren Betts|RK|465795
+A|Georgia Amoore|RK|441337
+A|Lucy Olsen|RK|344933
+A|Angela Dugalic|RK|330768
+A|Cotie McMahon|RK|330768
+A|Cassandre Prosper|RK|317460
+#2026,atlanta-dream,6647935,352065
+A|Allisha Gray|EXT|1190000
+A|Rhyne Howard|EXT|1100000
+A|Brionna Jones|FA|1000000
+A|Naz Hillmon|FA|840000
+A|Jordin Canada|FA|650000
+A|Angel Reese|RK|350692
+A|Madina Okot|RK|289133
+A|Sika Koné|FA|277500
+A|Te-Hina Paopao|RK|277500
+A|Isobel Borlase|RK|270000
+A|Shatori Walker-Kimbrough|ROS|142134
+A|DeWanna Bonner|ROS|116098
+#2026,chicago-sky,7070297,-70297
+A|Azurá Stevens|FA|1000000
+A|Skylar Diggins|FA|920000
+A|Courtney Vandersloot|FA|750000
+A|DiJonai Carrington|FA|650000
+A|Elizabeth Williams|FA|600000
+A|Natasha Cloud|FA|555000
+A|Kamilla Cardoso|RK|461171
+A|Rickea Jackson|RK|430654
+A|Rachel Banham|FA|425000
+A|Jacy Sheldon|RK|402155
+A|Gabriela Jaquez|EXT|380219
+A|Sydney Taylor|FA|270000
+#2026,dallas-wings,6669847,330153
+A|Arike Ogunbowale|EXT|1190000
+A|Alanna Smith|FA|1190000
+A|Jessica Shepard|FA|1000000
+A|Awak Kuier|EXT|525000
+A|Maddy Siegrist|RK|501080
+A|Paige Bueckers|RK|500000
+A|Azzi Fudd|RK|500000
+A|Aziaha James|RK|289133
+A|Alysha Clark|FA|277500
+A|Odyssey Sims|FA|277500
+A|Li Yueru|FA|277500
+#2026,golden-state-valkyries,7134731,-134731
+A|Gabby Williams|FA|1190000
+A|Veronica Burton|EXT|925000
+A|Kayla Thornton|FA|750000
+A|Kaila Charles|FA|600000
+A|Tiffany Hayes|FA|600000
+A|Janelle Salaun|EXT|500000
+A|Cecilia Zandalasini|EXT|500000
+A|Juste Jocyte|RK|380219
+A|Kiah Stokes|FA|375000
+A|Laeticia Amihere|FA|277500
+A|Kaitlyn Chen|FA|277500
+Reserve|Iliana Rupert|EXT|450000
+#2026,indiana-fever,7058773,-58773
+A|Kelsey Mitchell|EXT|1400000
+A|Aliyah Boston|EXT|1000000
+A|Monique Billings|FA|800000
+A|Lexie Hull|FA|765000
+A|Sophie Cunningham|FA|665000
+A|Caitlin Clark|RK|528846
+A|Tyasha Harris|FA|400000
+A|Myisha Hines-Allen|FA|315000
+A|Raven Johnson|RK|289133
+A|Damiris Dantas|FA|277500
+A|Makayla Timpson|RK|277500
+A|Grace VanSlooten|ROS|239269
+#2026,las-vegas-aces,7132073,-132073
+A|A'ja Wilson|FA|1400000
+A|Jackie Young|FA|1190000
+A|Chelsea Gray|FA|1000000
+A|Jewell Loyd|FA|800000
+A|NaLyssa Smith|EXT|450000
+A|Stephanie Talbot|FA|392500
+A|Dana Evans|FA|380000
+A|Kierstan Bell|FA|277500
+A|Cheyenne Parker-Tyus|FA|277500
+A|Brianna Turner|FA|277500
+A|Janiah Barker|RK|270000
+A|Justine Pissot|ROS|138293
+#2026,los-angeles-sparks,6399400,600600
+A|Dearica Hamby|FA|1100000
+A|Ariel Atkins|EXT|1085000
+A|Nneka Ogwumike|FA|950000
+A|Erica Wheeler|FA|625000
+A|Cameron Brink|RK|493851
+A|Monique Akoa-Makani|EXT|300000
+A|Rae Burrell|FA|277500
+A|Emma Cannon|FA|277500
+A|Aaliyah Nye|RK|277500
+A|Chance Gray|RK|270000
+A|Jihyun Park|UD|270000
+#2026,minnesota-lynx,7063019,-63019
+A|Napheesa Collier|EXT|1400000
+A|Kayla McBride|FA|1190000
+A|Courtney Williams|FA|1190000
+A|Natasha Howard|FA|700000
+A|Olivia Miles|RK|466913
+A|Nia Coffey|FA|350000
+A|Dorka Juhasz|RK|318910
+A|Maya Caldwell|FA|277500
+A|Anastasiia Kosu|RK|277500
+A|Emma Cechova|UD|270000
+A|Antonia Delaere|UD|270000
+A|Chloe Bibby|ROS|85732
+#2026,new-york-liberty,6560096,439904
+A|Sabrina Ionescu|EXT|1190000
+A|Jonquel Jones|FA|1190000
+A|Breanna Stewart|FA|1190000
+A|Satou Sabally|FA|815000
+A|Rebecca Allen|FA|350000
+A|Leonie Fiebich|RK|293510
+A|Rebekah Gardner|FA|277500
+A|Xu Han|FA|277500
+A|Marine Johannes|FA|277500
+A|Pauline Astier|FA|270000
+A|Raquel Carrera|FA|270000
+A|Marine Fauthoux|FA|72439
+#2026,phoenix-mercury,6991406,8594
+A|Kahleah Copper|FA|1200000
+A|Alyssa Thomas|FA|1200000
+A|Kelsey Plum|EXT|999999
+A|Sami Whitcomb|FA|735000
+A|Natasha Mack|EXT|303600
+A|Kyara Linskens|FA|277500
+A|Noemie Brochant|UD|270000
+A|Lexi Held|ROS|223354
+A|Marta Suarez|ROS|79024
+A|Maddy Westbeld|ROS|47378
+Reserve|Valeriane Ayayi|FA|500000
+Reserve|Jovana Nogic|UD|270000
+#2026,portland-fire,5117501,1882499
+A|Bridget Carleton|FA|1190000
+A|Megan Gustafson|FA|500000
+A|Karlie Samuelson|FA|360000
+A|Luisa Geiselsoder|QO|325000
+A|Sarah Ashlee Barker|RK|289133
+A|Carla Leite|RK|289133
+A|Nyadiew Puoch|EXT|289133
+A|Emily Engstler|FA|277500
+A|Teja Oblak|UD|270000
+A|Serah Williams|RK|270000
+A|Frieda Buhner|ROS|241463
+A|Holly Winterburn||241463
+Reserve|Nika Mühl|RK|-
+#2026,seattle-storm,6324037,675963
+A|Ezi Magbegor|EXT|1250000
+A|Stefanie Dolson|FA|750000
+A|Natisha Hiedeman|FA|750000
+A|Jade Melbourne|FA|500000
+A|Dominique Malonga|RK|466913
+A|Awa Fam Thiam|RK|436016
+A|Katie Lou Samuelson|FA|420000
+A|Jordan Horston|RK|332278
+A|Flau'jae Johnson|RK|309622
+A|Zia Cooke|FA|277500
+A|Mackenzie Holmes|FA|277500
+A|Taylor Thierry|ROS|207561
+#2026,toronto-tempo,6804738,195262
+A|Marina Mabrey|EXT|1200000
+A|Brittney Sykes|FA|1190000
+A|Temi Fagbenle|FA|1000000
+A|Nyara Sabally|FA|436957
+A|Julie Allemand|FA|425000
+A|Isabelle Harrison|FA|400000
+A|Kiki Rice|RK|355058
+A|Aneesah Morrow|RK|331563
+A|Kia Nurse|FA|277500
+A|Maria Conde|FA|270000
+A|Laura Juškaitė|UD|270000
+A|Teonni Key|RK|270000
+#2026,washington-mystics,5563361,1436639
+A|Shakira Austin|FA|1190000
+A|Michaela Onyenwere|FA|700000
+A|Sonia Citron|RK|436016
+A|Lauren Betts|RK|407163
+A|Kiki Iriafen|RK|407163
+A|Betnijah Laney-Hamilton|FA|400000
+A|Georgia Amoore|RK|355058
+A|Angela Dugalic|RK|289133
+A|Cotie McMahon|RK|289133
+A|Lucy Olsen|RK|277500
+A|Cassandre Prosper|RK|270000
+A|Alicia Florez|ROS|210732

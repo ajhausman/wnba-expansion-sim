@@ -156,7 +156,9 @@
    "thru_year": 2028,
    "thru_confirmed": true,
    "rights_after": "RFA",
-   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/los-angeles-sparks-11eaecc7-3579-2ce8-b611-2362f5011b0b/"
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/los-angeles-sparks-11eaecc7-3579-2ce8-b611-2362f5011b0b/",
+   "team_2026_08_02": "Los Angeles",
+   "_source_spotrac": "Spotrac cap tables read 2026-12-23 (signed beyond 2026)"
   },
   "Mariella Fasoula": {
    "birth_year": 1992,
@@ -243,9 +245,10 @@
    "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
   },
   "Nika Muhl": {
-   "thru_year": 2026,
+   "thru_year": 2027,
    "thru_confirmed": true,
-   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/"
+   "_source": "https://herhoopstats.com/salary-cap-sheet/wnba/team/2026/portland-fire-11f12f9b-e0d3-cc34-a877-9a93b15b3fec/",
+   "_source_spotrac": "Spotrac cap tables read 2026-12-23 (signed beyond 2026)"
   },
   "Teja Oblak": {
    "thru_year": 2026,
@@ -670,6 +673,18 @@
   "Taylor Thierry": {
    "rights_after": "reserved",
    "_source_fixC": "ESPN offseason guides, 1 Nov 2026 (abc7.com copy): rights status after 2026"
+  },
+  "Makayla Timpson": {
+   "thru_year": 2028,
+   "_source_spotrac": "Spotrac cap tables read 2026-12-23 (signed beyond 2026)"
+  },
+  "Marine Fauthoux": {
+   "thru_year": 2027,
+   "_source_spotrac": "Spotrac cap tables read 2026-12-23 (signed beyond 2026)"
+  },
+  "Natasha Mack": {
+   "thru_year": 2027,
+   "_source_spotrac": "Spotrac cap tables read 2026-12-23 (signed beyond 2026)"
   }
  },
  "signals": {

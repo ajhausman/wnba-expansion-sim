@@ -55,6 +55,13 @@ def is_rookie_deal(p):
     return svc_at_expiry <= C["p_roster"]["rookie_deal_max_service_at_expiry"] and young and not dev
 
 
+def core_lapsed(p):
+    """2026 CBA: from the 2027 free agency on, only a player with six or fewer years of service can be cored.
+    Service here counts through 2025, as in is_rookie_deal."""
+    t = p["thru_year"] if p["thru_year"] is not None else C["p_roster"]["unknown_thru_default"]
+    return t >= 2026 and p["service_years"] + (t - 2025) > 6
+
+
 RATESET = None
 LEGACY = False
 PICK_VIEW = False
@@ -70,7 +77,7 @@ def resign_rate(p, rule, purpose="p"):
     rr = r.get("restricted", r["cored"])
     if PICK_VIEW and purpose == "p":
         rr = 0.99  # the expansion team takes over the rights, so a restricted player counts as controlled
-    if p["cored"]:
+    if p["cored"] and (LEGACY or not core_lapsed(p)):
         return r["cored"]
     if rule == "rookie_deal" and is_rookie_deal(p):
         return rr
@@ -87,6 +94,30 @@ def thru(p):
     if p["projected_draftee"]:
         return p["projected_draftee"]["class"] + 3
     return p["thru_year"] if p["thru_year"] is not None else C["p_roster"]["unknown_thru_default"]
+
+
+SAL = None
+ROOKIE_PCT = [(3, 7.0), (6, 6.0), (12, 5.0), (24, 4.0), (99, 3.9)]  # 2026 rookie scale as % of cap, by pick
+
+
+def salary_pct(p, Y):
+    """Item 8: pay for season Y as a share of that season's cap, and whether it is an estimate.
+    Known contract year: Spotrac figure. Past the data or the deal: last known share (re-signs at about
+    the same share). Draftee with no deal yet: rookie scale by pick. Nothing known: 3.9% (the minimum)."""
+    global SAL
+    if SAL is None:
+        SAL = load("salaries.json", {"players": {}})["players"]
+    import unicodedata
+    k = unicodedata.normalize("NFKD", p["name"]).encode("ascii", "ignore").decode().lower().replace("-", " ").strip()
+    d = SAL.get(k)
+    if d:
+        if str(Y) in d:
+            return d[str(Y)], False
+        last = max(d, key=int)
+        return d[last], True
+    if p["projected_draftee"]:
+        return next(v for mx, v in ROOKIE_PCT if (p["projected_draftee"]["pick"] or 99) <= mx), True
+    return 3.9, True
 
 
 def p_roster(p, Y, rule, signals):
@@ -179,6 +210,8 @@ def build(Y, rule=None, seed=None, refresh=None, legacy=False):
                     q = by[name]
                     if not LEGACY and (q["cored"] or q["tier"] not in C["free_agency"]["movable_tiers"]):
                         continue  # ruling F also undoes the shipped random moves of stars and starters
+                    if not LEGACY and thru(q) > 2026:
+                        continue  # signed beyond 2026 (newer contract data), so the shipped guess no longer applies
                     by[name]["team"] = team; by[name]["_fa_signed_after"] = 2026
             continue
         expiring = [p for p in pool if not p["projected_draftee"] and
@@ -187,7 +220,7 @@ def build(Y, rule=None, seed=None, refresh=None, legacy=False):
         for p in sorted(expiring, key=lambda p: p["name"]):
             if age_survival(p["tier"], s + 1 - p["birth_year"]) < 0.5:
                 continue  # treated as retired: stays listed on old team with near-zero P
-            if not LEGACY and (p["cored"] or p["tier"] not in C["free_agency"]["movable_tiers"]):
+            if not LEGACY and ((p["cored"] and not core_lapsed(p)) or p["tier"] not in C["free_agency"]["movable_tiers"]):
                 continue  # stars, starters and cored players stay put (ruling F)
             if prng(seed, "resign", p["name"], s).random() >= resign_rate(p, rule, "stay"):
                 fa.append(p)
@@ -222,7 +255,10 @@ def build(Y, rule=None, seed=None, refresh=None, legacy=False):
                "fa": p["_fa_signed_after"] is not None, "carried": False, "note": p["note"],
                "likely": P >= cut}
         if not legacy:  # backtest fix B: the expansion team's view, used for the "likely pick" tag
-            row["pick"] = round(C["value"]["tier_weight"][p["tier"]] * age_mult(age) * Pp, 1)
+            sal, est = salary_pct(p, Y)
+            row["sal"] = sal; row["sal_est"] = est
+            # item 8: a max deal (about 17-20% of the cap) cuts the pick score by up to a quarter (judgment, not backtested)
+            row["pick"] = round(C["value"]["tier_weight"][p["tier"]] * age_mult(age) * Pp * (1 - 0.25 * min(1.0, sal / 20)), 1)
         data.setdefault(p["team"], []).append(row)
     for t, ps in data.items():
         ps.sort(key=lambda r: (-r["likely"], -r["value"]))
