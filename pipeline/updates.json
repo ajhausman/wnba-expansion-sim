@@ -972,5 +972,20 @@
     "note": "PROJECTED DRAFTEE. Michigan, 2028 draft, consensus rank 16 (Nov-Dec 2026 boards: NBA Draft Room Nov 1, W-Bound Nov 22). Single-source pick, low confidence. Pick slot and owner unchanged from the August board (2028 order not set). Rookie scale 4 years, through 2031."
    }
   ]
- }
+ },
+ "new_players": [
+  {
+   "name": "Jovana Nogic",
+   "pos": "G",
+   "birth_year": 1997,
+   "team_2026_08_02": "Phoenix",
+   "tier": "ROTATION",
+   "thru_raw": "2026",
+   "thru_year": 2026,
+   "service_years": 0,
+   "rights_after": "reserved",
+   "note": "Serbia captain, undrafted rookie in 2026 (16 games, 10.4 points in 20 minutes). Reserved by Phoenix after 2026.",
+   "_source": "WNBA.com bio (born 17 Dec 1997, undrafted, rookie); Spotrac Phoenix 2026 cap table (reserve list); ESPN offseason guide 1 Nov 2026 (reserved)"
+  }
+ ]
 }

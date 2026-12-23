@@ -157,6 +157,10 @@ def apply_updates(players, moves26):
                             "thru_confirmed": False, "service_years": 0, "cored": False,
                             "projected_draftee": {"class": cls, "pick": d["pick"], "pick_owner": own},
                             "confidence": "Low", "note": d["note"], "free_agent_after_2026": False})
+    for d in U.get("new_players", []):  # players missing from the August data (not draftees)
+        if not any(p["name"] == d["name"] for p in players):
+            players.append(dict({"projected_draftee": None, "thru_confirmed": False, "cored": False,
+                                 "confidence": "Medium", "free_agent_after_2026": False}, **{k: v for k, v in d.items() if not k.startswith("_")}))
     for p in players:
         d = p["projected_draftee"]
         if d and d["class"] == 2027 and not new27 and str(d["pick"]) in owner:

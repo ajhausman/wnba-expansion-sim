@@ -1281,6 +1281,15 @@
    "exposed": 0.0,
    "likely_pick": 0.0
   },
+  "Jovana Nogic": {
+   "board_team": "Phoenix",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
+  },
   "Lexi Held": {
    "board_team": "Phoenix",
    "same_team": 1.0,
