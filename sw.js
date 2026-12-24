@@ -1,6 +1,6 @@
 // Offline support: keep a copy of every page, but always try the network first so updates show up.
-const CACHE = 'wnba-sim-v1';
-const CORE = ['./', 'index.html', 'how-it-works.html', 'teams.html', 'resolution-board-2028.html',
+const CACHE = 'wnba-sim-v2';
+const CORE = ['./', 'index.html', 'how-it-works.html', 'teams.html', 'players.html', 'data.html', 'resolution-board-2028.html',
   'protection-board-2028.html', 'protection-board-2029.html', 'protection-board-2030.html',
   'protection-board-2024.html', 'protection-board-2026.html', 'live.js', 'live-config.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];

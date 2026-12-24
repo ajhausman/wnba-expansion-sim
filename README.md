@@ -100,6 +100,8 @@ Tiers (STAR, STARTER, ROTATION, FRINGE) were reviewed against full 2026 season s
 | `protection-board-2028.html` | Cleveland 2028 |
 | `protection-board-2029.html` | Detroit 2029, with Cleveland's roster from the 2028 draft |
 | `protection-board-2030.html` | Philadelphia 2030. Detroit's roster comes from the computer's 2029 draft (`pipeline/drafts/2029.json`) until the group plays its own |
+| `players.html` | Player outlook: search a player, see her status in each draft and the year she's most at risk |
+| `data.html` | Every board as a spreadsheet download, plus notable numbers |
 | `teams.html` | Team outlook: each team's likely protections and loss in 2028, 2029 and 2030 |
 | `resolution-board-2028.html` | Settle three drafters' disagreements into one roster |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | Lets phones add the site to the home screen and open it offline |

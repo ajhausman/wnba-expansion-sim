@@ -17,6 +17,7 @@ python3 -I projections.py          # season preview numbers (after any data chan
 python3 gen_boards.py .. ..
 python3 -I gen_real.py ..
 python3 -I gen_teams.py ..
+python3 -I gen_players.py ..
 ```
 
 - `test_model.py` checks the model still reproduces the original 2028 board (220 players, exact).
@@ -29,6 +30,8 @@ python3 -I gen_teams.py ..
   `data/2024/` and `data/2026/`. Run it after `gen_boards.py`, so it picks up any change to the board code.
 - `gen_teams.py` builds `teams.html` (every team's protections and likely loss in all three drafts)
   from the data baked into the three future boards. Run it last.
+- `gen_players.py` builds `players.html` (search a player) and `data.html` (spreadsheet downloads and
+  notable numbers) from the same data. Run it after `gen_teams.py`.
 
 ## Monthly refresh
 
