@@ -14,7 +14,7 @@ python3 validate.py players.json controls.json
 python3 test_model.py
 python3 runs.py 1000
 python3 gen_boards.py .. ..
-python3 -I gen_2026.py ..
+python3 -I gen_real.py ..
 ```
 
 - `test_model.py` checks the model still reproduces the original 2028 board (220 players, exact).
@@ -23,8 +23,8 @@ python3 -I gen_2026.py ..
   `odds/`. Run it before `gen_boards.py`, because the boards show those odds. About 10 seconds.
 - `gen_boards.py` uses the boards in the repo root as templates and rewrites them in place.
   Running it twice in a row should change nothing.
-- `gen_2026.py` builds the real 2026 board from the 2029 board's code and the data in
-  `data/2026/`. Run it after `gen_boards.py`, so it picks up any change to the board code.
+- `gen_real.py` builds the real 2024 and 2026 boards from the 2029 board's code and the data in
+  `data/2024/` and `data/2026/`. Run it after `gen_boards.py`, so it picks up any change to the board code.
 
 ## Monthly refresh
 
@@ -79,7 +79,7 @@ notes that no longer match. Plain words, no em dashes.
 | `runs.py` / `odds/` | The 1,000-run odds and their write-up. |
 | `typical.py` | Finds the most typical run. |
 | `drafts/` | Resolved expansion drafts. Each one carries into the next board by player name. |
-| `gen_2026.py` / `data/2026/` | The playable 2026 Portland and Toronto board: 2025 stats, ESPN rights lists with Kevin Pelton's predicted protections, and the 22 real picks. |
+| `gen_real.py` / `data/2024/`, `data/2026/` | The playable real-draft boards (2024 Golden State, 2026 Portland and Toronto): 2025 stats, ESPN rights lists with Kevin Pelton's predicted protections, and the 22 real picks. |
 | `gen_resolution.py` | Builds a results board from a draft export, and saves the resolved picks. |
 | `notes/` | Team notes shown on each board. |
 | `build_players.py` | Builds `players.json` and the 2028 test baseline from `data/`. |

@@ -1,6 +1,6 @@
 # WNBA Expansion Draft Simulator
 
-Cleveland 2028 · Detroit 2029 · Philadelphia 2030 · plus the real 2026 draft
+Cleveland 2028 · Detroit 2029 · Philadelphia 2030 · plus the real 2024 and 2026 drafts
 
 Run the expansion drafts yourself: protect five players per team, draft a roster, compare with
 friends. Static HTML, no backend, no cookies, no visitor tracking.
@@ -95,6 +95,7 @@ Tiers (STAR, STARTER, ROTATION, FRINGE) were reviewed against full 2026 season s
 | File | What it is |
 |---|---|
 | `index.html` | Landing page |
+| `protection-board-2024.html` | The real 2024 Golden State draft: protect, then see who was really taken |
 | `protection-board-2026.html` | The real 2026 Portland and Toronto draft: protect, then see who was really taken |
 | `protection-board-2028.html` | Cleveland 2028 |
 | `protection-board-2029.html` | Detroit 2029, with Cleveland's roster from the 2028 draft |

@@ -1,0 +1,5 @@
+- Each of the 12 existing teams could protect up to six players from its roster or players whose rights it held (ESPN protected-players article; CBS results article; wikiwand "2024 WNBA expansion draft").
+- Golden State could take one player from each team, plus only one unrestricted free agent in total (ESPN protected-players article; WNBA.com results page).
+- Golden State made 11 picks and passed on the Seattle Storm (WNBA.com results page; CBS results article).
+- Sources give no pick numbers, so picks are listed in the order the Valkyries site lists them, not draft order (valkyries.wnba.com announcement).
+- No source states rookie rules; ESPN says picks not yet in the WNBA keep their rights and remain subject to the draft (ESPN protected-players article).
