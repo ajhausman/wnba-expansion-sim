@@ -34,8 +34,8 @@ There is no precedent for a cored player being taken in an expansion draft.
 
 | Column | Meaning |
 |---|---|
-| **P(roster)** | Odds she is on a WNBA roster that year at all. Driven by age and by how many re-signing decisions stand between now and then. Not a quality rating. |
-| **Value** | Tier weight × age curve × P(roster). Protection priority. Rewards young certainty, so a 24-year-old under contract can outrank a better 34-year-old. |
+| **Roster %** | Odds she is on a WNBA roster that year at all. Driven by age and by how many re-signing decisions stand between now and then. Not a quality rating. |
+| **Value** | Tier weight × age curve × roster %. Protection priority. Rewards young certainty, so a 24-year-old under contract can outrank a better 34-year-old. |
 | **Pay % cap** | Her cap hit for the draft season as a share of that season's cap (Spotrac, December 2026). A * marks an estimate: past her contract she keeps her last known share, draftees use the rookie scale, and anyone unknown gets the minimum. |
 | **Confidence** | Quality of the underlying data, not of the projection. |
 | **here in N% of runs** | Shown when a player lands on that team in under 80% of 1,000 simulated free agencies. |
@@ -52,7 +52,7 @@ There is no precedent for a cored player being taken in an expansion draft.
 | Unrestricted star or starter | 50% | 90% |
 | Unrestricted rotation or fringe | 16% | 70% |
 
-- The **"some roster"** rates set P(roster). They compound once for each re-signing decision
+- The **"some roster"** rates set roster %. They compound once for each re-signing decision
   before the draft year.
 - The **"same team"** rates decide who leaves in the simulated free agency. Players who leave
   are placed with teams that have open spots, weighted by fit (veterans to contenders, young
@@ -99,7 +99,7 @@ Tiers (STAR, STARTER, ROTATION, FRINGE) were reviewed against full 2026 season s
 | `protection-board-2026.html` | The real 2026 Portland and Toronto draft: protect, then see who was really taken |
 | `protection-board-2028.html` | Cleveland 2028 |
 | `protection-board-2029.html` | Detroit 2029, with Cleveland's roster from the 2028 draft |
-| `protection-board-2030.html` | Philadelphia 2030. Detroit is a placeholder until its 2029 draft is run |
+| `protection-board-2030.html` | Philadelphia 2030. Detroit's roster comes from the computer's 2029 draft (`pipeline/drafts/2029.json`) until the group plays its own |
 | `resolution-board-2028.html` | Settle three drafters' disagreements into one roster |
 | `pipeline/` | The model, data and research that build the boards. See `pipeline/README.md`. |
 

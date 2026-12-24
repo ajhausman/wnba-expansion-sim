@@ -24,18 +24,14 @@ STATUS_LONG = {'': 'under contract', 'R': 'restricted free agent', 'RS': 'reserv
 
 CFG = {
   2024: dict(season=2024, N=6, skip=None, picks=11, by='Golden State', who='Golden State', title='2024 Expansion Draft - Golden State',
-    banner="<b>This one really happened.</b> Golden State took 11 players, one from every team but Seattle, which it passed on. "
-           "Teams could protect six, and only one unrestricted free agent could be taken in total. The real protected lists were "
-           "never published, so you're playing the GM: protect <b><span class=\"protn\">6</span></b> per team, then step 4 shows who "
-           "was really taken and whether you'd have kept her. Rosters and stats are as of the end of the 2024 season; ages are for 2025.",
+    banner="Golden State took 11 players, one from every team but Seattle. Teams could protect six, and the real lists were "
+           "never published. Protect yours, then step 4 shows who was taken. Stats are from the 2024 season.",
     rules="Six protections per team, as in the real draft. No choices to make here.",
     meta="The league never published a pick order, so picks are listed by team. Golden State passed on Seattle.",
     sources="Real picks: valkyries.wnba.com."),
   2026: dict(season=2025, N=5, skip='Chicago', picks=22, by=None, who='Portland and Toronto', title='2026 Expansion Draft - Portland and Toronto',
-    banner="<b>This one really happened.</b> Portland and Toronto took 22 players from 12 teams, in two rounds. Chicago was left out "
-           "(the league set its list aside because of trades). The real protected lists were never published, so you're playing the GM: "
-           "protect <b><span class=\"protn\">5</span></b> per team, then step 4 shows who was really taken and whether you'd have kept her. "
-           "Rosters and stats are as of the end of the 2025 season.",
+    banner="Portland and Toronto took 22 players in two rounds, from every team but Chicago. Teams could protect five, and the "
+           "real lists were never published. Protect yours, then step 4 shows who was taken. Stats are from the 2025 season.",
     rules="Five protections per team, as in the real draft. No choices to make here.",
     meta="Round 1 was picks 1 to 11 (Toronto passed at 12), round 2 picks 13 to 24 (Portland passed at 22). Bridget Carleton and Marina Mabrey were free-agent picks.",
     sources="Real picks: wnba.com and Wikipedia."),
@@ -114,15 +110,15 @@ def build(DRAFT):
 
     s = swap(s, "DATA", DATA); s = swap(s, "EMPTY", []); s = swap(s, "NOTES", NOTES)
     W = G['who']; desc = f"Replay the real {DRAFT} WNBA expansion draft: protect {WORDS[N]} players on each of 12 teams, then see who {W} really took."
-    s = sub(s, "<title>2029 Expansion Draft - Detroit</title>", f"<title>{G['title']} (the real one)</title>")
+    s = sub(s, "<title>2029 Expansion Draft - Detroit</title>", f"<title>{G['title']}</title>")
     s = resub(s, r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">')
-    s = sub(s, '<meta property="og:title" content="2029 Expansion Draft - Detroit">', f'<meta property="og:title" content="{G["title"]} (the real one)">')
+    s = sub(s, '<meta property="og:title" content="2029 Expansion Draft - Detroit">', f'<meta property="og:title" content="{G["title"]}">')
     s = resub(s, r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">')
     s = sub(s, "og-2029.png", "og.png"); s = sub(s, "protection-board-2029.html", f"protection-board-{DRAFT}.html")
     s = re.sub(r'(<meta name="twitter:(?:title|description)" content=")[^"]*"', lambda m: m.group(1) + (desc if 'description' in m.group(0) else G['title']) + '"', s)
     s = sub(s, "<h1>2029 Expansion Draft - Detroit</h1>", f"<h1>{G['title']}</h1>")
     s = sub(s, '<b>Step 4</b>Draft Detroit</div>', '<b>Step 4</b>The real draft</div>')
-    s = resub(s, r'<div class="banner"><b>These are assumptions, not rules\.</b>.*?</div>', lambda m: '<div class="banner">' + G['banner'] + '</div>')
+    s = resub(s, r'<p class="intro">.*?</p>', lambda m: '<p class="intro">' + G['banner'] + '</p>')
     s = sub(s, "split the 16 teams", "split the 12 teams")
     s = sub(s, '<h2 style="margin-top:18px">Rules</h2>', '<h2 style="margin-top:18px">Rules</h2>\n  <div class="meta">' + G['rules'] + '</div>')
     s = sub(s, "const YEAR = 2029, EXPANSION = \"Detroit\";", f"const YEAR = {DRAFT}, EXPANSION = " + json.dumps(W) + ";\nconst REAL = " + json.dumps(REAL, ensure_ascii=False) + ", PELTON = " + json.dumps(PELTON, ensure_ascii=False) + ", PICKS_META = " + json.dumps(G['meta']) + ";")

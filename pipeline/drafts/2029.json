@@ -1,0 +1,23 @@
+{
+ "_note": "Detroit 2029 expansion draft: the computer's draft (model protections, then the likely pick from each team). Replace with the group's resolved picks once the 2029 draft is played.",
+ "year": 2029,
+ "computer": true,
+ "picks": {
+  "Atlanta": "Te-Hina Paopao",
+  "Cleveland": "Khamil Pierre",
+  "Chicago": "Sydney Taylor",
+  "Portland": "Frieda Buhner",
+  "Minnesota": "Kayla McBride",
+  "Houston": "Jordan Horston",
+  "Los Angeles": "Monique Akoa Makani",
+  "Dallas": "Aziaha James",
+  "Phoenix": "Noemie Brochant",
+  "Golden State": "Kymora Johnson",
+  "Seattle": "Jade Melbourne",
+  "Indiana": "Makayla Timpson",
+  "Las Vegas": "Dana Evans",
+  "New York": "Pauline Astier",
+  "Washington": "Mikaylah Williams",
+  "Toronto": "Nyara Sabally"
+ }
+}

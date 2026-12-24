@@ -78,7 +78,7 @@ notes that no longer match. Plain words, no em dashes.
 | `salaries.py` / `salaries.json` | Cap tables to salary shares (see above). |
 | `runs.py` / `odds/` | The 1,000-run odds and their write-up. |
 | `typical.py` | Finds the most typical run. |
-| `drafts/` | Resolved expansion drafts. Each one carries into the next board by player name. |
+| `drafts/` | Resolved expansion drafts. Each one carries into the next board by player name. `2029.json` is the computer's draft (model protections, then the likely pick per team) and should be replaced by the group's picks once the 2029 draft is played; then rewrite the 2030 notes. |
 | `gen_real.py` / `data/2024/`, `data/2026/` | The playable real-draft boards (2024 Golden State, 2026 Portland and Toronto): 2025 stats, ESPN rights lists with Kevin Pelton's predicted protections, and the 22 real picks. |
 | `gen_resolution.py` | Builds a results board from a draft export, and saves the resolved picks. |
 | `notes/` | Team notes shown on each board. |

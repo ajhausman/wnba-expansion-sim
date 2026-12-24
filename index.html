@@ -8,7 +8,7 @@
 <meta property="og:url" content="https://ajhausman.github.io/wnba-expansion-sim/">
 <meta property="og:site_name" content="WNBA Expansion Draft Simulator">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Run the WNBA expansion drafts yourself. Protect five players per team, draft a roster, compare with friends. Built on 236 modelled players and stated assumptions.">
+<meta name="description" content="Run the WNBA expansion drafts yourself: protect five players per team, draft the new team, compare with friends.">
 <meta property="og:title" content="WNBA Expansion Draft Simulator">
 <meta property="og:description" content="Cleveland 2028, Detroit 2029, Philadelphia 2030. Protect five per team, draft a roster, argue about it.">
 <meta property="og:type" content="website">
@@ -94,79 +94,76 @@ tr.unlikely .nm{color:#3d4450}
 </style></head><body><div class="wrap">
 
 <h1>WNBA Expansion Draft Simulator</h1>
-<p class="lede">Cleveland enters in 2028, Detroit in 2029, Philadelphia in 2030. Every existing
-team protects five players. Everyone else is available. You make the calls.</p>
+<p class="lede">Protect five players on every team, then draft the new team's roster. Play alone, or
+split the league with friends and argue about it.</p>
+<p class="small">The league hasn't set rules for 2028 to 2030 yet, so these boards use 2026's:
+five protected per team, one round, and one free-agent pick.</p>
 
-<div class="banner"><b>These are assumptions, not rules.</b> The WNBA has published nothing about
-these drafts - no rules, no dates, no protection number. This model assumes five protections per
-team (the 2026 precedent, down from six in 2024), a single round, and one free-agent selection.
-It also assumes retention rates rather than contracts, because the March 2026 CBA reset produced
-almost no deals running through 2029. Everything here is a projection with its reasoning shown.</div>
-
-<h2>Run a draft</h2>
+<h2>Run a future draft</h2>
+<p class="small">Each draft feeds the next, so Cleveland's picks show up on Detroit's board.</p>
 <div class="grid">
   <a class="card" href="protection-board-2028.html">
     <div class="ct"><h3>Cleveland 2028</h3><span class="tag t-ready">Ready</span></div>
-    <div class="cd">15 teams, 220 candidates. Start here - this draft's results feed the next two.
-    Split the teams between friends, protect blind, reveal at once, then draft.</div></a>
+    <div class="cd">15 teams. Start here.</div></a>
 
   <a class="card" href="protection-board-2029.html">
     <div class="ct"><h3>Detroit 2029</h3><span class="tag t-ready">Ready</span></div>
-    <div class="cd">16 teams. Cleveland is in the pool with the roster from our 2028 draft.</div></a>
+    <div class="cd">16 teams, with Cleveland's roster from our 2028 draft.</div></a>
 
-  <a class="card soon" href="protection-board-2030.html">
-    <div class="ct"><h3>Philadelphia 2030</h3><span class="tag t-prov">Provisional</span></div>
-    <div class="cd">17 teams - the first time Detroit has to expose players of its own. Needs the 2029
-    draft run first. Detroit is a placeholder until then.</div></a>
-
-  <a class="card" href="protection-board-2026.html">
-    <div class="ct"><h3>Portland and Toronto 2026</h3><span class="tag t-res">The real one</span></div>
-    <div class="cd">Warm up on a draft that happened. Protect five on each of 12 teams, then see who
-    Portland and Toronto really took, and how you did against the model and ESPN's guess.</div></a>
-
-  <a class="card" href="protection-board-2024.html">
-    <div class="ct"><h3>Golden State 2024</h3><span class="tag t-res">The real one</span></div>
-    <div class="cd">The first modern expansion draft. Protect six on each of 12 teams, then see the 11
-    players Golden State really took.</div></a>
-
-  <a class="card" href="resolution-board-2028.html">
-    <div class="ct"><h3>Resolution board</h3><span class="tag t-res">Example</span></div>
-    <div class="cd">What happens after three people draft separately: the picks they agreed on,
-    the ones they didn't, and a live roster readout for settling it.</div></a>
+  <a class="card" href="protection-board-2030.html">
+    <div class="ct"><h3>Philadelphia 2030</h3><span class="tag t-ready">Ready</span></div>
+    <div class="cd">17 teams, and the first time Detroit has to expose its own players. Uses the
+    computer's Detroit draft until we play ours.</div></a>
 </div>
 
-<h2>How it works</h2>
-<p class="small">The full explanation, with the numbers and how the model did on the real 2024 and
-2026 drafts: <a href="how-it-works.html" style="color:var(--accent)">How the model works</a>.</p>
+<h2>Replay a past draft</h2>
+<p class="small">These happened. Protect your players, then see who was actually taken and how you
+did against the model and ESPN.</p>
+<div class="grid">
+  <a class="card" href="protection-board-2024.html">
+    <div class="ct"><h3>Golden State 2024</h3></div>
+    <div class="cd">12 teams, six protected each. Golden State took 11 players.</div></a>
+
+  <a class="card" href="protection-board-2026.html">
+    <div class="ct"><h3>Portland and Toronto 2026</h3></div>
+    <div class="cd">12 teams, five protected each. The two new teams took 22 players.</div></a>
+</div>
+
+<h2>Settle a split draft</h2>
+<p class="small">When friends draft on their own, this shows where you picked the same player and
+where you didn't, so you can settle on one roster.</p>
+<div class="grid">
+  <a class="card" href="resolution-board-2028.html">
+    <div class="ct"><h3>Cleveland 2028 results</h3></div>
+    <div class="cd">Our three-person Cleveland draft, settled.</div></a>
+</div>
+
+<h2>How to play</h2>
 <ul>
-<li><b>Pick your protections.</b> Five per team. Players the model expects to be retired or gone
-by the draft year are greyed out - protect them anyway if you disagree.</li>
-<li><b>Draft.</b> One player from each team, plus one PUFA selection: a veteran whose contract has
-expired can be taken as a free agent, and you then hold exclusive negotiating rights.</li>
-<li><b>Compare.</b> Everyone drafts from the same exposed pool, so overlaps show agreement and
-gaps show where someone saw something the others didn't.</li>
-<li><b>Export or share.</b> Your progress saves in this browser until you start over. Export a code, or copy a link that opens
-your protections or draft results on any device. "Computer drafts the rest" fills any team you skip.</li>
+<li><b>Protect.</b> Five per team. Players the model thinks will be gone by then are greyed out.
+You can still protect them.</li>
+<li><b>Draft.</b> One player from each team, plus one free agent whose contract has run out.</li>
+<li><b>Compare.</b> Everyone drafts from the same pool, so you can see where you agreed.</li>
+<li><b>Save and share.</b> Your board saves in this browser. "Copy link" opens it on another device.
+"Computer drafts the rest" fills any team you skip.</li>
 </ul>
 
-<h2>What the numbers mean</h2>
+<h2>The numbers</h2>
 <ul>
-<li><b>P(roster)</b> - the odds she is on a roster at all that year. Driven by age and by how many
-times she has to be re-signed first. Not a quality rating.</li>
-<li><b>Value</b> - tier weight × age curve × P(roster). Who you'd lose sleep over. It rewards
-young certainty, so a 24-year-old under contract can outrank a better 34-year-old.</li>
-<li><b>Confidence</b> - how good the underlying <em>data</em> is, not how likely the projection.
-A player can be near-certain to be rostered and still be red, if that certainty rests on an
-unpublished CBA figure.</li>
-<li><b>Pay % cap</b> - her cap hit for the draft season as a share of the cap. A * marks an estimate.</li>
-<li><b>Likely pick</b> - in the draft step, the player the model expects the expansion team to take
-from each team.</li>
+<li><b>Roster %</b>: the chance she's on a WNBA roster that season. It drops with age and with each
+contract she has to re-sign before then.</li>
+<li><b>Value</b>: how much a team should want to keep her. It combines how good she is, her age and
+her roster %, so a young player under contract can beat an older star.</li>
+<li><b>Conf</b>: how solid the data behind her row is, such as a confirmed contract or a guess.</li>
+<li><b>Pay % cap</b>: her salary that season as a share of the cap. A * means it's an estimate.</li>
+<li><b>Likely pick</b>: in the draft step, the player the model thinks the new team takes.</li>
 </ul>
+<p class="small">More detail, and how the model did on the real drafts:
+<a href="how-it-works.html" style="color:var(--accent)">How it works</a>.</p>
 
-<h2>What this doesn't know</h2>
-<p class="small">Salaries are shown as shares of the cap, not enforced as a hard limit.
-No trade engine. Rookie deals are four seasons (confirmed), but whether the fourth year is a team
-option isn't. The 2027 and 2028 draft classes are projections from mock drafts.</p>
+<h2>What it doesn't know</h2>
+<p class="small">Salaries are shown but not capped. There are no trades. The 2027 and 2028 rookie
+classes come from mock drafts.</p>
 
 <footer>
 Player data current to <b>23 December 2026</b>, including the 2027 draft order, and contracts

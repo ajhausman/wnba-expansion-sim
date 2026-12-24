@@ -152,6 +152,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:1
 .card table th:nth-child(3),.card table td:nth-child(3),.card table th:nth-child(6),.card table td:nth-child(6),.card table th:nth-child(10),.card table td:nth-child(10){display:none}
 .card .pbar{display:none}.bar{position:static}.card td,.card th{padding-left:5px;padding-right:5px}.nm{min-width:110px}.setup .tm{white-space:normal}.finder{display:block;margin:8px 0 0}.psearch{width:100%}.sres{min-width:0;width:100%}}
 .vsm{margin:10px 0 0;padding:8px 11px;border-radius:8px;background:#1a1e27;border:1px solid var(--line);font-size:13px;color:var(--ink)}.vsm:empty{display:none}.vsm b{font-weight:700}
+.intro{color:var(--dim);font-size:13.5px;margin:0 0 14px;max-width:880px}
 /* light mode: follows the device setting */
 @media (prefers-color-scheme: light){
 :root{--bg:#f5f6f8;--card:#fff;--line:#d3d8e0;--ink:#16191f;--dim:#525c6b;--accent:#0a5fc2;
@@ -215,9 +216,7 @@ tr.unlikely .nm{color:#3d4450}
   <div class="step" data-p="done"><b>Step 6</b>Export results</div>
 </div>
 
-<div class="banner"><b>These are assumptions, not rules.</b> Cleveland enters in 2028 and selects one player from each of the 15 existing teams. This draft runs first - its results become Cleveland&#x27;s roster, which Detroit then picks from in 2029. The WNBA has published
-nothing about this draft - no rules, no dates, no protection number. This board assumes
-<b><span class="protn">5</span> protections per team</b> unless you change it in step 1 (5 is the 2026 precedent). Protect whoever you want.</div>
+<p class="intro">Cleveland picks one player from each of the 15 teams. Its roster carries into Detroit's draft in 2029. The league hasn't set rules yet, so this uses 2026's: <span class="protn">5</span> protected per team. You can change that in step 1.</p>
 
 <!-- ============ SETUP ============ -->
 <div id="p-setup">
@@ -415,7 +414,7 @@ const COLS = [
   {k:'age',   l:'Age '+YEAR,  n:true,  get:p=>p.age},
   {k:'tier',  l:'Tier',       n:true,  get:p=>({STAR:4,STARTER:3,ROTATION:2,FRINGE:1})[p.tier]||0},
   {k:'thru',  l:'Thru',       n:false, get:p=>p.thru},
-  {k:'final', l:'P(roster)',  n:true,  get:p=>p.final},
+  {k:'final', l:'Roster %',  n:true,  get:p=>p.final},
   {k:'value', l:'Value',      n:true,  get:p=>p.value},
   {k:'sal',   l:'Pay % cap',  n:true,  get:p=>p.sal??-1},
   {k:'conf',  l:'Conf',       n:true,  get:p=>({High:3,Medium:2,Low:1})[p.conf]||0},
