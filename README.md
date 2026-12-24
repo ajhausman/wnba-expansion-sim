@@ -112,13 +112,13 @@ browser and it works.
 3. **Reveal.** All protection lists at once.
 4. **Draft.** Each person builds their own roster from the same exposed pool.
 5. **Compare.** Side by side, with consensus and solo picks flagged. Pick one as canonical.
-6. **Export or share.** Nothing saves automatically. "Copy link" makes a link that opens your
+6. **Export or share.** Progress saves in your browser until you press Start over. "Copy link" makes a link that opens your
    protections or draft results on any device. "Computer drafts the rest" fills any team you skip.
 
 ## Privacy
 
-The site has no visitor counter and loads no tracking scripts. Your protections and drafts stay
-in your browser and are never sent anywhere. (A cookie-free Cloudflare counter is ready to add
+The site has no visitor counter and loads no tracking scripts. Your protections and drafts are saved
+in your browser (localStorage, the browser's own storage) and are never sent anywhere. (A cookie-free Cloudflare counter is ready to add
 later with `python3 set_analytics.py <token>`.)
 
 ## Legal

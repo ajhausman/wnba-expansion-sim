@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>2028 Resolution Board - Cleveland</title>
 <meta name="description" content="Three people drafted Cleveland separately. Here is what they agreed on, what they did not, and the roster that came out of it.">
 <meta property="og:title" content="2028 Resolution Board - Cleveland">
@@ -91,6 +92,53 @@ dialog textarea{height:220px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospac
 .hide{display:none}
 footer{color:var(--dim);font-size:12.5px;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
 @media(max-width:640px){.rosterwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}}
+/* light mode: follows the device setting */
+@media (prefers-color-scheme: light){
+:root{--bg:#f5f6f8;--card:#fff;--line:#d3d8e0;--ink:#16191f;--dim:#525c6b;--accent:#0a5fc2;
+--good:#0b6e45;--warn:#8a5600;--bad:#b02020;--rot:#4a5262;--fringe:#5c6371}
+.banner{background:#fff7e6;border-color:#e8c97a;border-left-color:#c99a2e;color:#4a3a12}.banner b{color:#7a5200}
+.err,.warnbox{background:#fdecec;border-color:#efb3b3;color:#8a1c1c}.err{border-left-color:#c04a4a}
+.how{background:#eaf3fd;border-color:#b9d5f2;border-left-color:var(--accent);color:#173a5c}
+.step{background:#fff}.step b{color:#5d6675}.step.on{background:#eaf3fd}
+.step.done{border-color:#6fb592;color:#0b6e45}
+.bar{background:#fff}.prog .track,.pbar{background:#e1e5eb}
+button,select,input,textarea,.psearch,.opt{background:#fff}
+button.primary{background:#0a5fc2;border-color:#0a5fc2;color:#fff}
+button.go{background:#0b7a4b;border-color:#0b7a4b;color:#fff}
+button.warn{border-color:#e0a3a3}
+.seg button{background:#eef1f5}.seg button.on{background:#0a5fc2;color:#fff}
+.card.done{border-color:#6fb592}.card.agreed{border-left-color:#6fb592}
+.owner,.t-res{background:#e5f0fc;color:#0d4a8a;border-color:#a9cbee}
+.cnt{background:#f1f3f6}.cnt.full{background:#e3f5ec;border-color:#6fb592}
+.cnt.over{background:#fdecec;border-color:#efb3b3}.cnt.over b,.full5{color:#b02020}
+.note,.lede{color:#363d48}
+td{border-bottom-color:#e6e9ee}tr.pick:hover{background:#f0f3f7}
+tr.on,.opt.on{background:#e3f5ec!important}tr.taken{background:#fdf1dc!important}
+tr.taken td:first-child{box-shadow:inset 3px 0 0 #c98a1e}
+tr.sep td{background:#eef1f5;color:#0b6e45}tr.sep.dim td{color:#525c6b}
+.box,.radio{border-color:#7a8291}tr.on .box:after{border-color:#fff}
+tr.taken .box{background:#c98a1e;border-color:#c98a1e}
+.tROTATION,.tFRINGE{color:#fff}
+.tag.lock{background:#e3f5ec;color:#0b6e45;border-color:#8fcaa9}
+.tag.core{background:#f1eafe;color:#5a2db3;border-color:#c7b2f0}
+.tag.draft{background:#e3f4f9;color:#0d5f78;border-color:#9fd1e0}
+.tag.sug{background:#fbf8dc;color:#665c00;border-color:#d9d18a}
+.tag.fa{background:#fbe9f8;color:#8a2a7c;border-color:#e3b1da}
+.tag.car{background:#e6f2fa;color:#125a85;border-color:#a7cde6}
+.tag.pufa{background:#fdf1dc;color:#7a4c00;border-color:#e3c08a}
+.conf-high,.conf-High,.t-ready,.b-agreed{background:#e3f5ec;color:#0b6e45}
+.conf-medium,.conf-Medium,.t-prov,.b-majority{background:#fbf3dc;color:#7a5200}
+.conf-low,.conf-Low,.b-split{background:#fdecec;color:#b02020}
+.flag.err{background:#fdecec;border-color:#efb3b3}.flag.warn{background:#fdf1dc;border-color:#e3c08a}
+.flag.ok,.okbox{background:#e3f5ec;border-color:#8fcaa9}.okbox{color:#0b5c3a}
+.chip{background:#e5f0fc;border-color:#a9cbee;color:#0d3f73}.chip button{color:#0a5fc2}
+.roster{background:#f8f9fb}textarea::placeholder{color:#6b7380}
+.sres{box-shadow:0 8px 24px #0002}tr.flash td{background:#dbe8fb!important}
+code{background:#eef1f5}.box b{color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.35)}
+.vsm{background:#f1f3f6}
+tr.unlikely{opacity:1}tr.unlikely td{color:#3d4450}tr.unlikely .sub{color:#4f5763}
+tr.unlikely .nm{color:#3d4450}
+}
 </style></head><body><div class="wrap">
 
 <h1>2028 Resolution Board</h1>

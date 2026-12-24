@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>2029 Expansion Draft - Detroit</title>
 <meta name="description" content="Run the Detroit expansion draft: 16 teams protect 5 each, Cleveland included, then pick one player from every team plus a free agent.">
 <meta property="og:title" content="2029 Expansion Draft - Detroit">
@@ -150,6 +151,54 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:1
 .nm{min-width:120px}
 .card table th:nth-child(3),.card table td:nth-child(3),.card table th:nth-child(6),.card table td:nth-child(6),.card table th:nth-child(10),.card table td:nth-child(10){display:none}
 .card .pbar{display:none}.bar{position:static}.card td,.card th{padding-left:5px;padding-right:5px}.nm{min-width:110px}.setup .tm{white-space:normal}.finder{display:block;margin:8px 0 0}.psearch{width:100%}.sres{min-width:0;width:100%}}
+.vsm{margin:10px 0 0;padding:8px 11px;border-radius:8px;background:#1a1e27;border:1px solid var(--line);font-size:13px;color:var(--ink)}.vsm:empty{display:none}.vsm b{font-weight:700}
+/* light mode: follows the device setting */
+@media (prefers-color-scheme: light){
+:root{--bg:#f5f6f8;--card:#fff;--line:#d3d8e0;--ink:#16191f;--dim:#525c6b;--accent:#0a5fc2;
+--good:#0b6e45;--warn:#8a5600;--bad:#b02020;--rot:#4a5262;--fringe:#5c6371}
+.banner{background:#fff7e6;border-color:#e8c97a;border-left-color:#c99a2e;color:#4a3a12}.banner b{color:#7a5200}
+.err,.warnbox{background:#fdecec;border-color:#efb3b3;color:#8a1c1c}.err{border-left-color:#c04a4a}
+.how{background:#eaf3fd;border-color:#b9d5f2;border-left-color:var(--accent);color:#173a5c}
+.step{background:#fff}.step b{color:#5d6675}.step.on{background:#eaf3fd}
+.step.done{border-color:#6fb592;color:#0b6e45}
+.bar{background:#fff}.prog .track,.pbar{background:#e1e5eb}
+button,select,input,textarea,.psearch,.opt{background:#fff}
+button.primary{background:#0a5fc2;border-color:#0a5fc2;color:#fff}
+button.go{background:#0b7a4b;border-color:#0b7a4b;color:#fff}
+button.warn{border-color:#e0a3a3}
+.seg button{background:#eef1f5}.seg button.on{background:#0a5fc2;color:#fff}
+.card.done{border-color:#6fb592}.card.agreed{border-left-color:#6fb592}
+.owner,.t-res{background:#e5f0fc;color:#0d4a8a;border-color:#a9cbee}
+.cnt{background:#f1f3f6}.cnt.full{background:#e3f5ec;border-color:#6fb592}
+.cnt.over{background:#fdecec;border-color:#efb3b3}.cnt.over b,.full5{color:#b02020}
+.note,.lede{color:#363d48}
+td{border-bottom-color:#e6e9ee}tr.pick:hover{background:#f0f3f7}
+tr.on,.opt.on{background:#e3f5ec!important}tr.taken{background:#fdf1dc!important}
+tr.taken td:first-child{box-shadow:inset 3px 0 0 #c98a1e}
+tr.sep td{background:#eef1f5;color:#0b6e45}tr.sep.dim td{color:#525c6b}
+.box,.radio{border-color:#7a8291}tr.on .box:after{border-color:#fff}
+tr.taken .box{background:#c98a1e;border-color:#c98a1e}
+.tROTATION,.tFRINGE{color:#fff}
+.tag.lock{background:#e3f5ec;color:#0b6e45;border-color:#8fcaa9}
+.tag.core{background:#f1eafe;color:#5a2db3;border-color:#c7b2f0}
+.tag.draft{background:#e3f4f9;color:#0d5f78;border-color:#9fd1e0}
+.tag.sug{background:#fbf8dc;color:#665c00;border-color:#d9d18a}
+.tag.fa{background:#fbe9f8;color:#8a2a7c;border-color:#e3b1da}
+.tag.car{background:#e6f2fa;color:#125a85;border-color:#a7cde6}
+.tag.pufa{background:#fdf1dc;color:#7a4c00;border-color:#e3c08a}
+.conf-high,.conf-High,.t-ready,.b-agreed{background:#e3f5ec;color:#0b6e45}
+.conf-medium,.conf-Medium,.t-prov,.b-majority{background:#fbf3dc;color:#7a5200}
+.conf-low,.conf-Low,.b-split{background:#fdecec;color:#b02020}
+.flag.err{background:#fdecec;border-color:#efb3b3}.flag.warn{background:#fdf1dc;border-color:#e3c08a}
+.flag.ok,.okbox{background:#e3f5ec;border-color:#8fcaa9}.okbox{color:#0b5c3a}
+.chip{background:#e5f0fc;border-color:#a9cbee;color:#0d3f73}.chip button{color:#0a5fc2}
+.roster{background:#f8f9fb}textarea::placeholder{color:#6b7380}
+.sres{box-shadow:0 8px 24px #0002}tr.flash td{background:#dbe8fb!important}
+code{background:#eef1f5}.box b{color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.35)}
+.vsm{background:#f1f3f6}
+tr.unlikely{opacity:1}tr.unlikely td{color:#3d4450}tr.unlikely .sub{color:#4f5763}
+tr.unlikely .nm{color:#3d4450}
+}
 </style></head><body><div class="wrap">
 
 <h1>2029 Expansion Draft - Detroit</h1>
@@ -285,8 +334,8 @@ next draft.</div>
 <button id="dlink" class="hide">Copy link</button><button id="dcopy">Copy</button><button id="dok" class="primary">Done</button></div></dialog>
 
 <footer>Built from the <code>pipeline/</code> folder in this repo. Value = tier weight x age
-curve x probability the player is on a 2029 roster. Nothing saves automatically - export
-before you close the tab. Not affiliated with the WNBA.</footer>
+curve x probability the player is on a 2029 roster. Progress saves in this browser only - export
+to move it to another device. Not affiliated with the WNBA.</footer>
 </div>
 <script>
 const YEAR = 2029, EXPANSION = "Detroit";
@@ -346,7 +395,8 @@ function applyRules(){
 document.getElementById('rprot').onchange = e => { if (rulesLocked()) return applyRules(); PROT = +e.target.value; applyRules(); };
 document.getElementById('rpufa').onchange = e => { if (rulesLocked()) return applyRules(); PUFA_ON = e.target.checked; applyRules(); };
 document.querySelectorAll('.startover').forEach(b => b.onclick = () => {
-  if (confirm('Start over? This clears everything on this page, including the rules. Export first if you want to keep anything.')) location.reload();
+  if (confirm('Start over? This clears everything on this page, including the rules and the copy saved in this browser. Export first if you want to keep anything.')){
+    saveOn = false; clearSaved(); location.reload(); }
 });
 
 if (EMPTY.length){
@@ -509,7 +559,7 @@ function cardHTML(t){
     <header><div><h3>${esc(t)}${own}</h3>
       <div class="meta">${lk.length} projected ${YEAR} players · ${ps.length} candidates</div></div>
       <div class="cnt"><b>0</b><span>of ${need(t)}</span></div></header>
-    <p class="note">${esc(NOTES[t]||'')}</p>${warn}${none}
+    <p class="note">${esc(NOTES[t]||'')}</p>${warn}${none}<div class="vsm" aria-live="polite"></div>
     ${ps.length?`<table><thead>${head(COLS, sortState[t], 'team:'+t)}</thead>
       <tbody>${teamBody(t,'protect')}</tbody></table>`:''}</section>`;
 }
@@ -551,6 +601,7 @@ function refresh(){
       c.querySelector('b').textContent=n;
       c.className='cnt'+(n===need(t)?' full':n>PROT?' over':'');
       card.classList.toggle('done', n===need(t));
+      const vm = card.querySelector('.vsm'); if (vm) vm.innerHTML = vsModel(t);
     }
     if (n===need(t)) done++;
   });
@@ -566,6 +617,21 @@ function refresh(){
        and merge later. Nobody sees anyone else's picks until Reveal.`;
   document.getElementById('toreveal').textContent =
     S.phase==='reveal' ? 'Go to draft →' : 'Reveal all';
+}
+
+/* ================= you vs the model ================= */
+const pctTxt = (p, long) => p.odds ? (long ? ` (the model protects her in ${Math.round(p.odds.prot*100)}% of 1,000 runs)` : ` (${Math.round(p.odds.prot*100)}%)`) : '';
+function vsModel(t){
+  if (!DATA[t].length || S.picked[t].size !== need(t)) return '';
+  const model = DATA[t].filter(isSug).map(p => p.name);
+  if (model.length !== need(t)) return '';
+  const mine = [...S.picked[t]];
+  const extra = mine.filter(n => !model.includes(n)).map(n => byName[n]);
+  const left = model.filter(n => !S.picked[t].has(n)).map(n => byName[n]);
+  if (!extra.length) return `<b>Same as the model.</b> All ${need(t)} of your protections match its picks.`;
+  const lst = (a, long) => a.map((p, i) => esc(p.name) + pctTxt(p, long && i === 0)).join('; ');
+  return `<b>You differ from the model on ${extra.length}.</b> You protected ${lst(extra, true)}.
+    The model would have kept ${lst(left)} instead.`;
 }
 
 /* ================= draft ================= */
@@ -1060,9 +1126,57 @@ document.getElementById('dok').onclick = () => {
 
 const ft = document.getElementById('fteam');
 ft.innerHTML = '<option value="">All teams</option>' + TEAMS.map(t=>`<option>${esc(t)}</option>`).join('');
+/* ================= save progress (this browser only) ================= */
+const SAVE_KEY = 'wnba-expansion-' + YEAR;
+let saveOn = false;
+function saveState(){
+  if (!saveOn) return;
+  try {
+    const picked = {}; TEAMS.forEach(t => picked[t] = [...S.picked[t]]);
+    localStorage.setItem(SAVE_KEY, JSON.stringify({v:1, saved:Date.now(), prot:PROT, pufa:PUFA_ON,
+      S:Object.assign({}, S, {picked})}));
+  } catch(e){}
+}
+function clearSaved(){ try { localStorage.removeItem(SAVE_KEY); } catch(e){} }
+function readSaved(){
+  try { const o = JSON.parse(localStorage.getItem(SAVE_KEY)); return o && o.v===1 && o.S ? o : null; }
+  catch(e){ return null; }
+}
+const hasWork = o => o.S.people.length || TEAMS.some(t => (o.S.picked[t]||[]).length) ||
+  Object.keys(o.S.drafts||{}).length;
+function restoreState(o){
+  let dropped = 0;
+  PROT = [4,5,6].includes(o.prot) ? o.prot : 5; PUFA_ON = o.pufa !== false;
+  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft'];
+  keep.forEach(k => { if (k in o.S) S[k] = o.S[k]; });
+  TEAMS.forEach(t => {
+    const ok = new Set(DATA[t].map(p => p.name));
+    const want = o.S.picked[t] || [];
+    S.picked[t] = new Set(want.filter(n => ok.has(n)));
+    dropped += want.length - S.picked[t].size;
+  });
+  Object.values(S.drafts).forEach(d => Object.keys(d).forEach(t => {
+    if (!DATA[t] || !DATA[t].some(p => p.name === d[t])){ delete d[t]; dropped++; }
+  }));
+  renderPeople();
+  setPhase(S.people.length ? (o.S.phase || 'setup') : 'setup');
+  const when = new Date(o.saved).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+  document.getElementById('errbox').insertAdjacentHTML('afterbegin',
+    `<div class="banner" id="resumed"><b>Picked up where you left off</b> (saved ${esc(when)} in this browser).
+     ${dropped ? `${dropped} pick(s) were dropped because the player data has been updated since. ` : ''}
+     To clear it, use Start over.</div>`);
+}
+['click','change','input','keyup'].forEach(ev =>
+  document.addEventListener(ev, () => setTimeout(saveState, 0), true));
+window.addEventListener('pagehide', saveState);
 renderPeople();
 setPhase('setup');
-if (/^#[pz]=/.test(location.hash)){
+const SAVED = readSaved();
+const LINK = /^#[pz]=/.test(location.hash);
+if (SAVED && hasWork(SAVED) && !(LINK && confirm('Open the shared link? That replaces the board saved in this browser. Cancel keeps your saved board.'))) {
+  if (LINK) history.replaceState(null, '', location.href.split('#')[0]);
+  restoreState(SAVED);
+} else if (LINK){
   const hash = location.hash;
   history.replaceState(null, '', location.href.split('#')[0]);
   fromLink(hash).then(text => {
@@ -1071,5 +1185,6 @@ if (/^#[pz]=/.test(location.hash)){
   }).catch(err => alert('That link looks broken or cut off, so nothing was loaded.' +
     (/too old/.test(err.message) ? ' ' + err.message : '')));
 }
+saveOn = true;
 </script>
 </body></html>
