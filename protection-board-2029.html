@@ -1,9 +1,19 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2029 Expansion Draft - Detroit</title>
+<meta name="description" content="Run the Detroit expansion draft: 16 teams protect 5 each, Cleveland included, then pick one player from every team plus a free agent.">
+<meta property="og:title" content="2029 Expansion Draft - Detroit">
+<meta property="og:description" content="Run the Detroit expansion draft: 16 teams protect 5 each, Cleveland included, then pick one player from every team plus a free agent.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ajhausman.github.io/wnba-expansion-sim/og-2029.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ajhausman.github.io/wnba-expansion-sim/protection-board-2029.html">
+<meta property="og:site_name" content="WNBA Expansion Draft Simulator">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--ink:#e8eaf0;--dim:#9aa3b2;
---accent:#4da3ff;--good:#6ee7b7;--star:#7c4dff;--starter:#2f81f7;--rot:#4a5262;--fringe:#3a3f4a}
+--accent:#4da3ff;--good:#6ee7b7;--star:#5f33dc;--starter:#1a66d6;--rot:#4a5262;--fringe:#3a3f4a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
 font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
@@ -71,10 +81,10 @@ tr.on{background:#132a1f!important}
 tr.on td:first-child{box-shadow:inset 3px 0 0 var(--good)}
 tr.taken{background:#2a1f0c!important}
 tr.taken td:first-child{box-shadow:inset 3px 0 0 #f0c078}
-tr.unlikely{opacity:.5}
+tr.unlikely{opacity:.8}
 tr.sep td{background:#1d2029;color:#8fe3b4;font-size:10.5px;font-weight:700;
 letter-spacing:.09em;padding:5px 8px;border-bottom:none}
-tr.sep.dim td{color:#7b8393}
+tr.sep.dim td{color:#9aa2b1}
 .box{width:15px;height:15px;border:1.5px solid #4a5262;border-radius:4px;display:inline-block;vertical-align:-2px}
 tr.on .box{background:var(--good);border-color:var(--good);position:relative}
 tr.on .box:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;
@@ -85,7 +95,7 @@ tr.taken .box{background:#f0c078;border-color:#f0c078}
 .num{white-space:nowrap}
 .tier{font-size:10.5px;padding:2px 7px;border-radius:20px;font-weight:700}
 .tSTAR{background:var(--star);color:#fff}.tSTARTER{background:var(--starter);color:#fff}
-.tROTATION{background:var(--rot);color:#dbe0e8}.tFRINGE{background:var(--fringe);color:#a8b0bd}
+.tROTATION{background:var(--rot);color:#dbe0e8}.tFRINGE{background:var(--fringe);color:#cfd5de}
 .tag{font-size:10px;padding:1px 6px;border-radius:4px;margin-left:5px;font-weight:600}
 .tag.lock{background:#123a2a;color:#6ee7b7;border:1px solid #2f6f4e}
 .tag.core{background:#2a1f3d;color:#c4a3ff;border:1px solid #4d3a75}
@@ -128,14 +138,18 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 textarea{width:100%;height:200px;background:#0d1013;color:var(--ink);border:1px solid var(--line);
 border-radius:8px;padding:11px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
 .hide,.setup .row.hide{display:none}
-.ruleline{color:var(--dim);font-size:12.5px;margin:0 0 10px}.ruleline b{color:var(--ink)}.ruleline button{padding:2px 8px;font-size:12px;margin-left:8px}
+.ruleline{color:var(--dim);font-size:12.5px;margin:0 0 10px}
+.finder{position:relative;display:inline-block;margin-left:10px;vertical-align:middle}.psearch{background:#11141a;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:4px 9px;font-size:13px;width:190px}
+.sres{position:absolute;left:0;top:30px;z-index:30;min-width:300px;max-width:92vw;background:var(--card);border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 24px #0008;display:none}.sres.on{display:block}
+.sres button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:7px 10px;font-size:13px;color:var(--ink);margin:0}.sres button:last-child{border-bottom:0}.sres button:hover,.sres button:focus{background:#20252f}.sres .st{color:var(--dim)}
+tr.flash td{background:#2a3550!important;transition:background .3s}.ruleline b{color:var(--ink)}.ruleline button{padding:2px 8px;font-size:12px;margin-left:8px}
 .rulebox label{color:var(--dim);font-size:13px;display:flex;gap:7px;align-items:center}
 footer{color:var(--dim);font-size:12.5px;margin-top:34px;padding-top:16px;border-top:1px solid var(--line)}
 @media(max-width:640px){.sub{max-width:170px}.card{padding:12px 10px 6px}
 table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:12.5px}
 .nm{min-width:120px}
 .card table th:nth-child(3),.card table td:nth-child(3),.card table th:nth-child(6),.card table td:nth-child(6),.card table th:nth-child(10),.card table td:nth-child(10){display:none}
-.card .pbar{display:none}.bar{position:static}.card td,.card th{padding-left:5px;padding-right:5px}.nm{min-width:110px}.setup .tm{white-space:normal}}
+.card .pbar{display:none}.bar{position:static}.card td,.card th{padding-left:5px;padding-right:5px}.nm{min-width:110px}.setup .tm{white-space:normal}.finder{display:block;margin:8px 0 0}.psearch{width:100%}.sres{min-width:0;width:100%}}
 </style></head><body><div class="wrap">
 
 <h1>2029 Expansion Draft - Detroit</h1>
@@ -198,7 +212,7 @@ Working separately? Each person exports their code and you merge them at reveal.
 
 <!-- ============ PROTECT / REVEAL ============ -->
 <div id="p-protect" class="hide">
-<div class="ruleline"><b class="rt"></b><button class="startover">Start over</button></div>
+<div class="ruleline"><b class="rt"></b><button class="startover">Start over</button><span class="finder"><input class="psearch" type="search" placeholder="Find a player" aria-label="Find a player" autocomplete="off"><span class="sres" role="listbox"></span></span></div>
 <div class="how" id="protecthow"></div>
 <div class="bar">
   <div class="prog"><span id="ptxt"></span><div class="track"><i id="pfill"></i></div></div>
@@ -231,7 +245,7 @@ Working separately? Each person exports their code and you merge them at reveal.
 
 <!-- ============ DRAFT ============ -->
 <div id="p-draft" class="hide">
-<div class="ruleline"><b class="rt"></b><button class="startover">Start over</button></div>
+<div class="ruleline"><b class="rt"></b><button class="startover">Start over</button><span class="finder"><input class="psearch" type="search" placeholder="Find a player" aria-label="Find a player" autocomplete="off"><span class="sres" role="listbox"></span></span></div>
 <div class="how" id="drafthow"></div>
 
 <div class="bar">
@@ -249,7 +263,7 @@ Working separately? Each person exports their code and you merge them at reveal.
 
 <!-- ============ COMPARE ============ -->
 <div id="p-compare" class="hide">
-<div class="ruleline"><b class="rt"></b><button class="startover">Start over</button></div>
+<div class="ruleline"><b class="rt"></b><button class="startover">Start over</button><span class="finder"><input class="psearch" type="search" placeholder="Find a player" aria-label="Find a player" autocomplete="off"><span class="sres" role="listbox"></span></span></div>
 <div class="how"><b>Side by side.</b> Everyone drafted from the same exposed pool, so overlaps are
 where you agreed and gaps are where somebody saw something the others didn't. Pick one roster as
 <b>canonical</b> - that's the one that becomes Detroit's real roster and carries into the
@@ -391,7 +405,7 @@ function row(p, withTeam, ctx){
   const on = ctx==='draft' ? curDraft()[p.team]===p.name : S.picked[p.team].has(p.name);
   const cls = ctx==='draft' ? (on?'taken':'') : (on?'on':'');
   return `<tr class="pick ${cls} ${p.likely?'':'unlikely'}" data-t="${esc(p.team)}" data-n="${esc(p.name)}" data-ctx="${ctx}">
-    <td><span class="box"></span></td>
+    <td><span class="box" role="checkbox" tabindex="0" aria-checked="${on}" aria-label="${ctx==='draft'?'Draft':'Protect'} ${esc(p.name)}"></span></td>
     ${withTeam?`<td class="tm">${esc(p.team)} <span class="${S.picked[p.team].size>=need(p.team)?'full5':''}">${S.picked[p.team].size}/${need(p.team)}</span></td>`:''}
     <td class="nm">${esc(p.name)}${tags(p,ctx)}<div class="sub">${esc(p.note)}</div></td>
     <td>${esc(p.pos)}</td><td class="num">${p.age}</td>
@@ -412,7 +426,7 @@ function renderPeople(){
     .concat(S.people.map(n=>`<option>${esc(n)}</option>`)).join('');
   document.getElementById('assigntbl').innerHTML = TEAMS.map(t=>
     `<tr><td class="tm" style="min-width:130px">${esc(t)}</td>
-     <td><select data-team="${esc(t)}">${opts}</select></td></tr>`).join('');
+     <td><select data-team="${esc(t)}" aria-label="Who protects ${esc(t)}">${opts}</select></td></tr>`).join('');
   TEAMS.forEach(t=>{
     const sel = document.querySelector(`#assigntbl select[data-team="${CSS.escape(t)}"]`);
     if (sel) sel.value = S.assign[t] || '';
@@ -714,6 +728,59 @@ function renderCompare(){
 }
 
 /* ================= phases ================= */
+// keep each row's checkbox state in step with its look, for screen readers
+const syncChecks = () => document.querySelectorAll('tr.pick').forEach(r => {
+  const bx = r.querySelector('.box'); if (bx) bx.setAttribute('aria-checked', r.classList.contains('on') || r.classList.contains('taken'));
+});
+document.addEventListener('click', () => setTimeout(syncChecks, 0));
+// keyboard: Space or Enter on a row's box acts like a click on the row
+document.addEventListener('keydown', e => {
+  if ((e.key===' '||e.key==='Enter') && e.target.classList && e.target.classList.contains('box')){
+    e.preventDefault(); const tr = e.target.closest('tr.pick'); const t=tr.dataset.t, n=tr.dataset.n;
+    tr.click();
+    const again=[...document.querySelectorAll('tr.pick')].find(r=>r.dataset.t===t&&r.dataset.n===n&&r.offsetParent);
+    if (again) again.querySelector('.box').focus();
+  }
+});
+// player search (in every step's rule line)
+const normName = x => String(x).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function findStatus(p){
+  const t = p.team, mine = myTeams().includes(t);
+  if (S.phase==='setup') return p.likely ? 'projected on a roster' : 'model expects her gone';
+  if (S.phase==='protect' && S.people.length>1 && !mine) return "another person's team";
+  if (S.picked[t] && S.picked[t].has(p.name)) return 'protected';
+  if (!p.likely) return 'not projected';
+  if ((S.phase==='draft'||S.phase==='compare') && typeof topPick==='function' && topPick(t)===p.name) return 'exposed, likely pick';
+  return 'exposed';
+}
+function goToPlayer(t, n){
+  const rows = [...document.querySelectorAll('tr[data-t][data-n]')].filter(r => r.dataset.t===t && r.dataset.n===n && r.offsetParent);
+  if (!rows.length) return false;
+  const r = rows[0]; r.scrollIntoView({block:'center', behavior:'smooth'});
+  r.classList.add('flash'); setTimeout(()=>r.classList.remove('flash'), 1800);
+  return true;
+}
+document.addEventListener('input', e => {
+  if (!e.target.classList || !e.target.classList.contains('psearch')) return;
+  const box = e.target.nextElementSibling, q = normName(e.target.value.trim());
+  if (q.length < 2){ box.classList.remove('on'); box.innerHTML=''; return; }
+  const hits = TEAMS.flatMap(t => DATA[t]).filter(p => normName(p.name).includes(q)).slice(0, 8);
+  box.innerHTML = hits.length ? hits.map(p => `<button role="option" data-ft="${esc(p.team)}" data-fn="${esc(p.name)}"><b>${esc(p.name)}</b> · ${esc(p.team)} · ${esc(p.tier)} · value ${p.value.toFixed(0)} · <span class="st">${esc(findStatus(p))}</span></button>`).join('')
+                          : '<button disabled>No player by that name on this board</button>';
+  box.classList.add('on');
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.sres button[data-fn]');
+  if (b){
+    const box = b.parentElement;
+    if (!goToPlayer(b.dataset.ft, b.dataset.fn)) b.querySelector('.st').textContent += ' (not shown in this view)';
+    else { box.classList.remove('on'); box.previousElementSibling.value=''; }
+    return;
+  }
+  if (!e.target.closest || !e.target.closest('.finder')) document.querySelectorAll('.sres.on').forEach(x=>x.classList.remove('on'));
+});
+document.addEventListener('keydown', e => { if (e.key==='Escape') document.querySelectorAll('.sres.on').forEach(x=>x.classList.remove('on')); });
+
 function setPhase(p){
   S.phase = p;
   applyRules();
