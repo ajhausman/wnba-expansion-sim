@@ -180,6 +180,16 @@ the gap to the next best open player. A second-round pick is set to buy a typica
 what Chicago paid. The model only suggests a deal when the open player is worth more to the team than the pick,
 and that almost never happens, which matches history: one deal in two drafts.</p>
 
+<h2>6c. Season preview</h2>
+<p>After the draft, the compare step projects each roster's first season. Every player gets a projected Game Score
+per 36 minutes (a box-score rating of everything she does) from her WNBA seasons since 2022, with the latest season
+counting most, plus a small step up or down each year for age: up while she's young, flat from 27 to 29, then down.
+Players with no WNBA minutes get the typical number for their tier. The best ten play a set rotation, and the team's
+total is compared with the average existing team. Tested on 2024 to 2026, it misses by about 5 wins a season, against
+about 7 for guessing .500 for everyone. It had Portland 2026 at about 15 wins (they won 17) and Toronto at about 15
+(they won 11), but missed Golden State 2025 badly: about 13 against 23, because most of its players had never played
+in the league. That's why the board shows a range of plus or minus 5 wins.</p>
+
 <h2>7. How well it does</h2>
 <p>The model was run on the real 2024 (Golden State) and 2026 (Portland and Toronto) drafts, using
 each team's real rights list from before the draft. The league never publishes the real protected

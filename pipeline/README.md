@@ -13,6 +13,7 @@ python3 build_players.py data/players_2028.csv data/draftees_2028_class.csv .
 python3 validate.py players.json controls.json
 python3 test_model.py
 python3 runs.py 1000
+python3 -I projections.py          # season preview numbers (after any data change)
 python3 gen_boards.py .. ..
 python3 -I gen_real.py ..
 ```
@@ -79,6 +80,7 @@ notes that no longer match. Plain words, no em dashes.
 | `runs.py` / `odds/` | The 1,000-run odds and their write-up. |
 | `typical.py` | Finds the most typical run. |
 | `drafts/` | Resolved expansion drafts. Each one carries into the next board by player name. `2029.json` is the computer's draft (model protections, then the likely pick per team) and should be replaced by the group's picks once the 2029 draft is played; then rewrite the 2030 notes. |
+| `projections.py` / `data/stats/season_per36.csv` | Season preview: projected Game Score per 36 for each board player's first season (box scores 2022-2026, age steps, tier typical for players with no minutes). Writes `projections.json`, which `gen_boards.py` puts on the boards. |
 | `gen_real.py` / `data/2024/`, `data/2026/` | The playable real-draft boards (2024 Golden State, 2026 Portland and Toronto): 2025 stats, ESPN rights lists with Kevin Pelton's predicted protections, and the 22 real picks. |
 | `gen_resolution.py` | Builds a results board from a draft export, and saves the resolved picks. |
 | `notes/` | Team notes shown on each board. |

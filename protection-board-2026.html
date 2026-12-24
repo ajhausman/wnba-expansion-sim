@@ -738,6 +738,46 @@ function dealsSummary(){
   return on.length ? `<p class="dealnote"><b>Deals:</b> ${on.map(([t, d]) => dealText(t, d)).join('; ')}.</p>` : '';
 }
 
+const PREVIEW = {"slope": 0.018, "games": 44, "minutes": [30, 30, 30, 30, 30, 18, 18, 18, 10, 10]};
+/* ================= season preview =================
+   Each drafted player has a projected Game Score per 36 minutes for the first season (projections.py).
+   The best 10 get a set rotation (30 minutes x5, 18 x3, 10 x2). Team strength = Game Score per game;
+   projected win % = .500 + slope x (strength - average existing team). Tested on 2024-2026: typical miss
+   about 5 wins, so the range shown is plus or minus 5. */
+function teamStrength(list){
+  const top = list.map(p => p.proj ?? 6).sort((a, b) => b - a).slice(0, 10);
+  while (top.length < 10) top.push(6);
+  return top.reduce((a, v, i) => a + PREVIEW.minutes[i] * v / 36, 0);
+}
+let LEAGUE_AVG = null;
+function leagueAvg(){
+  if (LEAGUE_AVG === null){
+    const ts = TEAMS.filter(t => DATA[t].length >= 5);
+    LEAGUE_AVG = ts.reduce((a, t) => a + teamStrength(DATA[t].filter(p => p.likely)), 0) / ts.length;
+  }
+  return LEAGUE_AVG;
+}
+function seasonPreview(roster){
+  const ps = Object.values(roster || {}).map(n => byName[n]).filter(Boolean);
+  if (!ps.length || !ps.some(p => p.proj != null) || !PREVIEW.games) return null;
+  const pct = Math.max(0.05, Math.min(0.95, 0.5 + PREVIEW.slope * (teamStrength(ps) - leagueAvg())));
+  const w = Math.round(pct * PREVIEW.games), g = PREVIEW.games;
+  const five = [...ps].sort((a, b) => (b.proj ?? 6) - (a.proj ?? 6)).slice(0, 5);
+  return {w, l: g - w, lo: Math.max(0, w - 5), hi: Math.min(g, w + 5), five, n: ps.length};
+}
+function previewSection(people){
+  const rows = people.map(who => [who, seasonPreview(S.drafts[who])]).filter(x => x[1]);
+  if (!rows.length) return '';
+  return `<div class="lgwrap" style="margin-bottom:16px"><h2 style="margin-top:10px">Season preview</h2>
+    <p class="meta">${esc(EXPANSION)}'s first season, from each roster's stats so far plus normal growth and decline by age.
+    Rough: on past seasons it misses by about 5 wins, so treat the range as the answer.</p>
+    <table tabindex="0" aria-label="Season preview"><thead><tr><th>Drafter</th><th>Projected record</th><th>Likely range</th>
+      <th>Starting five</th></tr></thead><tbody>${rows.map(([who, v]) => `<tr><td>${esc(who)}</td>
+      <td class="num"><b>${v.w}-${v.l}</b></td><td class="num">${v.lo} to ${v.hi} wins</td>
+      <td>${v.five.map(p => `${esc(p.name)} <span class="sub">${esc(p.pos || '')}</span>`).join(', ')}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
 /* ================= draft ================= */
 function exposed(t){
   const d = typeof dealOn === 'function' ? dealOn(t) : null;
@@ -844,7 +884,7 @@ function renderCompare(){
 
   const stats = people.map(who => ({who, ...rosterStats(S.drafts[who])}));
 
-  cv.innerHTML = dealsSummary() + `
+  cv.innerHTML = dealsSummary() + previewSection(people) + `
     <div class="lgwrap" style="margin-bottom:16px">
       <h2 style="margin-top:10px">Roster summaries</h2>
       <table tabindex="0" aria-label="Rosters compared"><thead><tr><th>Drafter</th><th>Players</th><th>Total value</th><th>Avg age</th><th>Pay % cap</th>

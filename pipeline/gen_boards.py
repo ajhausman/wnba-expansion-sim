@@ -20,6 +20,14 @@ for Y in (2028, 2029, 2030):
                 o = O.get(r["name"])
                 if o and o["board_team"] == r["team"]:
                     r["odds"] = {"same": o["same_team"], "prot": o["protected"], "pick": o["likely_pick"]}
+    proj_path = os.path.join(model.HERE, "projections.json")  # season preview: from projections.py
+    if os.path.exists(proj_path):
+        PJ = json.load(open(proj_path))
+        PV = PJ["players"].get(str(Y), {})
+        for ps in data.values():
+            for r in ps:
+                if r["name"] in PV: r["proj"] = PV[r["name"]]
+        html = swap(html, "PREVIEW", {"slope": PJ["slope"], "games": PJ["games"], "minutes": PJ["minutes"]})
     placeholders = [model.EXPANSION[y] for y in model.EXPANSION
                     if y < Y and not os.path.exists(os.path.join(model.HERE, "drafts", f"{y}.json"))]
     for t in placeholders: data.setdefault(t, [])
