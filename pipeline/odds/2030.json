@@ -379,6 +379,15 @@
    "exposed": 1.0,
    "likely_pick": 0.0
   },
+  "Ainhoa Risacher": {
+   "board_team": "Detroit",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 1.0,
+   "protected": 0.0,
+   "exposed": 1.0,
+   "likely_pick": 0.0
+  },
   "Nyara Sabally": {
    "board_team": "Detroit",
    "same_team": 1.0,
@@ -389,15 +398,6 @@
    "likely_pick": 0.0
   },
   "Noemie Brochant": {
-   "board_team": "Detroit",
-   "same_team": 1.0,
-   "other_teams": {},
-   "likely": 0.0,
-   "protected": 0.0,
-   "exposed": 0.0,
-   "likely_pick": 0.0
-  },
-  "Kayla McBride": {
    "board_team": "Detroit",
    "same_team": 1.0,
    "other_teams": {},
@@ -765,15 +765,6 @@
    "exposed": 0.003,
    "likely_pick": 0.002
   },
-  "Ainhoa Risacher": {
-   "board_team": "Minnesota",
-   "same_team": 1.0,
-   "other_teams": {},
-   "likely": 1.0,
-   "protected": 0.43,
-   "exposed": 0.57,
-   "likely_pick": 0.564
-  },
   "Grace VanSlooten": {
    "board_team": "Minnesota",
    "same_team": 0.995,
@@ -782,8 +773,8 @@
     "Atlanta": 0.002
    },
    "likely": 1.0,
-   "protected": 0.0,
-   "exposed": 1.0,
+   "protected": 0.43,
+   "exposed": 0.57,
    "likely_pick": 0.0
   },
   "Liatu King": {
@@ -793,7 +784,16 @@
    "likely": 1.0,
    "protected": 0.0,
    "exposed": 1.0,
-   "likely_pick": 0.43
+   "likely_pick": 0.994
+  },
+  "Kayla McBride": {
+   "board_team": "Minnesota",
+   "same_team": 1.0,
+   "other_teams": {},
+   "likely": 0.0,
+   "protected": 0.0,
+   "exposed": 0.0,
+   "likely_pick": 0.0
   },
   "Myisha Hines-Allen": {
    "board_team": "Minnesota",
@@ -2360,10 +2360,10 @@
    "board": 11
   },
   "Detroit": {
-   "likely_players_min": 10,
-   "median": 12,
-   "max": 14,
-   "board": 11
+   "likely_players_min": 11,
+   "median": 13,
+   "max": 15,
+   "board": 12
   },
   "Chicago": {
    "likely_players_min": 9,
@@ -2378,10 +2378,10 @@
    "board": 11
   },
   "Minnesota": {
-   "likely_players_min": 7,
-   "median": 8,
-   "max": 11,
-   "board": 8
+   "likely_players_min": 6,
+   "median": 7,
+   "max": 10,
+   "board": 7
   },
   "Houston": {
    "likely_players_min": 9,
