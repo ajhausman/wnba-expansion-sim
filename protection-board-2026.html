@@ -415,6 +415,8 @@ if (EMPTY.length){
      regenerate this board.</div>`;
 }
 /* ================= columns & sorting ================= */
+// Conf column (how solid the data behind a row is): hidden for now. Set to true to bring it back.
+const SHOW_CONF = false;
 const COLS = [
   {k:'sel',   l:'',           n:false, get:p=>0},
   {k:'name',  l:'Player',     n:false, get:p=>p.name},
@@ -422,11 +424,11 @@ const COLS = [
   {k:'age',   l:'Age 2026',  n:true,  get:p=>p.age},
   {k:'tier',  l:'Tier',       n:true,  get:p=>({STAR:4,STARTER:3,ROTATION:2,FRINGE:1})[p.tier]||0},
   {k:'thru',  l:'Status',       n:false, get:p=>p.thru},
-  {k:'final', l:'P(roster)',  n:true,  get:p=>p.final},
+  {k:'final', l:'Roster %',  n:true,  get:p=>p.final},
   {k:'value', l:'Value',      n:true,  get:p=>p.value},
   {k:'sal',   l:'Pay % cap',  n:true,  get:p=>p.sal??-1},
   {k:'conf',  l:'Conf',       n:true,  get:p=>({High:3,Medium:2,Low:1})[p.conf]||0},
-];
+].filter(c => SHOW_CONF || c.k !== 'conf');
 const LGCOLS = [COLS[0], {k:'team',l:'Team',n:false,get:p=>p.team}, ...COLS.slice(1)];
 const sortState = {};
 let lgSort = {k:'value', dir:-1};
@@ -471,7 +473,7 @@ function row(p, withTeam, ctx){
     <td class="num"><div class="pbar"><i style="width:${Math.round(p.final*100)}%"></i></div><b>${Math.round(p.final*100)}%</b></td>
     <td class="num">${p.value.toFixed(0)}</td>
     <td class="num" title="${p.sal==null?'':(p.sal_est?'Estimate: contract ends earlier or no deal yet, so this is her last known share of the cap, the rookie scale, or the minimum':'Spotrac cap hit for '+YEAR+' as a share of that season\'s cap')}">${p.sal==null?'-':p.sal.toFixed(1)+'%'+(p.sal_est?'*':'')}</td>
-    <td><span class="pill conf-${esc(String(p.conf).toLowerCase())}">${esc(p.conf)}</span></td></tr>`;
+    ${SHOW_CONF?`<td><span class="pill conf-${esc(String(p.conf).toLowerCase())}">${esc(p.conf)}</span></td>`:''}</tr>`;
 }
 
 /* ================= setup ================= */
@@ -549,9 +551,9 @@ function teamBody(t, ctx, list){
     return [...ps].sort((a,b)=>cmp(a,b,col,st.dir)).map(p=>row(p,false,ctx)).join('');
   }
   const lk = ps.filter(p=>p.likely), un = ps.filter(p=>!p.likely);
-  return `<tr class="sep"><td colspan="10">PROJECTED ON A ${YEAR} ROSTER</td></tr>`
+  return `<tr class="sep"><td colspan="${COLS.length}">PROJECTED ON A ${YEAR} ROSTER</td></tr>`
     + lk.map(p=>row(p,false,ctx)).join('')
-    + (un.length?`<tr class="sep dim"><td colspan="10">MODEL EXPECTS THESE PLAYERS TO BE GONE - protect anyway if you disagree</td></tr>`:'')
+    + (un.length?`<tr class="sep dim"><td colspan="${COLS.length}">MODEL EXPECTS THESE PLAYERS TO BE GONE - protect anyway if you disagree</td></tr>`:'')
     + un.map(p=>row(p,false,ctx)).join('');
 }
 function cardHTML(t){

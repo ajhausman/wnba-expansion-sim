@@ -181,7 +181,7 @@ record why - then export the canonical roster.</p>
   development spots that don't count against the cap. Click <b>Cut</b> to drop a player.
   Anyone cut is excluded from the export and re-enters free agency.</p>
   <table id="roster"><thead><tr><th>From</th><th>Player</th><th>Pos</th><th>Age</th>
-    <th>Tier</th><th>Value</th><th>Conf</th><th></th></tr></thead><tbody></tbody></table>
+    <th>Tier</th><th>Value</th><th class="confcol">Conf</th><th></th></tr></thead><tbody></tbody></table>
 </div>
 
 <dialog id="dlg"><h3>Canonical roster - paste this back to Claude</h3>
@@ -206,7 +206,10 @@ const notes = {};    // team -> text
 const cuts = new Set();
 decisions.forEach(d => { if (d.default) sel[d.team] = d.default; });
 
+// Conf (how solid the data behind a row is): hidden for now. Set to true to bring it back.
+const SHOW_CONF = false;
 const OPT = {};
+if (!SHOW_CONF) document.querySelectorAll('.confcol').forEach(el => el.remove());
 decisions.forEach(d => d.options.forEach(o => OPT[d.team + '|' + o.name] = o));
 const chosen = () => decisions.filter(d => sel[d.team]).map(d => OPT[d.team+'|'+sel[d.team]]);
 
@@ -273,7 +276,7 @@ function optHTML(team, o){
     <div style="flex:1">
       <div class="oname">${esc(o.name)}
         <span class="tier t${esc(o.tier)}">${esc(o.tier)}</span>
-        <span class="pill conf-${esc(o.conf)}">${esc(o.conf)}</span></div>
+        ${SHOW_CONF?`<span class="pill conf-${esc(o.conf)}">${esc(o.conf)}</span>`:''}</div>
       <div class="ometa">${esc(o.pos)} · age ${o.age} · value ${o.value.toFixed(0)} ·
         ${Math.round(o.final*100)}% on a roster${o.note?' · '+esc(o.note):''}</div>
     </div>
@@ -315,7 +318,7 @@ function renderRoster(){
       <td><b>${esc(p.name)}</b></td><td>${esc(p.pos)}</td><td>${p.age}</td>
       <td><span class="tier t${esc(p.tier)}">${esc(p.tier)}</span></td>
       <td>${p.value.toFixed(0)}</td>
-      <td><span class="pill conf-${esc(p.conf)}">${esc(p.conf)}</span></td>
+      ${SHOW_CONF?`<td><span class="pill conf-${esc(p.conf)}">${esc(p.conf)}</span></td>`:''}
       <td><button data-cut="${esc(p.name)}">${cut?'Restore':'Cut'}</button></td></tr>`;
   }).join('');
 }

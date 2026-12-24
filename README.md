@@ -37,7 +37,7 @@ There is no precedent for a cored player being taken in an expansion draft.
 | **Roster %** | Odds she is on a WNBA roster that year at all. Driven by age and by how many re-signing decisions stand between now and then. Not a quality rating. |
 | **Value** | Tier weight × age curve × roster %. Protection priority. Rewards young certainty, so a 24-year-old under contract can outrank a better 34-year-old. |
 | **Pay % cap** | Her cap hit for the draft season as a share of that season's cap (Spotrac, December 2026). A * marks an estimate: past her contract she keeps her last known share, draftees use the rookie scale, and anyone unknown gets the minimum. |
-| **Confidence** | Quality of the underlying data, not of the projection. |
+| **Confidence** | Quality of the underlying data, not of the projection. Hidden on the boards for now (`SHOW_CONF` in each board). |
 | **here in N% of runs** | Shown when a player lands on that team in under 80% of 1,000 simulated free agencies. |
 | **likely pick** | In the draft step, the player the model expects the expansion team to take from each team. |
 
