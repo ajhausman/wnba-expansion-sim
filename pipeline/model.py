@@ -263,6 +263,13 @@ def build(Y, rule=None, seed=None, refresh=None, legacy=False):
             row["sal"] = sal; row["sal_est"] = est
             # item 8: a max deal (about 17-20% of the cap) cuts the pick score by up to a quarter (judgment, not backtested)
             row["pick"] = round(C["value"]["tier_weight"][p["tier"]] * age_mult(age) * Pp * (1 - 0.25 * min(1.0, sal / 20)), 1)
+            # free-agent status at the draft (held in December before season Y): the deal has ended and no team
+            # keeps her rights (not restricted, reserved or cored). Only one such player can be taken, as the PUFA.
+            end = (p["_fa_signed_after"] + 1) if p["_fa_signed_after"] is not None else thru(p)
+            ra = p.get("rights_after")
+            held = ra in ("RFA", "reserved") or (ra is None and is_rookie_deal(p)) or (p["cored"] and not core_lapsed(p))
+            row["ufa"] = bool(not p["projected_draftee"] and end < Y and not held)
+            row["svc_draft"] = (Y - 1 - p["projected_draftee"]["class"]) if p["projected_draftee"] else p["service_years"] + max(0, Y - 1 - 2025)
         data.setdefault(p["team"], []).append(row)
     for t, ps in data.items():
         ps.sort(key=lambda r: (-r["likely"], -r["value"]))

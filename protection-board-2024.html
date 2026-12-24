@@ -455,6 +455,7 @@ function tags(p, ctx){
   if (p.cored) s += ' <span class="tag core">cored</span>';
   if (p.draftee) s += ' <span class="tag draft">draftee</span>';
   if (p.fa) s += ' <span class="tag fa">FA signing</span>';
+  if (p.ufa) s += ' <span class="tag pufa" title="Her deal has ended and no team holds her rights. She can only be taken as the one free-agent (PUFA) pick.">free agent</span>';
   if (p.odds && p.odds.same < 0.8) s += ' <span class="tag fa" title="In 1,000 runs with different free-agent moves, she ends up on this team this often">here in '+Math.round(p.odds.same*100)+'% of runs</span>';
   if (p.carried) s += ' <span class="tag car">from earlier draft</span>';
   if (ctx==='protect' && isSug(p)) s += ' <span class="tag sug">model pick</span>';
@@ -786,7 +787,8 @@ function exposed(t){
 }
 function topPick(t){
   // backtest fix B: rank by the expansion team's view (rights it takes over count as controlled)
-  const ex = exposed(t);
+  // free agents (deal ended, no rights held) can only be the one PUFA pick, so they're not a team's likely pick
+  const ex = exposed(t).filter(p => !p.ufa);
   return ex.length ? ex.reduce((a,b)=>((b.pick??b.value)>(a.pick??a.value)?b:a)).name : null;
 }
 function draftCard(t){
@@ -815,8 +817,8 @@ function renderDraft(){
   document.getElementById('drafthow').innerHTML =
     `<b>${esc(S.drafter)} is drafting ${esc(EXPANSION)}'s roster.</b> One player from each team,
      and only exposed players are shown - everything protected last round is gone. ${PUFA_ON
-       ? `You get <b>one PUFA selection</b>: a player with 5+ years service whose contract has expired can be
-     taken as a free agent, and ${esc(EXPANSION)} then holds exclusive negotiating rights. Mark it
+       ? `You get <b>one PUFA selection</b>: a player tagged "free agent" (deal ended, no team holds her rights) with 5+ years of service can be
+     taken, but only one, and ${esc(EXPANSION)} then holds exclusive negotiating rights. Mark it
      on whichever pick you want.`
        : 'The free-agent (PUFA) pick is off, so only exposed players can be taken.'} The "likely pick" tag marks the player the model expects ${esc(EXPANSION)} to take, and "Computer drafts the rest" fills any team you skip with it. ${S.people.length>1
        ? 'Everyone drafts their own roster from the same pool - switch person above when you hand over, then compare at the end.'
@@ -831,7 +833,9 @@ function renderRoster(){
   const pufa = PUFA_ON ? S.pufas[S.drafter] : null;
   document.getElementById('dtxt').textContent =
     `${esc(S.drafter)}: ${n} of ${TEAMS.length} selections` + (!PUFA_ON ? '' : pufa?` · PUFA on ${pufa}`:' · PUFA unused')
-    + ` · payroll taken: ${picks.reduce((a,t)=>a+((byName[cur[t]]||{}).sal||0),0).toFixed(0)}% of the cap`;
+    + ` · payroll taken: ${picks.reduce((a,t)=>a+((byName[cur[t]]||{}).sal||0),0).toFixed(0)}% of the cap`
+    + (() => { const extra = picks.filter(t => (byName[cur[t]]||{}).ufa && t !== pufa).length;
+               return extra ? ` · ${extra} free agent${extra===1?'':'s'} beyond the PUFA (not allowed: swap or mark as PUFA)` : ''; })();
   document.getElementById('dfill').style.width = (n/TEAMS.length*100)+'%';
   document.getElementById('rosterbox').innerHTML =
     `<b>${esc(S.drafter)}'s ${esc(EXPANSION)} roster - ${n} player${n===1?'':'s'}</b>` + (n
@@ -1116,13 +1120,20 @@ document.getElementById('clr').onclick = () => {
 };
 document.getElementById('autodraft').onclick = () => {
   // item 5: the computer takes the model's likely pick (expansion team's view) from every team still open
-  const d = curDraft(); let n = 0;
+  const d = curDraft(); let n = 0; const auto = new Set(TEAMS.filter(t => !d[t]));
   TEAMS.forEach(t => { if (!d[t]){ const p = topPick(t); if (p){ d[t] = p; n++; } } });
   if (PUFA_ON && !S.pufas[S.drafter]){
-    // free-agent pick: the best-valued pick with 5+ years of service whose deal ended before this draft
-    const ok = TEAMS.filter(t => d[t]).map(t => byName[d[t]]).filter(p => p && (+p.svc||0) >= 5
-                 && /^\d{4}$/.test(String(p.thru)) && +p.thru < YEAR);
-    if (ok.length){ const best = ok.reduce((a,b)=>((b.pick??b.value)>(a.pick??a.value)?b:a)); S.pufas[S.drafter] = best.team; }
+    // free-agent pick: the eligible free agent (deal ended, no rights held, 5+ years of service by the draft)
+    // with the biggest gain over the pick the computer would otherwise make from her team
+    const ps = p => p ? (p.pick ?? p.value) : 0;
+    let best = null;
+    TEAMS.forEach(t => exposed(t).filter(p => p.ufa && (p.svc_draft ?? +p.svc ?? 0) >= 5).forEach(p => {
+      if (!auto.has(t)) return;                                    // never replace a pick the user made
+      const cur = byName[d[t]];
+      const gain = ps(p) - ps(cur && !cur.ufa ? cur : null);
+      if (gain > 0 && (!best || gain > best.gain)) best = {t, p, gain};
+    }));
+    if (best){ d[best.t] = best.p.name; S.pufas[S.drafter] = best.t; }
   }
   renderDraft();
   if (!n) alert('Every team already has a pick, or no team has an exposed player left.');
