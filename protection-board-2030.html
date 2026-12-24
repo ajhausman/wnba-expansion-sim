@@ -237,6 +237,7 @@ Working separately? Each person exports their code and you merge them at reveal.
     <button id="psolo">Just me</button>
     <span class="gmpick"><b>or</b> <select id="gmteam" aria-label="Team to play"><option value="">Pick a team...</option></select>
     <button id="pgm" class="go">Play one team</button></span>
+    <button id="pexp">Be the new team</button>
   </div>
   <div class="plist" id="plist"></div>
 
@@ -868,7 +869,7 @@ function gmDraft(){
   S.drafts.Me = d;
 }
 function gmReport(){
-  if (!S.gm) return '';
+  if (!S.gm || S.gm === '*') return '';
   const t = S.gm, took = curDraft()[t], p = byName[took], ps = q => (q.pick ?? q.value);
   const ex = exposed(t).filter(q => !q.ufa || S.pufas.Me === t).sort((a, b) => ps(b) - ps(a));
   const model = DATA[t].filter(isSug).map(q => q.name), mine = [...S.picked[t]];
@@ -890,6 +891,13 @@ function gmReport(){
     <p><button id="gmagain" class="go">Play ${esc(t)} again</button> <span class="meta">The computer's teams protect a little differently each game.</span></p></div>`;
 }
 document.getElementById('gmteam').innerHTML += TEAMS.filter(t => DATA[t].length).map(t => `<option>${esc(t)}</option>`).join('');
+function expStart(){
+  S.gm = '*'; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = 'Computer'; S.picked[x] = new Set(); });
+  S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
+  gmProtect(); setPhase('reveal');
+}
+document.getElementById('pexp').onclick = expStart;
 function gmStart(t){
   S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = x === t ? 'Me' : 'Computer'; S.picked[x] = new Set(); });
@@ -936,8 +944,8 @@ function draftCard(t){
       <tbody>${teamBody(t,'draft',ex)}</tbody></table>`:''}</section>`;
 }
 function renderDraft(){
-  if (S.gm && !Object.keys(S.drafts.Me || {}).length) gmDraft();
-  document.body.classList.toggle('gm-on', !!S.gm);
+  if (S.gm && S.gm !== '*' && !Object.keys(S.drafts.Me || {}).length) gmDraft();
+  document.body.classList.toggle('gm-on', !!S.gm && S.gm !== '*');
   const w = document.getElementById('whodrafts');
   w.innerHTML = S.people.map(n=>`<option${n===S.drafter?' selected':''}>${esc(n)}</option>`).join('');
   document.getElementById('drafthow').innerHTML =
@@ -950,19 +958,22 @@ function renderDraft(){
        ? 'Everyone drafts their own roster from the same pool - switch person above when you hand over, then compare at the end.'
        : ''}`;
   { const g = document.getElementById('gmrepbox'); if (g) g.remove(); }
-  if (S.gm) document.getElementById('drafthow').outerHTML = `<div class="how" id="drafthow"><b>The computer drafted ${esc(EXPANSION)}'s roster.</b> Here's what happened to your team. Every team's open players are below, with the pick marked.</div>${gmReport().replace('class="gmrep"', 'class="gmrep" id="gmrepbox"')}`;
+  if (S.gm === '*') document.getElementById('drafthow').innerHTML = `<b>You're running ${esc(EXPANSION)}.</b> The computer protected every team. Take one open player from each team, and your free-agent pick if you want it. Watch the payroll and the projected record in the bar as you go: a roster over 100% of the cap won't fit.`;
+  else if (S.gm) document.getElementById('drafthow').outerHTML = `<div class="how" id="drafthow"><b>The computer drafted ${esc(EXPANSION)}'s roster.</b> Here's what happened to your team. Every team's open players are below, with the pick marked.</div>${gmReport().replace('class="gmrep"', 'class="gmrep" id="gmrepbox"')}`;
   document.getElementById('draftview').innerHTML = chainCarryBox() + dealsSummary() + TEAMS.map(draftCard).join('');
   renderRoster();
 }
 function renderRoster(){
   const cur = curDraft();
-  const who = S.gm ? 'The computer' : S.drafter;
+  const who = S.gm && S.gm !== '*' ? 'The computer' : S.drafter;
   const picks = TEAMS.filter(t=>cur[t]);
   const n = picks.length;
   const pufa = PUFA_ON ? S.pufas[S.drafter] : null;
   document.getElementById('dtxt').textContent =
     `${esc(who)}: ${n} of ${TEAMS.length} selections` + (!PUFA_ON ? '' : pufa?` · PUFA on ${pufa}`:' · PUFA unused')
     + ` · payroll taken: ${picks.reduce((a,t)=>a+((byName[cur[t]]||{}).sal||0),0).toFixed(0)}% of the cap`
+    + (() => { const pay = picks.reduce((a,t)=>a+((byName[cur[t]]||{}).sal||0),0); return pay > 100 ? ' (over the cap)' : ''; })()
+    + (() => { const v = seasonPreview(cur); return v ? ` · projected ${v.w}-${v.l}` : ''; })()
     + (() => { const extra = picks.filter(t => (byName[cur[t]]||{}).ufa && t !== pufa).length;
                return extra ? ` · ${extra} free agent${extra===1?'':'s'} beyond the PUFA (not allowed: swap or mark as PUFA)` : ''; })();
   document.getElementById('dfill').style.width = (n/TEAMS.length*100)+'%';
