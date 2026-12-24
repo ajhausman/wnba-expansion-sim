@@ -153,6 +153,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:1
 .card .pbar{display:none}.bar{position:static}.card td,.card th{padding-left:5px;padding-right:5px}.nm{min-width:110px}.setup .tm{white-space:normal}.finder{display:block;margin:8px 0 0}.psearch{width:100%}.sres{min-width:0;width:100%}}
 .vsm{margin:10px 0 0;padding:8px 11px;border-radius:8px;background:#1a1e27;border:1px solid var(--line);font-size:13px;color:var(--ink)}.vsm:empty{display:none}.vsm b{font-weight:700}
 .intro{color:var(--dim);font-size:13.5px;margin:0 0 14px;max-width:880px}
+#livebox{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:9px;padding:12px 15px;margin:0 0 16px;font-size:13.5px}#livebox:empty{display:none}#livebox .row{margin:8px 0 4px}#livebox .lvlink{min-width:260px;max-width:100%}.live-guest #toreveal,.live-guest #tocompare,.live-guest #backprot,.live-guest #backdraft,.live-guest #startprotect,.live-guest #impsetup,.live-on #padd,.live-on #psolo,.live-on #pname,.live-on label:has(#whoami),.live-on label:has(#whodrafts){display:none}
 .step[data-p=compare],.step[data-p=done],#rulesctl,#rulesctl+.hide+.meta,#rulesctl ~ .meta,#p-draft .bar label,#autodraft,#clrdraft,#tocompare,#rosterbox{display:none!important}
 .card table th:nth-child(9),.card table td:nth-child(9),#lgtable th:nth-child(10),#lgtable td:nth-child(10){display:none}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
@@ -231,6 +232,7 @@ between you, then each person sets protections for their own teams without seein
 Working on one machine? Just hand it round - the board only ever shows the current person's teams.
 Working separately? Each person exports their code and you merge them at reveal.</div>
 
+<div id="livebox" aria-live="polite"></div>
 <div class="setup">
   <h2>Who's playing?</h2>
   <div class="row">
@@ -1175,6 +1177,7 @@ ft.innerHTML = '<option value="">All teams</option>' + TEAMS.map(t=>`<option>${e
 const SAVE_KEY = 'wnba-expansion-' + YEAR;
 let saveOn = false;
 function saveState(){
+  if (window.LIVE) LIVE.push();
   if (!saveOn) return;
   try {
     const picked = {}; TEAMS.forEach(t => picked[t] = [...S.picked[t]]);
@@ -1232,4 +1235,6 @@ if (SAVED && hasWork(SAVED) && !(LINK && confirm('Open the shared link? That rep
 }
 saveOn = true;
 </script>
+<script src="live-config.js"></script>
+<script src="live.js"></script>
 </body></html>

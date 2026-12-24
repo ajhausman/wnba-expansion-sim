@@ -1,0 +1,47 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".validate": "$room.matches(/^[A-Z0-9]{6}$/)",
+        "pub": {
+          ".read": "auth != null",
+          "meta": {
+            ".write": "auth != null && (!data.exists() || data.child('host').val() === auth.uid)",
+            ".validate": "newData.hasChildren(['year', 'host', 'phase']) && newData.child('host').val() === (data.exists() ? data.child('host').val() : auth.uid)"
+          },
+          "people": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid",
+              ".validate": "newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 30"
+            }
+          },
+          "assign": { ".write": "auth != null && root.child('rooms').child($room).child('pub/meta/host').val() === auth.uid" },
+          "canonical": { ".write": "auth != null && root.child('rooms').child($room).child('pub/meta/host').val() === auth.uid" },
+          "done": { "$uid": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.isBoolean()" } },
+          "drafted": { "$uid": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.isNumber()" } }
+        },
+        "picks": {
+          ".read": "auth != null && root.child('rooms').child($room).child('pub/meta/phase').val() !== 'setup' && root.child('rooms').child($room).child('pub/meta/phase').val() !== 'protect'",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && (root.child('rooms').child($room).child('pub/meta/phase').val() === 'setup' || root.child('rooms').child($room).child('pub/meta/phase').val() === 'protect')"
+          }
+        },
+        "drafts": {
+          ".read": "auth != null && (root.child('rooms').child($room).child('pub/meta/phase').val() === 'compare' || root.child('rooms').child($room).child('pub/meta/phase').val() === 'done')",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('pub/meta/phase').val() === 'draft'"
+          }
+        },
+        "pufas": {
+          ".read": "auth != null && (root.child('rooms').child($room).child('pub/meta/phase').val() === 'compare' || root.child('rooms').child($room).child('pub/meta/phase').val() === 'done')",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('pub/meta/phase').val() === 'draft'"
+          }
+        }
+      }
+    }
+  }
+}
