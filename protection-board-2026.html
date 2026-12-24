@@ -430,10 +430,10 @@ document.addEventListener('click', e => {
   }
 });
 function chainCarryBox(){
-  if (YEAR >= 2030) return '';
+  if (YEAR >= 2030) return Object.keys(curDraft()).length ? `<div class="dealnote">${shareBtn()}</div>` : '';
   const n = Object.keys(curDraft()).length;
   if (n < TEAMS.filter(t => exposed(t).length).length) return '';
-  return `<div class="dealnote" id="chainbox">Play on: <button id="chaincarry" class="go">Carry this roster into the ${YEAR + 1} draft</button>
+  return `<div class="dealnote" id="chainbox">${shareBtn()} Play on: <button id="chaincarry" class="go">Carry this roster into the ${YEAR + 1} draft</button>
     <span class="meta">Saved in this browser. The ${YEAR + 1} board will use it instead of the built-in ${YEAR} draft.</span></div>`;
 }
 
@@ -896,7 +896,7 @@ function gmReport(){
     <p>${p ? `${esc(EXPANSION)} took <b>${esc(took)}</b> (${esc(p.pos || '')}, ${p.age}, ${esc(p.tier)}, worth ${lostVal} to you).` : `${esc(EXPANSION)} took nobody from ${esc(t)}.`}</p>
     ${why ? `<p>${why}</p>` : ''}${alt ? `<p>${alt}</p>` : ''}
     <p>${diff.length ? `You protected ${diff.map(esc).join(', ')} where the model would have kept ${model.filter(n => !S.picked[t].has(n)).map(esc).join(', ')}.` : 'Your protections matched the model\'s.'}</p>
-    <p><button id="gmagain" class="go">Play ${esc(t)} again</button> <span class="meta">The computer's teams protect a little differently each game.</span></p></div>`;
+    <p><button id="gmagain" class="go">Play ${esc(t)} again</button> <button class="sharepic">Share as a picture</button> <span class="meta">The computer's teams protect a little differently each game.</span></p></div>`;
 }
 document.getElementById('gmteam').innerHTML += TEAMS.filter(t => DATA[t].length).map(t => `<option>${esc(t)}</option>`).join('');
 function expStart(){
@@ -918,6 +918,55 @@ document.getElementById('pgm').onclick = () => {
   gmStart(t);
 };
 document.addEventListener('click', e => { if (e.target.id === 'gmagain') gmStart(S.gm); });
+
+/* ================= share your draft as a picture ================= */
+function shareCard(){
+  const cur = curDraft(), names = TEAMS.filter(t => cur[t]).map(t => byName[cur[t]]).filter(Boolean);
+  if (!names.length) return null;
+  const W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#0f1424'); bg.addColorStop(1, '#13233d');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#4ea1ff'; g.fillRect(0, 0, 12, H);
+  const font = (w, s) => `${w} ${s}px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`;
+  const team = YEAR === 2028 ? 'Cleveland Sirens' : EXPANSION;
+  g.fillStyle = '#9fb3cc'; g.font = font(600, 26); g.fillText(`${YEAR} WNBA EXPANSION DRAFT`, 60, 70);
+  const title = S.gm && S.gm !== '*' ? `My ${S.gm} vs. ${team}` : `My ${team} draft`;
+  let fs = 54; g.font = font(800, fs); while (g.measureText(title).width > W - 360 && fs > 30){ fs -= 2; g.font = font(800, fs); }
+  g.fillStyle = '#ffffff'; g.fillText(title, 60, 132);
+  const v = seasonPreview(cur);
+  if (v){ g.fillStyle = '#6ee7a8'; g.font = font(800, 44); g.textAlign = 'right'; g.fillText(`${v.w}-${v.l}`, W - 60, 132);
+          g.fillStyle = '#9fb3cc'; g.font = font(500, 22); g.fillText('projected first season', W - 60, 165); g.textAlign = 'left'; }
+  let y = 215;
+  if (S.gm && S.gm !== '*'){
+    const took = byName[cur[S.gm]];
+    g.fillStyle = '#ffd27a'; g.font = font(700, 30);
+    g.fillText(took ? `${team} took ${took.name} from ${S.gm}` : `${team} took nobody from ${S.gm}`, 60, y); y += 50;
+  }
+  const top = [...names].sort((a, b) => (b.proj ?? b.value / 10) - (a.proj ?? a.value / 10)).slice(0, S.gm && S.gm !== '*' ? 8 : 10);
+  g.font = font(600, 25);
+  top.forEach((p, i) => {
+    const col = i < 5 ? 0 : 1, row = i % 5, x = 60 + col * 560, yy = y + row * 62;
+    g.fillStyle = i < 5 ? '#ffffff' : '#d5deea'; g.font = font(700, 27); g.fillText(p.name, x, yy);
+    g.fillStyle = '#8fa3bd'; g.font = font(500, 20); g.fillText(`${p.pos || ''} · ${p.age} · from ${TEAMS.find(t => cur[t] === p.name) || ''}`, x, yy + 26);
+  });
+  g.fillStyle = '#8fa3bd'; g.font = font(500, 20);
+  g.fillText(`${names.length} players · ajhausman.github.io/wnba-expansion-sim`, 60, H - 40);
+  return c;
+}
+async function shareDraft(btn){
+  const c = shareCard(); if (!c) return;
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const file = new File([blob], `wnba-${YEAR}-draft.png`, {type: 'image/png'});
+  try {
+    if (navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file], title: `My ${YEAR} expansion draft`}); return; }
+  } catch(e){ if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  if (btn){ btn.textContent = 'Picture saved'; setTimeout(() => btn.textContent = 'Share as a picture', 1600); }
+}
+document.addEventListener('click', e => { if (e.target.classList && e.target.classList.contains('sharepic')) shareDraft(e.target); });
+const shareBtn = () => Object.keys(curDraft()).length ? '<button class="sharepic">Share as a picture</button>' : '';
 
 /* ================= draft ================= */
 function exposed(t){
