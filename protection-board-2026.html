@@ -156,6 +156,21 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:1
 #livebox{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:9px;padding:12px 15px;margin:0 0 16px;font-size:13.5px}#livebox:empty{display:none}#livebox .row{margin:8px 0 4px}#livebox .lvlink{min-width:260px;max-width:100%}.live-guest #toreveal,.live-guest #tocompare,.live-guest #backprot,.live-guest #backdraft,.live-guest #startprotect,.live-guest #impsetup,.live-on #padd,.live-on #psolo,.live-on #pname,.live-on label:has(#whoami),.live-on label:has(#whodrafts){display:none}
 .deal{margin:10px 0 0;padding:9px 11px;border:1px dashed var(--line);border-radius:8px;font-size:13px}.deal select{margin:2px 4px 2px 0}.deal .dok{color:var(--good);font-weight:700}.deal .dno{color:var(--warn);font-weight:700}.deal .dhint{color:var(--dim);margin-top:4px}.dealnote{font-size:13px;margin:8px 0 0}
 .gmpick{margin-left:8px;white-space:nowrap}.gmrep{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:13px 16px;margin:0 0 16px;font-size:14px}.gmrep h3{margin:0 0 6px}.gmrep p{margin:6px 0}.gm-on #whodrafts,.gm-on label:has(#whodrafts),.gm-on #autodraft,.gm-on #clrdraft{display:none}
+.quick{margin:0 0 18px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.qbtn{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+  border-left:5px solid #ff8a3d;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.qbtn b{font-size:16px;color:#ff8a3d}.qbtn span{color:var(--dim);font-size:13.5px}
+button.qbtn:hover{border-color:#ff8a3d;box-shadow:0 0 0 1px #ff8a3d}
+#qdraft{border-left-color:#2ec4b6}#qdraft b{color:#2ec4b6}#pexp.qbtn{border-left-color:#b794f6}#pexp.qbtn b{color:#b794f6}
+.qteam{border-left-color:#5aa9ff;cursor:default}.qteam b{color:#5aa9ff}.qteam .gmpick{display:flex;gap:6px;margin-top:6px}
+.qteam select{flex:1;min-width:0}
+h2.withfriends{margin:22px 0 8px}
+@media (prefers-color-scheme: light){
+.qbtn{border-left-color:#c2410c}.qbtn b{color:#c2410c}button.qbtn:hover{border-color:#c2410c;box-shadow:0 0 0 1px #c2410c}
+#qdraft{border-left-color:#0f766e}#qdraft b{color:#0f766e}#pexp.qbtn{border-left-color:#6d28d9}#pexp.qbtn b{color:#6d28d9}
+.qteam{border-left-color:#1d4ed8}.qteam b{color:#1d4ed8}
+}
 /* color pass */
 body:before{content:"";display:block;height:6px;background:linear-gradient(90deg,#ff6b35,#e8366f 50%,#7b3ff2)}
 h1{background:linear-gradient(90deg,#ff8a3d,#ff5d8f 55%,#b794f6);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -176,6 +191,7 @@ button.go{background:linear-gradient(135deg,#c2410c,#be185d);border-color:#c2410
 .score div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
 .score b{display:block;font-size:26px}.score span{color:var(--dim);font-size:13px}
 .rk{font-weight:700}.rk.kept{color:var(--good)}.rk.open{color:var(--dim)}
+.quick,h2.withfriends{display:none}
 /* light mode: follows the device setting */
 @media (prefers-color-scheme: light){
 :root{--bg:#f5f6f8;--card:#fff;--line:#d3d8e0;--ink:#16191f;--dim:#525c6b;--accent:#0a5fc2;
@@ -245,6 +261,19 @@ tr.mine td{background:rgba(78,161,255,.12)}
 
 <!-- ============ SETUP ============ -->
 <div id="p-setup">
+<div class="quick">
+  <h2>Quick play</h2>
+  <p class="meta">One person, no setup. Pick how much you want to do.</p>
+  <div class="qgrid">
+    <button class="qbtn" id="qprotect"><b>Protect only</b><span>You pick who every team keeps. The computer drafts.</span></button>
+    <button class="qbtn" id="qdraft"><b>Draft only</b><span>The model's protections are set. You draft.</span></button>
+    <button class="qbtn" id="pexp"><b>Be the new team</b><span>Teams protect a little differently each game. You draft.</span></button>
+    <div class="qbtn qteam"><b>Play one team</b><span>Protect one team. See who you lose.</span>
+      <span class="gmpick"><select id="gmteam" aria-label="Team to play"><option value="">Pick a team...</option></select>
+      <button id="pgm" class="go">Go</button></span></div>
+  </div>
+</div>
+<h2 class="withfriends">Or play with friends</h2>
 <div class="how"><b>Everyone protects in secret.</b> Add who's playing and split the 12 teams.
 Each person protects only their own teams.
 One phone? Pass it around. It only shows the current person's teams.
@@ -257,9 +286,6 @@ Different phones? Each person exports a code, and you merge them at the reveal.<
     <input id="pname" placeholder="Name" style="min-width:170px">
     <button id="padd" class="primary">Add person</button>
     <button id="psolo">Only me</button>
-    <span class="gmpick"><b>or</b> <select id="gmteam" aria-label="Team to play"><option value="">Pick a team...</option></select>
-    <button id="pgm" class="go">Play one team</button></span>
-    <button id="pexp">Be the new team</button>
   </div>
   <div class="plist" id="plist"></div>
 
@@ -987,14 +1013,14 @@ function gmReport(){
 }
 document.getElementById('gmteam').innerHTML += TEAMS.filter(t => DATA[t].length).map(t => `<option>${esc(t)}</option>`).join('');
 function expStart(){
-  S.gm = '*'; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.quick = null; S.gm = '*'; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = 'Computer'; S.picked[x] = new Set(); });
   S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   gmProtect(); setPhase('reveal');
 }
 document.getElementById('pexp').onclick = expStart;
 function gmStart(t){
-  S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.quick = null; S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = x === t ? 'Me' : 'Computer'; S.picked[x] = new Set(); });
   S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   gmProtect(); setPhase('protect');
@@ -1005,6 +1031,33 @@ document.getElementById('pgm').onclick = () => {
   gmStart(t);
 };
 document.addEventListener('click', e => { if (e.target.id === 'gmagain') gmStart(S.gm); });
+/* ================= quick play =================
+   Protect only: you protect every team, then the computer drafts (same drafter as GM mode) and you land on compare.
+   Draft only: the model's protections are filled in and you start at the draft step. */
+function quickStart(mode){
+  S.gm = null; S.quick = mode; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.people = ['Me']; S.assign = {}; S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
+  TEAMS.forEach(t => { S.assign[t] = 'Me'; S.picked[t] = mode === 'draft' ? new Set(DATA[t].filter(isSug).map(p => p.name)) : new Set(); });
+  renderPeople();
+  setPhase(mode === 'draft' ? 'draft' : 'protect');
+}
+function quickNote(){
+  if (S.quick !== 'protect' || !S.drafts.Me) return '';
+  return `<div class="dealnote"><b>${esc(EXPANSION)} drafted from your protections.</b> The roster below is who it took.
+    <button id="qagain">Let it draft again</button></div>`;
+}
+document.getElementById('qprotect').onclick = () => quickStart('protect');
+document.getElementById('qdraft').onclick = () => quickStart('draft');
+document.addEventListener('click', e => {
+  if (e.target.id === 'qagain'){ S.gmSeed = Math.floor(Math.random() * 2147483647) || 1; S.pufas = {}; gmDraft(); saveState(); renderCompare(); }
+});
+setTimeout(() => {
+  const q = new URLSearchParams(location.search).get('quick');
+  if (!q) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  if (q === 'protect' || q === 'draft') quickStart(q); else if (q === 'new') expStart();
+}, 0);
+
 
 /* ================= share your draft as a picture ================= */
 function shareCard(){
@@ -1172,7 +1225,7 @@ function renderCompare(){
 
   const stats = people.map(who => ({who, ...rosterStats(S.drafts[who])}));
 
-  cv.innerHTML = chainCarryBox() + dealsSummary() + previewSection(people) + `
+  cv.innerHTML = quickNote() + chainCarryBox() + dealsSummary() + previewSection(people) + `
     <div class="lgwrap" style="margin-bottom:16px">
       <h2 style="margin-top:10px">Roster summaries</h2>
       <table tabindex="0" aria-label="Rosters compared"><thead><tr><th>Drafter</th><th>Players</th><th>Total value</th><th>Avg age</th><th>Pay % cap</th>
@@ -1283,6 +1336,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key==='Escape') document.querySelectorAll('.sres.on').forEach(x=>x.classList.remove('on')); });
 
 function setPhase(p){
+  if (p === 'draft' && S.quick === 'protect'){ S.pufas = {}; gmDraft(); p = 'compare'; }
   S.phase = p;
   applyRules();
   document.querySelectorAll('.step').forEach(el=>{
@@ -1628,7 +1682,7 @@ const hasWork = o => o.S.people.length || TEAMS.some(t => (o.S.picked[t]||[]).le
 function restoreState(o){
   let dropped = 0;
   PROT = [4,5,6].includes(o.prot) ? o.prot : 5; PUFA_ON = o.pufa !== false;
-  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals','gm','gmSeed'];
+  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals','gm','gmSeed','quick'];
   keep.forEach(k => { if (k in o.S) S[k] = o.S[k]; });
   TEAMS.forEach(t => {
     const ok = new Set(DATA[t].map(p => p.name));

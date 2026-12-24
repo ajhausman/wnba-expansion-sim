@@ -137,7 +137,8 @@ def build(DRAFT):
            ".score{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}\n"
            ".score div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px}\n"
            ".score b{display:block;font-size:26px}.score span{color:var(--dim);font-size:13px}\n"
-           ".rk{font-weight:700}.rk.kept{color:var(--good)}.rk.open{color:var(--dim)}\n")
+           ".rk{font-weight:700}.rk.kept{color:var(--good)}.rk.open{color:var(--dim)}\n"
+           ".quick,h2.withfriends{display:none}\n")
     s = sub(s, "/* light mode: follows the device setting */", CSS + "/* light mode: follows the device setting */")
     REAL_JS = r"""
     /* ================= the real draft (replaces the draft step) ================= */
