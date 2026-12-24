@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Team outlook - WNBA Expansion Draft Simulator</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="description" content="Who each WNBA team would likely protect and lose in the 2028, 2029 and 2030 expansion drafts.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--ink:#e8eaf0;--dim:#9aa3b2;
+--accent:#4da3ff;--good:#6ee7b7;--warn:#f0c078}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:48px 20px 90px}
+h1{font-size:38px;margin:0 0 8px;letter-spacing:-.025em;line-height:1.12}
+h2{font-size:22px;margin:38px 0 12px;letter-spacing:-.01em}
+.lede{font-size:18px;color:#c3cad6;margin:0 0 26px}
+.banner{background:#1c1408;border:1px solid #4a3a12;border-left:3px solid #c99a2e;
+padding:14px 17px;border-radius:9px;margin:0 0 28px;font-size:14px;color:#e8d9b8}
+.banner b{color:#f5c451}
+.grid{display:grid;gap:13px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:11px;
+padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .15s}
+a.card:hover{border-color:var(--accent)}
+a.card.soon{opacity:.9}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ct h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap;
+letter-spacing:.05em}
+.t-ready{background:#123a2a;color:var(--good)}
+.t-prov{background:#3a3012;color:var(--warn)}
+.t-res{background:#1c2b3d;color:#9ec9f0}
+.cd{color:var(--dim);font-size:14.5px;margin-top:7px}
+ul{padding-left:20px}li{margin:6px 0}
+.small{color:var(--dim);font-size:14px}
+code{background:#1c212b;padding:2px 6px;border-radius:4px;font-size:13px}
+footer{color:var(--dim);font-size:13.5px;margin-top:48px;padding-top:20px;
+border-top:1px solid var(--line)}
+footer a{color:var(--accent)}
+/* light mode: follows the device setting */
+@media (prefers-color-scheme: light){
+:root{--bg:#f5f6f8;--card:#fff;--line:#d3d8e0;--ink:#16191f;--dim:#525c6b;--accent:#0a5fc2;
+--good:#0b6e45;--warn:#8a5600;--bad:#b02020;--rot:#4a5262;--fringe:#5c6371}
+.banner{background:#fff7e6;border-color:#e8c97a;border-left-color:#c99a2e;color:#4a3a12}.banner b{color:#7a5200}
+.err,.warnbox{background:#fdecec;border-color:#efb3b3;color:#8a1c1c}.err{border-left-color:#c04a4a}
+.how{background:#eaf3fd;border-color:#b9d5f2;border-left-color:var(--accent);color:#173a5c}
+.step{background:#fff}.step b{color:#5d6675}.step.on{background:#eaf3fd}
+.step.done{border-color:#6fb592;color:#0b6e45}
+.bar{background:#fff}.prog .track,.pbar{background:#e1e5eb}
+button,select,input,textarea,.psearch,.opt{background:#fff}
+button.primary{background:#0a5fc2;border-color:#0a5fc2;color:#fff}
+button.go{background:#0b7a4b;border-color:#0b7a4b;color:#fff}
+button.warn{border-color:#e0a3a3}
+.seg button{background:#eef1f5}.seg button.on{background:#0a5fc2;color:#fff}
+.card.done{border-color:#6fb592}.card.agreed{border-left-color:#6fb592}
+.owner,.t-res{background:#e5f0fc;color:#0d4a8a;border-color:#a9cbee}
+.cnt{background:#f1f3f6}.cnt.full{background:#e3f5ec;border-color:#6fb592}
+.cnt.over{background:#fdecec;border-color:#efb3b3}.cnt.over b,.full5{color:#b02020}
+.note,.lede{color:#363d48}
+td{border-bottom-color:#e6e9ee}tr.pick:hover{background:#f0f3f7}
+tr.on,.opt.on{background:#e3f5ec!important}tr.taken{background:#fdf1dc!important}
+tr.taken td:first-child{box-shadow:inset 3px 0 0 #c98a1e}
+tr.sep td{background:#eef1f5;color:#0b6e45}tr.sep.dim td{color:#525c6b}
+.box,.radio{border-color:#7a8291}tr.on .box:after{border-color:#fff}
+tr.taken .box{background:#c98a1e;border-color:#c98a1e}
+.tROTATION,.tFRINGE{color:#fff}
+.tag.lock{background:#e3f5ec;color:#0b6e45;border-color:#8fcaa9}
+.tag.core{background:#f1eafe;color:#5a2db3;border-color:#c7b2f0}
+.tag.draft{background:#e3f4f9;color:#0d5f78;border-color:#9fd1e0}
+.tag.sug{background:#fbf8dc;color:#665c00;border-color:#d9d18a}
+.tag.fa{background:#fbe9f8;color:#8a2a7c;border-color:#e3b1da}
+.tag.car{background:#e6f2fa;color:#125a85;border-color:#a7cde6}
+.tag.pufa{background:#fdf1dc;color:#7a4c00;border-color:#e3c08a}
+.conf-high,.conf-High,.t-ready,.b-agreed{background:#e3f5ec;color:#0b6e45}
+.conf-medium,.conf-Medium,.t-prov,.b-majority{background:#fbf3dc;color:#7a5200}
+.conf-low,.conf-Low,.b-split{background:#fdecec;color:#b02020}
+.flag.err{background:#fdecec;border-color:#efb3b3}.flag.warn{background:#fdf1dc;border-color:#e3c08a}
+.flag.ok,.okbox{background:#e3f5ec;border-color:#8fcaa9}.okbox{color:#0b5c3a}
+.chip{background:#e5f0fc;border-color:#a9cbee;color:#0d3f73}.chip button{color:#0a5fc2}
+.roster{background:#f8f9fb}textarea::placeholder{color:#6b7380}
+.sres{box-shadow:0 8px 24px #0002}tr.flash td{background:#dbe8fb!important}
+code{background:#eef1f5}.box b{color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.35)}
+.vsm{background:#f1f3f6}
+tr.unlikely{opacity:1}tr.unlikely td{color:#3d4450}tr.unlikely .sub{color:#4f5763}
+tr.unlikely .nm{color:#3d4450}
+}
+</style>
+<style>
+.tchips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px}
+.tchips a{padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--card)}
+.tchips a:hover,.tchips a[aria-current]{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:13px}
+.scroll{overflow-x:auto}
+.yr{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 20px;margin:0 0 14px}
+.yr h3{margin:0 0 10px;font-size:19px}
+.yr ol{margin:4px 0 12px;padding-left:22px}
+.loss{font-size:17px;font-weight:700;color:var(--warn)}.loss .meta{font-weight:400}
+.meta{color:var(--dim);font-size:13.5px}
+.lab{font-size:12px;letter-spacing:.06em;color:var(--dim);font-weight:700;margin-top:10px}
+a.play{color:var(--accent)}
+</style>
+</head><body><main class="wrap">
+<p class="small"><a href="./" style="color:var(--accent)">Home</a></p>
+<h1>Team outlook</h1>
+<p class="lede">Who each team would likely protect, and lose, in the next three expansion drafts. These are the model's picks. Run the draft to make your own.</p>
+<nav class="tchips" id="chips" aria-label="Teams"></nav>
+<div id="out"></div>
+<footer>Same data as the draft boards. Pay is the share of that year's cap. Free agents (deal over, no rights held) can't be a team's likely loss, since the new team only gets one of them. <a href="how-it-works.html">How it works</a></footer>
+</main>
+<script>
+const T = {"2028":{"Atlanta":{"prot":[["Rhyne Howard","G",28,"STAR",11.8],["Angel Reese","F",26,"STAR",4.8],["Allisha Gray","G",33,"STAR",13.0],["Naz Hillmon","F",28,"STARTER",8.8],["Brionna Jones","F/C",33,"STARTER",10.8]],"loss":["Madina Okot","C",24,"ROTATION",3.4],"next":[["Te-Hina Paopao","G",26,"ROTATION",3.5],["Laura Juskaite","W",31,"ROTATION",3.9]],"fa":["Jordin Canada","Teaira McCowan","Amy Okonkwo"],"pay":49},"Chicago":{"prot":[["Kamilla Cardoso","C",27,"STAR",6.3],["Azura Stevens","F/C",32,"STARTER",11.3],["Rickea Jackson","F",27,"STARTER",5.9],["Sydney Taylor","G",27,"STARTER",3.9],["Gabriela Jaquez","G",25,"ROTATION",4.5]],"loss":["Khamil Pierre","PF",23,"ROTATION",3.9],"next":[["Jacy Sheldon","G",28,"ROTATION",5.5],["Ashlyn Watkins","F/C",25,"FRINGE",5.0]],"fa":["Kierstan Bell","Natasha Cloud","Elizabeth Williams"],"pay":32},"Portland":{"prot":[["Carla Leite","G",24,"STARTER",3.7],["Sarah Ashlee Barker","G",27,"STARTER",3.7],["Luisa Geiselsoder","F/C",28,"STARTER",3.7],["Bridget Carleton","F",31,"STARTER",13.4],["Nyadiew Puoch","F",24,"ROTATION",3.4]],"loss":["Serah Williams","C",24,"ROTATION",3.3],"next":[["Frieda Buhner","PF",24,"ROTATION",3.4],["Tessa Johnson","G",23,"ROTATION",6.0]],"fa":["Megan Gustafson","Karlie Samuelson"],"pay":28},"Minnesota":{"prot":[["Olivia Miles","G",25,"STAR",5.5],["Napheesa Collier","F",32,"STAR",20.0],["Courtney Williams","G",34,"STAR",15.1],["Anastasiia Olairi Kosu","F",23,"ROTATION",3.5],["Kayla McBride","G",36,"STAR",15.1]],"loss":["Ainhoa Risacher","F/W",21,"FRINGE",4.0],"next":[["Liatu King","F",26,"FRINGE",3.9],["Grace VanSlooten","F",24,"FRINGE",3.4]],"fa":["Myisha Hines-Allen","Natasha Howard","Nia Coffey","Eliska Hamzova"],"pay":59},"Houston":{"prot":[["Madison Booker","F/W",23,"STAR",7.0],["Leila Lacan","G",24,"STARTER",3.7],["Aaliyah Edwards","F",26,"STARTER",5.1],["Saniya Rivers","G",25,"ROTATION",3.9],["Awak Kuier","F",27,"ROTATION",7.5]],"loss":["Jordan Horston","F",27,"ROTATION",4.7],"next":[["Gianna Kneepkens","G",25,"FRINGE",3.4],["Nell Angloma","F",22,"FRINGE",3.4]],"fa":["Olivia Nelson-Ododa"],"pay":27},"Los Angeles":{"prot":[["Ariel Atkins","G",32,"STARTER",12.2],["Rae Burrell","G/F",27,"STARTER",4.0],["S'Mya Nichols","G/W",24,"ROTATION",6.0],["Oluchi Okananwa","G/W",24,"ROTATION",5.0],["Dearica Hamby","F",35,"STARTER",12.1]],"loss":["Monique Akoa Makani","G",27,"ROTATION",3.5],"next":[["Cameron Brink","F/C",27,"ROTATION",6.8],["Mackenzie Holmes","F/C",28,"ROTATION",4.0]],"fa":["Erica Wheeler","Laura Ziegler"],"pay":39},"Dallas":{"prot":[["Azzi Fudd","G",26,"STAR",5.9],["Paige Bueckers","G",27,"STAR",6.4],["Jessica Shepard","F",32,"STAR",12.7],["Arike Ogunbowale","G",31,"STARTER",15.1],["Alanna Smith","F",32,"STARTER",13.4]],"loss":["Aziaha James","G",26,"ROTATION",3.7],"next":[["Talaysia Cooper","G/W",24,"ROTATION",4.0],["Chloe Kitts","F",24,"ROTATION",5.0]],"fa":["Costanza Verona","Sug Sutton"],"pay":54},"Phoenix":{"prot":[["Natasha Mack","F/C",31,"STARTER",3.5],["Kahleah Copper","G/F",34,"STAR",15.3],["Kelsey Plum","G",34,"STAR",14.3],["Maddy Siegrist","F",28,"ROTATION",7.2],["Alyssa Thomas","F",36,"STAR",12.3]],"loss":["Noemie Brochant","F/G",29,"ROTATION",3.9],"next":[["Jovana Nogic","G",31,"ROTATION",3.9],["Maddy Westbeld","F",26,"FRINGE",0.7]],"fa":["Sha Carter"],"pay":53},"Golden State":{"prot":[["Veronica Burton","G",28,"STAR",10.4],["Gabby Williams","F",32,"STAR",13.4],["Janelle Salaun","F",27,"STARTER",6.3],["Kennedy Burke","G/F",31,"ROTATION",3.9],["Iliana Rupert","C",27,"ROTATION",5.7]],"loss":["Marine Johannes","G",33,"ROTATION",4.0],"next":[["Kymora Johnson","G",23,"FRINGE",4.0],["Juste Jocyte","G/F",23,"FRINGE",4.5]],"fa":["Kaila Charles","Kayla Thornton","Kiah Stokes","Ashten Prechtel"],"pay":40},"Seattle":{"prot":[["Dominique Malonga","C",23,"STAR",6.0],["Flaujae Johnson","G",25,"STARTER",3.6],["Awa Fam","C",22,"STARTER",5.1],["Hannah Hidalgo","G",23,"STARTER",6.0],["Ezi Magbegor","F/C",29,"STARTER",12.8]],"loss":["Jade Melbourne","G",26,"STARTER",7.1],"next":[["Diamond Miller","F",27,"ROTATION",3.9],["Emily Engstler","F",28,"ROTATION",4.0]],"fa":["Natisha Hiedeman","Katie Lou Samuelson","Joyner Holmes"],"pay":34},"Indiana":{"prot":[["Aliyah Boston","C/F",27,"STAR",17.4],["Caitlin Clark","G",26,"STAR",7.2],["Lexie Hull","G",29,"STARTER",9.7],["Kelsey Mitchell","G",33,"STAR",20.0],["Monique Billings","F",32,"STARTER",9.7]],"loss":["Makayla Timpson","F/C",26,"ROTATION",3.5],"next":[["MiLaysia Fulwiley","G",23,"ROTATION",5.0],["Kaitlyn Chen","G",26,"ROTATION",4.0]],"fa":["Cecilia Zandalasini","Tyasha Harris"],"pay":64},"Las Vegas":{"prot":[["A'ja Wilson","C",32,"STAR",20.0],["Jackie Young","G",31,"STAR",17.0],["NaLyssa Smith","F",28,"STARTER",6.4],["Jewell Loyd","G",35,"STARTER",8.8],["Maya Caldwell","G",30,"ROTATION",4.0]],"loss":["Chelsea Gray","G",36,"STARTER",11.3],"next":[["Justine Pissott","G/F",24,"FRINGE",2.0],["Janiah Barker","F",25,"FRINGE",3.3]],"fa":["Sophie Cunningham","Dana Evans","Brianna Turner"],"pay":56},"New York":{"prot":[["Sabrina Ionescu","G",31,"STAR",13.4],["Satou Sabally","F",30,"STAR",10.4],["Clara Strack","C",22,"STARTER",5.0],["Leonie Fiebich","F",29,"STARTER",4.0],["Breanna Stewart","F",34,"STAR",13.4]],"loss":["Pauline Astier","G",26,"STARTER",3.9],"next":[["Jonquel Jones","C",34,"STAR",13.4],["Han Xu","C",29,"ROTATION",4.0]],"fa":["DiJonai Carrington","Chennedy Carter","Kia Nurse","Anneli Maley"],"pay":46},"Washington":{"prot":[["Sonia Citron","G",25,"STAR",5.6],["Kiki Iriafen","F",25,"STAR",5.2],["Shakira Austin","F/C",28,"STAR",12.2],["Lauren Betts","C",25,"STARTER",4.8],["Mikaylah Williams","G/W",23,"STARTER",7.0]],"loss":["Georgia Amoore","G",27,"STARTER",4.5],"next":[["Cotie McMahon","F",24,"ROTATION",3.4],["Michaela Onyenwere","F",29,"ROTATION",8.9]],"fa":[],"pay":35},"Toronto":{"prot":[["JuJu Watkins","G/W",23,"STAR",7.0],["Kiki Rice","G",24,"STARTER",4.2],["Marina Mabrey","G",32,"STAR",14.5],["Brittney Sykes","G/W",34,"STAR",14.4],["Julie Allemand","G",32,"STARTER",5.2]],"loss":["Nyara Sabally","F",28,"STARTER",6.2],"next":[["Aneesah Morrow","F",25,"ROTATION",4.2],["Maria Conde","W",31,"ROTATION",3.9]],"fa":[],"pay":45}},"2029":{"Atlanta":{"prot":[["Rhyne Howard","G",29,"STAR",11.8],["Angel Reese","F",27,"STAR",4.8],["Naz Hillmon","F",29,"STARTER",8.8],["Allisha Gray","G",34,"STAR",13.0],["Brionna Jones","F/C",34,"STARTER",10.8]],"loss":["Te-Hina Paopao","G",27,"ROTATION",3.5],"next":[["Laura Juskaite","W",32,"ROTATION",3.9],["Isobel Borlase","G",25,"FRINGE",3.3]],"fa":["Jordin Canada","Teaira McCowan"],"pay":49},"Cleveland":{"prot":[["Satou Sabally","F",31,"STAR",10.4],["Sarah Ashlee Barker","G",28,"STARTER",3.7],["Ezi Magbegor","F/C",30,"STARTER",12.8],["Janelle Salaun","F",28,"STARTER",6.3],["Madina Okot","C",25,"ROTATION",3.4]],"loss":["Khamil Pierre","PF",24,"ROTATION",3.9],"next":[["Talaysia Cooper","G/W",25,"ROTATION",4.0],["Aneesah Morrow","F",26,"ROTATION",4.2]],"fa":["Arike Ogunbowale","Megan Gustafson","Natasha Cloud"],"pay":37},"Chicago":{"prot":[["Kamilla Cardoso","C",28,"STAR",6.3],["Azura Stevens","F/C",33,"STARTER",11.3],["Gabriela Jaquez","G",26,"ROTATION",4.5],["Jazzy Davidson","G/W",23,"ROTATION",5.0],["Rickea Jackson","F",28,"STARTER",5.9]],"loss":["Sydney Taylor","G",28,"STARTER",3.9],"next":[["Jacy Sheldon","G",29,"ROTATION",5.5],["Ashlyn Watkins","F/C",26,"FRINGE",5.0]],"fa":["Kierstan Bell"],"pay":33},"Portland":{"prot":[["Carla Leite","G",25,"STARTER",3.7],["Luisa Geiselsoder","F/C",29,"STARTER",3.7],["Bridget Carleton","F",32,"STARTER",13.4],["Nyadiew Puoch","F",25,"ROTATION",3.4],["Serah Williams","C",25,"ROTATION",3.3]],"loss":["Frieda Buhner","PF",25,"ROTATION",3.4],"next":[["Tessa Johnson","G",24,"ROTATION",6.0],["Olivia Olson","G/W",23,"ROTATION",6.0]],"fa":[],"pay":28},"Minnesota":{"prot":[["Olivia Miles","G",26,"STAR",5.5],["Napheesa Collier","F",33,"STAR",20.0],["Courtney Williams","G",35,"STAR",15.1],["Sienna Betts","F/C",23,"ROTATION",5.0],["Anastasiia Olairi Kosu","F",24,"ROTATION",3.5]],"loss":["Ainhoa Risacher","F/W",22,"FRINGE",4.0],"next":[["Liatu King","F",27,"FRINGE",3.9],["Grace VanSlooten","F",25,"FRINGE",3.4]],"fa":["Kayla McBride","Myisha Hines-Allen"],"pay":49},"Houston":{"prot":[["Madison Booker","F/W",24,"STAR",7.0],["Joyce Edwards","F",23,"STARTER",6.0],["Leila Lacan","G",25,"STARTER",3.7],["Aaliyah Edwards","F",27,"STARTER",5.1],["Saniya Rivers","G",26,"ROTATION",3.9]],"loss":["Jordan Horston","F",28,"ROTATION",4.7],"next":[["Gianna Kneepkens","G",26,"FRINGE",3.4],["Nell Angloma","F",23,"FRINGE",3.4]],"fa":["Olivia Nelson-Ododa"],"pay":26},"Los Angeles":{"prot":[["Jaloni Cambridge","G",23,"STARTER",6.0],["Ariel Atkins","G",33,"STARTER",12.2],["Oluchi Okananwa","G/W",25,"ROTATION",5.0],["Rae Burrell","G/F",28,"STARTER",4.0],["Mackenzie Holmes","F/C",29,"ROTATION",4.0]],"loss":["Monique Akoa Makani","G",28,"ROTATION",3.5],"next":[["Cameron Brink","F/C",28,"ROTATION",6.8],["Chance Gray","G",26,"FRINGE",3.3]],"fa":["Dearica Hamby"],"pay":31},"Dallas":{"prot":[["Azzi Fudd","G",27,"STAR",5.9],["Paige Bueckers","G",28,"STAR",6.4],["Jessica Shepard","F",33,"STAR",12.7],["Alanna Smith","F",33,"STARTER",13.4],["Chloe Kitts","F",25,"ROTATION",5.0]],"loss":["Aziaha James","G",27,"ROTATION",3.7],"next":[["Zia Cooke","G",28,"ROTATION",4.0],["Berry Wallace","W",23,"FRINGE",4.0]],"fa":[],"pay":43},"Phoenix":{"prot":[["Toby Fournier","F",24,"STARTER",7.0],["Kahleah Copper","G/F",35,"STAR",15.3],["Natasha Mack","F/C",32,"STARTER",3.5],["Kelsey Plum","G",35,"STAR",14.3],["Maddy Siegrist","F",29,"ROTATION",7.2]],"loss":["Noemie Brochant","F/G",30,"ROTATION",3.9],"next":[["Jovana Nogic","G",32,"ROTATION",3.9],["Shay Ciezki","G",26,"FRINGE",3.9]],"fa":["Alyssa Thomas"],"pay":47},"Golden State":{"prot":[["Veronica Burton","G",29,"STAR",10.4],["Gabby Williams","F",33,"STAR",13.4],["Iliana Rupert","C",28,"ROTATION",5.7],["Kaila Charles","G/F",31,"ROTATION",7.5],["Kennedy Burke","G/F",32,"ROTATION",3.9]],"loss":["Kymora Johnson","G",24,"FRINGE",4.0],"next":[["Britt Prince","G",23,"FRINGE",4.0],["Juste Jocyte","G/F",24,"FRINGE",4.5]],"fa":["Kayla Thornton"],"pay":41},"Seattle":{"prot":[["Sarah Strong","F",23,"STAR",7.0],["Dominique Malonga","C",24,"STAR",6.0],["Flaujae Johnson","G",26,"STARTER",3.6],["Awa Fam","C",23,"STARTER",5.1],["Hannah Hidalgo","G",24,"STARTER",6.0]],"loss":["Jade Melbourne","G",27,"STARTER",7.1],"next":[["Diamond Miller","F",28,"ROTATION",3.9],["Emily Engstler","F",29,"ROTATION",4.0]],"fa":["Natisha Hiedeman","Katie Lou Samuelson"],"pay":28},"Indiana":{"prot":[["Aliyah Boston","C/F",28,"STAR",17.4],["Caitlin Clark","G",27,"STAR",7.2],["Lexie Hull","G",30,"STARTER",9.7],["MiLaysia Fulwiley","G",24,"ROTATION",5.0],["Monique Billings","F",33,"STARTER",9.7]],"loss":["Makayla Timpson","F/C",27,"ROTATION",3.5],"next":[["Kaitlyn Chen","G",27,"ROTATION",4.0],["Kyara Linskens","C",33,"ROTATION",4.0]],"fa":["Kelsey Mitchell","Cecilia Zandalasini"],"pay":49},"Las Vegas":{"prot":[["A'ja Wilson","C",33,"STAR",20.0],["Jackie Young","G",32,"STAR",17.0],["NaLyssa Smith","F",29,"STARTER",6.4],["Maya Caldwell","G",31,"ROTATION",4.0],["Jewell Loyd","G",36,"STARTER",8.8]],"loss":["Janiah Barker","F",26,"FRINGE",3.3],"next":[["Justine Pissott","G/F",25,"FRINGE",2.0],["Te'Yala Delfosse","G",23,"FRINGE",4.0]],"fa":["Dana Evans","Sophie Cunningham","Chelsea Gray"],"pay":56},"New York":{"prot":[["Clara Strack","C",23,"STARTER",5.0],["Sabrina Ionescu","G",32,"STAR",13.4],["Leonie Fiebich","F",30,"STARTER",4.0],["Breanna Stewart","F",35,"STAR",13.4],["Jonquel Jones","C",35,"STAR",13.4]],"loss":["Pauline Astier","G",27,"STARTER",3.9],"next":[["Han Xu","C",30,"ROTATION",4.0],["Tilda Trygger","F",23,"FRINGE",5.0]],"fa":["DiJonai Carrington","Chennedy Carter","Kia Nurse"],"pay":49},"Washington":{"prot":[["Mikayla Blakes","G",24,"STAR",7.0],["Shakira Austin","F/C",29,"STAR",12.2],["Sonia Citron","G",26,"STAR",5.6],["Kiki Iriafen","F",26,"STAR",5.2],["Lauren Betts","C",26,"STARTER",4.8]],"loss":["Mikaylah Williams","G/W",24,"STARTER",7.0],"next":[["Georgia Amoore","G",28,"STARTER",4.5],["Cotie McMahon","F",25,"ROTATION",3.4]],"fa":["Michaela Onyenwere"],"pay":35},"Toronto":{"prot":[["JuJu Watkins","G/W",24,"STAR",7.0],["Kiki Rice","G",25,"STARTER",4.2],["Marina Mabrey","G",33,"STAR",14.5],["Brittney Sykes","G/W",35,"STAR",14.4],["Liv McGill","G",23,"ROTATION",5.0]],"loss":["Nyara Sabally","F",29,"STARTER",6.2],"next":[["Maria Conde","W",32,"ROTATION",3.9],["Teonni Key","F",26,"FRINGE",3.3]],"fa":["Julie Allemand"],"pay":45}},"2030":{"Atlanta":{"prot":[["Rhyne Howard","G",30,"STAR",11.8],["Angel Reese","F",28,"STAR",4.8],["Naz Hillmon","F",30,"STARTER",8.8],["Allisha Gray","G",35,"STAR",13.0],["Brionna Jones","F/C",35,"STARTER",10.8]],"loss":["Laura Juskaite","W",33,"ROTATION",3.9],"next":[["Isobel Borlase","G",26,"FRINGE",3.3],["Indya Nivar","G",26,"FRINGE",3.9]],"fa":["Jordin Canada"],"pay":49},"Cleveland":{"prot":[["Satou Sabally","F",32,"STAR",10.4],["Ezi Magbegor","F/C",31,"STARTER",12.8],["Sarah Ashlee Barker","G",29,"STARTER",3.7],["S'Mya Nichols","G/W",26,"ROTATION",6.0],["Talaysia Cooper","G/W",26,"ROTATION",4.0]],"loss":["Janelle Salaun","F",29,"STARTER",6.3],"next":[["Madina Okot","C",26,"ROTATION",3.4],["Syla Swords","G",24,"ROTATION",5.0]],"fa":["Arike Ogunbowale"],"pay":37},"Detroit":{"prot":[["Mikaylah Williams","G/W",25,"STARTER",7.0],["Khamil Pierre","PF",25,"ROTATION",3.9],["Sydney Taylor","G",29,"STARTER",3.9],["Jade Melbourne","G",28,"STARTER",7.1],["Pauline Astier","G",28,"STARTER",3.9]],"loss":["Nyara Sabally","F",30,"STARTER",6.2],"next":[["Frieda Buhner","PF",26,"ROTATION",3.4],["Te-Hina Paopao","G",28,"ROTATION",3.5]],"fa":[],"pay":26},"Chicago":{"prot":[["Kamilla Cardoso","C",29,"STAR",6.3],["Jazzy Davidson","G/W",24,"ROTATION",5.0],["Rickea Jackson","F",29,"STARTER",5.9],["Gabriela Jaquez","G",27,"ROTATION",4.5],["Azura Stevens","F/C",34,"STARTER",11.3]],"loss":["Jacy Sheldon","G",30,"ROTATION",5.5],"next":[["Sarah Cisse","F/C",23,"FRINGE",5.0],["Ashlyn Watkins","F/C",27,"FRINGE",5.0]],"fa":[],"pay":33},"Portland":{"prot":[["Carla Leite","G",26,"STARTER",3.7],["Tessa Johnson","G",25,"ROTATION",6.0],["Olivia Olson","G/W",24,"ROTATION",6.0],["Bridget Carleton","F",33,"STARTER",13.4],["Luisa Geiselsoder","F/C",30,"STARTER",3.7]],"loss":["Serah Williams","C",26,"ROTATION",3.3],"next":[["Nyadiew Puoch","F",26,"ROTATION",3.4],["Emma Cechova","C",26,"ROTATION",3.9]],"fa":[],"pay":33},"Minnesota":{"prot":[["Olivia Miles","G",27,"STAR",5.5],["Sienna Betts","F/C",24,"ROTATION",5.0],["Napheesa Collier","F",34,"STAR",20.0],["Anastasiia Olairi Kosu","F",25,"ROTATION",3.5],["Courtney Williams","G",36,"STAR",15.1]],"loss":["Liatu King","F",28,"FRINGE",3.9],"next":[["Grace VanSlooten","F",26,"FRINGE",3.4],["Chloe Bibby","F",32,"FRINGE",1.2]],"fa":[],"pay":49},"Houston":{"prot":[["Madison Booker","F/W",25,"STAR",7.0],["Joyce Edwards","F",24,"STARTER",6.0],["Leila Lacan","G",26,"STARTER",3.7],["Aaliyah Edwards","F",28,"STARTER",5.1],["Aneesah Morrow","F",27,"ROTATION",4.2]],"loss":["Saniya Rivers","G",27,"ROTATION",3.9],"next":[["Nell Angloma","F",24,"FRINGE",3.4],["Gianna Kneepkens","G",27,"FRINGE",3.4]],"fa":["Charlisse Leger-Walker"],"pay":26},"Los Angeles":{"prot":[["Jaloni Cambridge","G",24,"STARTER",6.0],["Oluchi Okananwa","G/W",26,"ROTATION",5.0],["Ariel Atkins","G",34,"STARTER",12.2],["Rae Burrell","G/F",29,"STARTER",4.0],["Cameron Brink","F/C",29,"ROTATION",6.8]],"loss":["Mackenzie Holmes","F/C",30,"ROTATION",4.0],"next":[["Ta'Niya Latson","G",26,"FRINGE",3.9],["Chance Gray","G",27,"FRINGE",3.3]],"fa":["Dearica Hamby"],"pay":34},"Dallas":{"prot":[["Azzi Fudd","G",28,"STAR",5.9],["Paige Bueckers","G",29,"STAR",6.4],["Chloe Kitts","F",26,"ROTATION",5.0],["Jessica Shepard","F",34,"STAR",12.7],["Alanna Smith","F",34,"STARTER",13.4]],"loss":["Zia Cooke","G",29,"ROTATION",4.0],"next":[["Berry Wallace","W",24,"FRINGE",4.0],["Haley Jones","G",29,"FRINGE",3.9]],"fa":[],"pay":43},"Toronto":{"prot":[["JuJu Watkins","G/W",25,"STAR",7.0],["Kiki Rice","G",26,"STARTER",4.2],["Liv McGill","G",24,"ROTATION",5.0],["Marina Mabrey","G",34,"STAR",14.5],["Aziaha James","G",28,"ROTATION",3.7]],"loss":["Maria Conde","W",33,"ROTATION",3.9],"next":[["Teonni Key","F",27,"FRINGE",3.3]],"fa":["Julie Allemand","Brittney Sykes"],"pay":34},"Phoenix":{"prot":[["Toby Fournier","F",25,"STARTER",7.0],["Natasha Mack","F/C",33,"STARTER",3.5],["Kahleah Copper","G/F",36,"STAR",15.3],["Kelsey Plum","G",36,"STAR",14.3],["Maddy Siegrist","F",30,"ROTATION",7.2]],"loss":["Jovana Nogic","G",33,"ROTATION",3.9],"next":[["Maddy Westbeld","F",28,"FRINGE",0.7],["Marta Suarez","F",28,"FRINGE",1.1]],"fa":[],"pay":47},"Golden State":{"prot":[["Veronica Burton","G",30,"STAR",10.4],["Gabby Williams","F",34,"STAR",13.4],["Britt Prince","G",24,"FRINGE",4.0],["Juste Jocyte","G/F",25,"FRINGE",4.5],["Ashlon Jackson","G",26,"FRINGE",3.9]],"loss":["Laeticia Amihere","F/C",29,"FRINGE",4.0],"next":[["Marine Johannes","G",35,"ROTATION",4.0]],"fa":[],"pay":36},"Seattle":{"prot":[["Sarah Strong","F",24,"STAR",7.0],["Hannah Hidalgo","G",25,"STARTER",6.0],["Dominique Malonga","C",25,"STAR",6.0],["Awa Fam","C",24,"STARTER",5.1],["Flaujae Johnson","G",27,"STARTER",3.6]],"loss":["Diamond Miller","F",29,"ROTATION",3.9],"next":[["Emily Engstler","F",30,"ROTATION",4.0],["Dorka Juhasz","C",31,"ROTATION",4.6]],"fa":["Natisha Hiedeman"],"pay":28},"Indiana":{"prot":[["Aliyah Boston","C/F",29,"STAR",17.4],["Caitlin Clark","G",28,"STAR",7.2],["Lexie Hull","G",31,"STARTER",9.7],["MiLaysia Fulwiley","G",25,"ROTATION",5.0],["Kelsey Mitchell","G",35,"STAR",20.0]],"loss":["Kaitlyn Chen","G",28,"ROTATION",4.0],"next":[["Kiyomi McMiller","G",24,"FRINGE",4.0],["Kyara Linskens","C",34,"ROTATION",4.0]],"fa":["Monique Billings"],"pay":59},"Las Vegas":{"prot":[["Jackie Young","G",33,"STAR",17.0],["A'ja Wilson","C",34,"STAR",20.0],["NaLyssa Smith","F",30,"STARTER",6.4],["Te'Yala Delfosse","G",24,"FRINGE",4.0],["Maya Caldwell","G",32,"ROTATION",4.0]],"loss":["Justine Pissott","G/F",26,"FRINGE",2.0],"next":[["Janiah Barker","F",27,"FRINGE",3.3]],"fa":["Jewell Loyd"],"pay":51},"New York":{"prot":[["Clara Strack","C",24,"STARTER",5.0],["Sabrina Ionescu","G",33,"STAR",13.4],["Leonie Fiebich","F",31,"STARTER",4.0],["Breanna Stewart","F",36,"STAR",13.4],["Jonquel Jones","C",36,"STAR",13.4]],"loss":["Han Xu","C",31,"ROTATION",4.0],"next":[["Tilda Trygger","F",24,"FRINGE",5.0],["Marine Fauthoux","G",29,"FRINGE",3.5]],"fa":[],"pay":49},"Washington":{"prot":[["Mikayla Blakes","G",25,"STAR",7.0],["Shakira Austin","F/C",30,"STAR",12.2],["Sonia Citron","G",27,"STAR",5.6],["Kiki Iriafen","F",27,"STAR",5.2],["Lauren Betts","C",27,"STARTER",4.8]],"loss":["Georgia Amoore","G",29,"STARTER",4.5],"next":[["Cotie McMahon","F",26,"ROTATION",3.4],["Kennedy Smith","W",24,"ROTATION",5.0]],"fa":["Michaela Onyenwere"],"pay":35}}};
+const NAMES = {"2028": "Cleveland Sirens", "2029": "Detroit", "2030": "Philadelphia"};
+const TEAMS = ["Atlanta", "Chicago", "Cleveland", "Dallas", "Detroit", "Golden State", "Houston", "Indiana", "Las Vegas", "Los Angeles", "Minnesota", "New York", "Phoenix", "Portland", "Seattle", "Toronto", "Washington"];
+
+const YEARS = [2028, 2029, 2030];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug = t => t.toLowerCase().replace(/[^a-z]+/g, '-');
+const tier = t => t[0] + t.slice(1).toLowerCase();
+const who = r => `${esc(r[0])} <span class="meta">${esc(r[1])}, ${r[2]}, ${tier(r[3])}${r[4] != null ? ', ' + Math.round(r[4]) + '% of cap' : ''}</span>`;
+function overview(){
+  const rows = TEAMS.map(t => `<tr><th scope="row"><a href="#${slug(t)}" style="color:var(--ink)">${esc(t)}</a></th>` + YEARS.map(y => {
+    const d = T[y][t]; if (!d) return `<td class="meta">${joins(t, y)}</td>`;
+    return `<td>${d.loss ? esc(d.loss[0]) + ` <span class="meta">${d.loss[2]}</span>` : '<span class="meta">nobody open</span>'}</td>`;
+  }).join('') + '</tr>').join('');
+  return `<h2>Likely loss by team</h2><div class="scroll" tabindex="0" role="region" aria-label="Likely loss by team"><table><thead><tr><th scope="col">Team</th>`
+    + YEARS.map(y => `<th scope="col">${y} to ${esc(NAMES[y])}</th>`).join('') + `</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function joins(t, y){ const j = YEARS.find(x => NAMES[x].startsWith(t)); return j && j >= y ? (j === y ? 'Is the new team' : 'Not in the league yet') : '-'; }
+function detail(t){
+  return `<h2>${esc(t)}</h2>` + YEARS.map(y => {
+    const d = T[y][t];
+    if (!d) return `<div class="yr"><h3>${y}</h3><p class="meta">${joins(t, y)}.</p></div>`;
+    return `<div class="yr"><h3>${y} draft: ${esc(NAMES[y])} picks</h3>
+      <div class="lab">LIKELY LOSS</div><div class="loss">${d.loss ? who(d.loss) : 'Nobody open'}</div>
+      ${d.next.length ? `<div class="meta">Next in line: ${d.next.map(r => esc(r[0])).join(', ')}</div>` : ''}
+      <div class="lab">PROTECTS</div><ol>${d.prot.map(r => `<li>${who(r)}</li>`).join('')}</ol>
+      <div class="meta">Protected pay: ${d.pay}% of the cap${d.fa.length ? `. Free agents left open: ${d.fa.map(esc).join(', ')}` : ''}.</div>
+      <p style="margin:10px 0 0"><a class="play" href="protection-board-${y}.html">Run the ${y} draft</a></p></div>`;
+  }).join('');
+}
+function render(){
+  const t = TEAMS.find(x => slug(x) === location.hash.slice(1));
+  document.getElementById('chips').innerHTML = `<a href="#"${t ? '' : ' aria-current="page"'}>All teams</a>` +
+    TEAMS.map(x => `<a href="#${slug(x)}"${x === t ? ' aria-current="page"' : ''}>${esc(x)}</a>`).join('');
+  document.getElementById('out').innerHTML = t ? detail(t) : overview();
+  document.title = (t ? t + ' outlook' : 'Team outlook') + ' - WNBA Expansion Draft Simulator';
+  if (t) document.getElementById('out').scrollIntoView({block: 'start'});
+}
+addEventListener('hashchange', render); render();
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body></html>

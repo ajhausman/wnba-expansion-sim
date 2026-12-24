@@ -91,7 +91,8 @@ code{background:#eef1f5}.box b{color:var(--ink)}dialog::backdrop{background:rgba
 tr.unlikely{opacity:1}tr.unlikely td{color:#3d4450}tr.unlikely .sub{color:#4f5763}
 tr.unlikely .nm{color:#3d4450}
 }
-</style></head><body><div class="wrap">
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115"><link rel="apple-touch-icon" href="icon-180.png">
+</head><body><div class="wrap">
 
 <h1>WNBA Expansion Draft Simulator</h1>
 <p class="lede">Protect five players on every team, then draft the new team's roster. Play alone, or
@@ -114,6 +115,14 @@ five protected per team, one round, and one free-agent pick.</p>
     <div class="ct"><h3>Philadelphia 2030</h3><span class="tag t-ready">Ready</span></div>
     <div class="cd">17 teams, and the first time Detroit has to expose its own players. Uses the
     computer's Detroit draft until we play ours.</div></a>
+</div>
+
+<h2>Check your team</h2>
+<p class="small">Pick a team to see who it would likely protect and lose in 2028, 2029 and 2030.</p>
+<div class="grid">
+  <a class="card" href="teams.html">
+    <div class="ct"><h3>Team outlook</h3></div>
+    <div class="cd">Every team's likely loss in all three drafts, on one page.</div></a>
 </div>
 
 <h2>Replay a past draft</h2>
@@ -173,4 +182,5 @@ descriptively. No league imagery is used anywhere on this site.
 </footer>
 </div>
 
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body></html>

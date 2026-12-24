@@ -209,7 +209,8 @@ code{background:#eef1f5}.box b{color:var(--ink)}dialog::backdrop{background:rgba
 tr.unlikely{opacity:1}tr.unlikely td{color:#3d4450}tr.unlikely .sub{color:#4f5763}
 tr.unlikely .nm{color:#3d4450}
 }
-</style></head><body><div class="wrap">
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115"><link rel="apple-touch-icon" href="icon-180.png">
+</head><body><div class="wrap">
 
 <h1>2026 Expansion Draft - Portland and Toronto</h1>
 <p class="sub1" id="subline"></p>
@@ -1586,4 +1587,5 @@ saveOn = true;
 </script>
 <script src="live-config.js"></script>
 <script src="live.js"></script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body></html>
