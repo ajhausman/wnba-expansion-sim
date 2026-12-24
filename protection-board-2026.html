@@ -154,7 +154,8 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:1
 .vsm{margin:10px 0 0;padding:8px 11px;border-radius:8px;background:#1a1e27;border:1px solid var(--line);font-size:13px;color:var(--ink)}.vsm:empty{display:none}.vsm b{font-weight:700}
 .intro{color:var(--dim);font-size:13.5px;margin:0 0 14px;max-width:880px}
 #livebox{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:9px;padding:12px 15px;margin:0 0 16px;font-size:13.5px}#livebox:empty{display:none}#livebox .row{margin:8px 0 4px}#livebox .lvlink{min-width:260px;max-width:100%}.live-guest #toreveal,.live-guest #tocompare,.live-guest #backprot,.live-guest #backdraft,.live-guest #startprotect,.live-guest #impsetup,.live-on #padd,.live-on #psolo,.live-on #pname,.live-on label:has(#whoami),.live-on label:has(#whodrafts){display:none}
-.step[data-p=compare],.step[data-p=done],#rulesctl,#rulesctl+.hide+.meta,#rulesctl ~ .meta,#p-draft .bar label,#autodraft,#clrdraft,#tocompare,#rosterbox{display:none!important}
+.deal{margin:10px 0 0;padding:9px 11px;border:1px dashed var(--line);border-radius:8px;font-size:13px}.deal select{margin:2px 4px 2px 0}.deal .dok{color:var(--good);font-weight:700}.deal .dno{color:var(--warn);font-weight:700}.deal .dhint{color:var(--dim);margin-top:4px}.dealnote{font-size:13px;margin:8px 0 0}
+.deal,.dealnote{display:none!important}.step[data-p=compare],.step[data-p=done],#rulesctl,#rulesctl+.hide+.meta,#rulesctl ~ .meta,#p-draft .bar label,#autodraft,#clrdraft,#tocompare,#rosterbox{display:none!important}
 .card table th:nth-child(9),.card table td:nth-child(9),#lgtable th:nth-child(10),#lgtable td:nth-child(10){display:none}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
 .score div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
@@ -628,6 +629,7 @@ function refresh(){
        and merge later. Nobody sees anyone else's picks until Reveal.`;
   document.getElementById('toreveal').textContent =
     S.phase==='reveal' ? 'See the real draft →' : 'Reveal all';
+  if (typeof renderDeals === 'function') renderDeals();
 }
 
 /* ================= you vs the model ================= */
@@ -645,9 +647,102 @@ function vsModel(t){
     The model would have kept ${lst(left)} instead.`;
 }
 
+/* ================= side deals (before the draft) =================
+   A team can pay the expansion team a draft pick to skip it, or to leave one player alone.
+   Real example: in 2026 Chicago gave Portland and Toronto a second-round pick each, and neither took
+   a Chicago player. Price = what the expansion team gives up, in the same units as the pick score:
+   skipping a team costs its likely pick; leaving one player costs the gap to the next best open player.
+   Pick values (expansion team's view) are set so a second-round pick buys a typical best-open player,
+   which is what Chicago paid. */
+const ASSETS = {
+  '2nd': {l: 'a second-round pick', v: 45},
+  '1st': {l: 'a late first-round pick', v: 70},
+  'top': {l: 'a top-5 first-round pick', v: 100},
+};
+S.deals = S.deals || {};
+const pscore = p => (p.pick ?? p.value);
+function rawExposed(t){ return DATA[t].filter(p => !S.picked[t].has(p.name) && p.likely); }
+function dealPrice(t, d){
+  const ex = rawExposed(t).sort((a, b) => pscore(b) - pscore(a));
+  if (!d || !ex.length) return 0;
+  if (d.type === 'skip') return pscore(ex[0]);
+  const me = ex.find(p => p.name === d.player); if (!me) return 0;
+  const next = ex.find(p => p.name !== d.player);
+  return Math.max(0, pscore(me) - (next ? pscore(next) : 0));
+}
+const fairAsset = price => Object.keys(ASSETS).find(k => ASSETS[k].v >= price) || null;
+function dealOn(t){                       // the deal for this team, if the expansion team would take it
+  const d = S.deals[t];
+  if (!d || !ASSETS[d.asset]) return null;
+  if (d.type === 'keep' && !rawExposed(t).some(p => p.name === d.player)) return null;
+  return ASSETS[d.asset].v >= dealPrice(t, d) ? d : null;
+}
+function dealText(t, d){
+  return d.type === 'skip' ? `${esc(EXPANSION)} skips ${esc(t)} for ${ASSETS[d.asset].l}`
+                           : `${esc(EXPANSION)} leaves ${esc(d.player)} alone for ${ASSETS[d.asset].l}`;
+}
+function dealHint(t){                     // the model's read: is a deal worth it for the team?
+  const ex = rawExposed(t).sort((a, b) => pscore(b) - pscore(a));
+  if (!ex.length) return 'Nobody likely is left open, so there is nothing to pay for.';
+  const best = ex[0], price = pscore(best), fa = fairAsset(price);
+  if (!fa) return `${esc(best.name)} is worth more than any pick here, so no deal would be accepted.`;
+  return best.value > ASSETS[fa].v
+    ? `A deal makes sense: ${esc(best.name)} (${best.value.toFixed(0)} to ${esc(t)}) is worth more to you than ${ASSETS[fa].l}.`
+    : `The model wouldn't pay: ${esc(best.name)} (${best.value.toFixed(0)} to ${esc(t)}) is worth less to you than ${ASSETS[fa].l}. Chicago paid anyway in 2026.`;
+}
+function dealBox(t){
+  const ps = DATA[t]; if (!ps.length) return '';
+  const d = S.deals[t] || {type: '', asset: '2nd'};
+  const editable = S.phase === 'protect' && S.assign[t] === S.me;
+  if (!editable){
+    const on = dealOn(t);
+    return S.deals[t] ? `<div class="deal">${on ? `<span class="dok">Deal:</span> ${dealText(t, on)}.`
+      : `<span class="dno">Deal turned down:</span> ${esc(EXPANSION)} wants more than ${ASSETS[d.asset].l}.`}</div>` : '';
+  }
+  const ex = rawExposed(t);
+  const price = d.type ? dealPrice(t, d) : 0, fa = fairAsset(price);
+  const verdict = !d.type ? '' : !fa ? `<span class="dno">No pick is enough.</span>`
+    : (ASSETS[d.asset].v >= price ? `<span class="dok">${esc(EXPANSION)} accepts.</span>`
+                                  : `<span class="dno">Turned down.</span> It would take ${ASSETS[fa].l}.`);
+  return `<div class="deal" data-deal="${esc(t)}"><b>Deal before the draft:</b>
+    <select data-dtype aria-label="Deal type for ${esc(t)}">
+      <option value="">No deal</option>
+      <option value="skip"${d.type === 'skip' ? ' selected' : ''}>Pay to be skipped</option>
+      <option value="keep"${d.type === 'keep' ? ' selected' : ''}>Pay to keep one player</option></select>
+    ${d.type === 'keep' ? `<select data-dplayer aria-label="Player to keep for ${esc(t)}">${ex.map(p =>
+        `<option${p.name === d.player ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>` : ''}
+    ${d.type ? `<select data-dasset aria-label="What ${esc(t)} pays">${Object.entries(ASSETS).map(([k, a]) =>
+        `<option value="${k}"${k === d.asset ? ' selected' : ''}>${a.l}</option>`).join('')}</select> ${verdict}` : ''}
+    <div class="dhint">${dealHint(t)}</div></div>`;
+}
+function renderDeals(){
+  TEAMS.forEach(t => { const c = document.getElementById(slug('c', t)); if (!c) return;
+    const old = c.querySelector('.deal'); const html = dealBox(t);
+    if (old) old.outerHTML = html || '<span hidden class="deal"></span>';
+    else if (html) c.querySelector('.vsm').insertAdjacentHTML('afterend', html); });
+}
+document.getElementById('teamview').addEventListener('change', e => {
+  const box = e.target.closest('[data-deal]'); if (!box) return;
+  const t = box.dataset.deal, d = S.deals[t] || {type: '', asset: '2nd'};
+  if (e.target.matches('[data-dtype]')){
+    d.type = e.target.value;
+    if (d.type === 'keep' && !d.player){ const ex = rawExposed(t).sort((a, b) => pscore(b) - pscore(a)); d.player = ex[0] && ex[0].name; }
+  }
+  if (e.target.matches('[data-dplayer]')) d.player = e.target.value;
+  if (e.target.matches('[data-dasset]')) d.asset = e.target.value;
+  if (d.type) S.deals[t] = d; else delete S.deals[t];
+  renderDeals();
+});
+function dealsSummary(){
+  const on = TEAMS.map(t => [t, dealOn(t)]).filter(x => x[1]);
+  return on.length ? `<p class="dealnote"><b>Deals:</b> ${on.map(([t, d]) => dealText(t, d)).join('; ')}.</p>` : '';
+}
+
 /* ================= draft ================= */
 function exposed(t){
-  return DATA[t].filter(p => !S.picked[t].has(p.name) && p.likely);
+  const d = typeof dealOn === 'function' ? dealOn(t) : null;
+  if (d && d.type === 'skip') return [];
+  return DATA[t].filter(p => !S.picked[t].has(p.name) && p.likely && !(d && d.type === 'keep' && d.player === p.name));
 }
 function topPick(t){
   // backtest fix B: rank by the expansion team's view (rights it takes over count as controlled)
@@ -663,7 +758,8 @@ function draftCard(t){
     ? `<div class="okbox">Selected: <b>${esc(sel)}</b>${isP?' - PUFA':''}
        &nbsp;<button data-clear="${esc(t)}">Undo</button>
        ${PUFA_ON?`<button data-pufa="${esc(t)}">${isP?'Not the PUFA':'Mark as PUFA'}</button>`:''}</div>`
-    : (ex.length ? '' : `<div class="warnbox">Nobody exposed - every surviving player was protected.
+    : (dealOn(t) && dealOn(t).type === 'skip' ? `<div class="okbox">Deal: ${dealText(t, dealOn(t))}.</div>`
+    : ex.length ? (dealOn(t) ? `<div class="dealnote">Deal: ${dealText(t, dealOn(t))}.</div>` : '') : `<div class="warnbox">Nobody exposed - every surviving player was protected.
         ${esc(EXPANSION)} gets no selection from ${esc(t)}.</div>`);
   return `<section class="card ${sel?'done':''}" id="${slug('d',t)}">
     <header><div><h3>${esc(t)}</h3>
@@ -685,7 +781,7 @@ function renderDraft(){
        : 'The free-agent (PUFA) pick is off, so only exposed players can be taken.'} The "likely pick" tag marks the player the model expects ${esc(EXPANSION)} to take, and "Computer drafts the rest" fills any team you skip with it. ${S.people.length>1
        ? 'Everyone drafts their own roster from the same pool - switch person above when you hand over, then compare at the end.'
        : ''}`;
-  document.getElementById('draftview').innerHTML = TEAMS.map(draftCard).join('');
+  document.getElementById('draftview').innerHTML = dealsSummary() + TEAMS.map(draftCard).join('');
   renderRoster();
 }
 function renderRoster(){
@@ -748,7 +844,7 @@ function renderCompare(){
 
   const stats = people.map(who => ({who, ...rosterStats(S.drafts[who])}));
 
-  cv.innerHTML = `
+  cv.innerHTML = dealsSummary() + `
     <div class="lgwrap" style="margin-bottom:16px">
       <h2 style="margin-top:10px">Roster summaries</h2>
       <table tabindex="0" aria-label="Rosters compared"><thead><tr><th>Drafter</th><th>Players</th><th>Total value</th><th>Avg age</th><th>Pay % cap</th>
@@ -1054,7 +1150,8 @@ document.getElementById('exp').onclick = () => {
   const mine = myTeams().filter(t => S.assign[t] === S.me);
   const scope = (S.phase==='reveal' || !mine.length) ? TEAMS : mine;
   const out = {kind:'protections', draft:YEAR, expansion:EXPANSION, owner:S.me,
-               people:S.people, assign:S.assign, rules:{prot:PROT, pufa:PUFA_ON}, protections:{}};
+               people:S.people, assign:S.assign, rules:{prot:PROT, pufa:PUFA_ON}, protections:{}, deals:{}};
+  scope.forEach(t => { if (S.deals[t]) out.deals[t] = S.deals[t]; });
   scope.forEach(t => out.protections[t] = [...S.picked[t]]);
   const bad = scope.filter(t => DATA[t].length && S.picked[t].size !== need(t));
   openDlg('export', 'Export protections',
@@ -1073,7 +1170,7 @@ document.getElementById('expresults').onclick = () => {
                protections:{}, selections:canon, pufa:(PUFA_ON && S.pufas[S.canonical])||null,
                rules:{prot:PROT, pufa:PUFA_ON},
                canonical:S.canonical, allDrafts:S.drafts, allPufas:S.pufas,
-               people:S.people, assign:S.assign};
+               people:S.people, assign:S.assign, deals:S.deals};
   TEAMS.forEach(t => out.protections[t] = [...S.picked[t]]);
   setPhase('done');
   openDlg('export', 'Draft results',
@@ -1110,6 +1207,7 @@ document.getElementById('dok').onclick = () => {
     if (obj.people && obj.people.length)
       obj.people.forEach(n => { if (!S.people.includes(n)) S.people.push(n); });
     if (obj.assign) Object.assign(S.assign, obj.assign);
+    if (obj.deals) Object.entries(obj.deals).forEach(([t, d]) => { if (TEAMS.includes(t)) S.deals[t] = d; });
     const src = obj.protections || obj;
     let merged = 0;
     Object.keys(src).forEach(t => {
@@ -1195,7 +1293,7 @@ const hasWork = o => o.S.people.length || TEAMS.some(t => (o.S.picked[t]||[]).le
 function restoreState(o){
   let dropped = 0;
   PROT = [4,5,6].includes(o.prot) ? o.prot : 5; PUFA_ON = o.pufa !== false;
-  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft'];
+  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals'];
   keep.forEach(k => { if (k in o.S) S[k] = o.S[k]; });
   TEAMS.forEach(t => {
     const ok = new Set(DATA[t].map(p => p.name));

@@ -131,7 +131,7 @@ def build(DRAFT):
     s = sub(s, "{k:'thru',  l:'Thru',", "{k:'thru',  l:'Status',")
     s = sub(s, "{k:'age',   l:'Age '+YEAR,", "{k:'age',   l:'Age " + str(Y) + "',")
     s = sub(s, "curve x probability the player is on a 2029 roster.", f"curve x probability the player is on a {Y} roster. " + G['sources'])
-    CSS = (".step[data-p=compare],.step[data-p=done],#rulesctl,#rulesctl+.hide+.meta,#rulesctl ~ .meta,"
+    CSS = (".deal,.dealnote{display:none!important}.step[data-p=compare],.step[data-p=done],#rulesctl,#rulesctl+.hide+.meta,#rulesctl ~ .meta,"
            "#p-draft .bar label,#autodraft,#clrdraft,#tocompare,#rosterbox{display:none!important}\n"
            ".card table th:nth-child(9),.card table td:nth-child(9),#lgtable th:nth-child(10),#lgtable td:nth-child(10){display:none}\n"
            ".score{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}\n"

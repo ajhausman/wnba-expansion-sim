@@ -75,6 +75,8 @@
     if (ph === 'setup' || ph === 'protect'){
       const p = {}; mine().forEach(t => p[t] = [...S.picked[t]]);
       put('picks/' + L.uid, p);
+      const d = {}; mine().forEach(t => { if (S.deals && S.deals[t]) d[t] = S.deals[t]; });
+      put('deals/' + L.uid, d);
       put('pub/done/' + L.uid, mine().length > 0 && mine().every(t => S.picked[t].size === need(t)));
     }
     if (ph === 'draft'){
@@ -98,11 +100,15 @@
         const who = nameOf(uid);
         Object.entries(p || {}).forEach(([t, names]) => { if (S.picked[t] && S.assign[t] === who) S.picked[t] = new Set(names || []); });
       });
+      if (L.deals) Object.entries(L.deals).forEach(([uid, d]) => {
+        const who = nameOf(uid);
+        TEAMS.forEach(t => { if (S.assign[t] === who){ if (d && d[t]) S.deals[t] = d[t]; else delete S.deals[t]; } });
+      });
       if (L.drafts) Object.entries(L.drafts).forEach(([uid, d]) => { const who = nameOf(uid); if (who && who !== L.name) S.drafts[who] = d || {}; });
       if (L.pufas) Object.entries(L.pufas).forEach(([uid, t]) => { const who = nameOf(uid); if (who && who !== L.name) { if (t) S.pufas[who] = t; else delete S.pufas[who]; } });
       if (pub.canonical) S.canonical = pub.canonical;
       const want = pub.meta.phase || 'setup';
-      const sig = JSON.stringify([S.people, S.assign, PROT, PUFA_ON, want, L.picks, L.drafts, L.pufas, S.canonical]);
+      const sig = JSON.stringify([S.people, S.assign, PROT, PUFA_ON, want, L.picks, L.deals, L.drafts, L.pufas, S.canonical]);
       if (want !== S.phase) baseSetPhase(want);
       else if (sig !== L.sig){
         if (S.phase === 'setup'){ applyRules(); renderPeople(); }
@@ -133,7 +139,10 @@
     const compared = ['compare', 'done'].includes(ph);
     const want = (revealed ? 'p' : '') + (compared ? 'd' : '');
     if (want === readsFor) return; readsFor = want;
-    if (revealed) L.offs.push(store.on(R('picks'), v => { L.picks = v || {}; apply(); }, () => {}));
+    if (revealed){
+      L.offs.push(store.on(R('picks'), v => { L.picks = v || {}; apply(); }, () => {}));
+      L.offs.push(store.on(R('deals'), v => { L.deals = v || {}; apply(); }, () => {}));
+    }
     if (compared){
       L.offs.push(store.on(R('drafts'), v => { L.drafts = v || {}; apply(); }, () => {}));
       L.offs.push(store.on(R('pufas'), v => { L.pufas = v || {}; apply(); }, () => {}));
@@ -228,7 +237,7 @@
     }
     if (b.classList.contains('lvleave')){
       if (!confirm('Leave the live room? Your board stays on this phone, but it stops updating.')) return;
-      L.offs.forEach(f => f()); L.offs = []; L.room = null; L.pub = null; L.picks = L.drafts = L.pufas = null; readsFor = '';
+      L.offs.forEach(f => f()); L.offs = []; L.room = null; L.pub = null; L.picks = L.deals = L.drafts = L.pufas = null; readsFor = '';
       try { localStorage.removeItem(KEY); } catch(e){}
       history.replaceState(null, '', location.pathname + (TEST ? '?livetest=1' : '')); draw(); renderPeople();
     }

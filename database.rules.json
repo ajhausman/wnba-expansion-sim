@@ -15,10 +15,24 @@
               ".validate": "newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 30"
             }
           },
-          "assign": { ".write": "auth != null && root.child('rooms').child($room).child('pub/meta/host').val() === auth.uid" },
-          "canonical": { ".write": "auth != null && root.child('rooms').child($room).child('pub/meta/host').val() === auth.uid" },
-          "done": { "$uid": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.isBoolean()" } },
-          "drafted": { "$uid": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.isNumber()" } }
+          "assign": {
+            ".write": "auth != null && root.child('rooms').child($room).child('pub/meta/host').val() === auth.uid"
+          },
+          "canonical": {
+            ".write": "auth != null && root.child('rooms').child($room).child('pub/meta/host').val() === auth.uid"
+          },
+          "done": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid",
+              ".validate": "newData.isBoolean()"
+            }
+          },
+          "drafted": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid",
+              ".validate": "newData.isNumber()"
+            }
+          }
         },
         "picks": {
           ".read": "auth != null && root.child('rooms').child($room).child('pub/meta/phase').val() !== 'setup' && root.child('rooms').child($room).child('pub/meta/phase').val() !== 'protect'",
@@ -39,6 +53,13 @@
           "$uid": {
             ".read": "auth != null && auth.uid === $uid",
             ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($room).child('pub/meta/phase').val() === 'draft'"
+          }
+        },
+        "deals": {
+          ".read": "auth != null && root.child('rooms').child($room).child('pub/meta/phase').val() !== 'setup' && root.child('rooms').child($room).child('pub/meta/phase').val() !== 'protect'",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && (root.child('rooms').child($room).child('pub/meta/phase').val() === 'setup' || root.child('rooms').child($room).child('pub/meta/phase').val() === 'protect')"
           }
         }
       }
