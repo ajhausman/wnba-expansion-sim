@@ -128,7 +128,6 @@ later with `python3 set_analytics.py <token>`.)
 Not affiliated with the WNBA or any team. Team and player names are used descriptively. No league
 imagery, logos or photographs are used anywhere.
 
-## Licence
+## Copyright
 
-MIT. See `LICENSE`. Anyone can use, copy or change this, as long as the copyright and licence note
-stay with it.
+Copyright 2026 ajhausman. All rights reserved. See `LICENSE`.
