@@ -108,7 +108,7 @@ def build(DRAFT):
     def resub(html, pat, new):
         out, k = re.subn(pat, new, html, flags=re.S); assert k == 1, pat; return out
 
-    s = swap(s, "DATA", DATA); s = swap(s, "EMPTY", []); s = swap(s, "NOTES", NOTES)
+    s = swap(s, "DATA", DATA); s = swap(s, "EMPTY", []); s = swap(s, "NOTES", NOTES); s = swap(s, "BAKED", {})
     W = G['who']; desc = f"Replay the real {DRAFT} WNBA expansion draft: protect {WORDS[N]} players on each of 12 teams, then see who {W} really took."
     s = sub(s, "<title>2029 Expansion Draft - Detroit</title>", f"<title>{G['title']}</title>")
     s = resub(s, r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">')

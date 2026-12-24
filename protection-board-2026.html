@@ -155,6 +155,7 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:1
 .intro{color:var(--dim);font-size:13.5px;margin:0 0 14px;max-width:880px}
 #livebox{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:9px;padding:12px 15px;margin:0 0 16px;font-size:13.5px}#livebox:empty{display:none}#livebox .row{margin:8px 0 4px}#livebox .lvlink{min-width:260px;max-width:100%}.live-guest #toreveal,.live-guest #tocompare,.live-guest #backprot,.live-guest #backdraft,.live-guest #startprotect,.live-guest #impsetup,.live-on #padd,.live-on #psolo,.live-on #pname,.live-on label:has(#whoami),.live-on label:has(#whodrafts){display:none}
 .deal{margin:10px 0 0;padding:9px 11px;border:1px dashed var(--line);border-radius:8px;font-size:13px}.deal select{margin:2px 4px 2px 0}.deal .dok{color:var(--good);font-weight:700}.deal .dno{color:var(--warn);font-weight:700}.deal .dhint{color:var(--dim);margin-top:4px}.dealnote{font-size:13px;margin:8px 0 0}
+.gmpick{margin-left:8px;white-space:nowrap}.gmrep{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:13px 16px;margin:0 0 16px;font-size:14px}.gmrep h3{margin:0 0 6px}.gmrep p{margin:6px 0}.gm-on #whodrafts,.gm-on label:has(#whodrafts),.gm-on #autodraft,.gm-on #clrdraft{display:none}
 .deal,.dealnote{display:none!important}.step[data-p=compare],.step[data-p=done],#rulesctl,#rulesctl+.hide+.meta,#rulesctl ~ .meta,#p-draft .bar label,#autodraft,#clrdraft,#tocompare,#rosterbox{display:none!important}
 .card table th:nth-child(9),.card table td:nth-child(9),#lgtable th:nth-child(10),#lgtable td:nth-child(10){display:none}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
@@ -240,6 +241,8 @@ Working separately? Each person exports their code and you merge them at reveal.
     <input id="pname" placeholder="Name" style="min-width:170px">
     <button id="padd" class="primary">Add person</button>
     <button id="psolo">Just me</button>
+    <span class="gmpick"><b>or</b> <select id="gmteam" aria-label="Team to play"><option value="">Pick a team...</option></select>
+    <button id="pgm" class="go">Play one team</button></span>
   </div>
   <div class="plist" id="plist"></div>
 
@@ -375,6 +378,64 @@ TEAMS.forEach(t => DATA[t].forEach(p => byName[p.name] = p));
 
 /* ================= rules ================= */
 const SUGG = new Set();
+/* ================= chain play (earlier drafts from this browser) ================= */
+const BAKED = {};
+const CHAIN_KEY = 'wnba-chain';
+function chainGet(){ try { return JSON.parse(localStorage.getItem(CHAIN_KEY) || '{}'); } catch(e){ return {}; } }
+function chainSet(c){ try { localStorage.setItem(CHAIN_KEY, JSON.stringify(c)); } catch(e){} }
+const CHAINED = [];
+(function applyChain(){
+  const c = chainGet(); if (c.off) return;
+  const changed = new Set();
+  Object.keys(BAKED).sort().forEach(y => {
+    const mine = c[y] && c[y].picks; if (!mine) return;
+    const E = BAKED[y].team, base = BAKED[y].picks; if (!DATA[E]) return;
+    const mineNames = new Set(Object.values(mine)), baseNames = new Set(Object.values(base));
+    Object.entries(base).forEach(([from, name]) => {          // built-in picks go home
+      if (mineNames.has(name) || !DATA[from]) return;
+      const i = DATA[E].findIndex(p => p.name === name); if (i < 0) return;
+      const [row] = DATA[E].splice(i, 1); row.team = from; row.carried = false; DATA[from].push(row);
+      changed.add(from); changed.add(E);
+    });
+    Object.entries(mine).forEach(([from, name]) => {          // your picks join the expansion team
+      if (baseNames.has(name)) return;
+      for (const t of TEAMS){
+        if (t === E) continue;
+        const i = DATA[t].findIndex(p => p.name === name);
+        if (i >= 0){ const [row] = DATA[t].splice(i, 1); row.team = E; row.carried = true; DATA[E].push(row); changed.add(t); changed.add(E); break; }
+      }
+    });
+    CHAINED.push(y);
+  });
+  if (!changed.size) { CHAINED.length = 0; return; }
+  changed.forEach(t => {
+    DATA[t].sort((a, b) => (b.likely - a.likely) || (b.value - a.value));
+    DATA[t].forEach(p => p.suggest = false);
+    DATA[t].filter(p => p.likely).slice(0, 5).forEach(p => p.suggest = true);
+    NOTES[t] = `Your own ${CHAINED.map(y => BAKED[y].team + ' ' + y).join(' and ')} draft${CHAINED.length > 1 ? 's' : ''} from this browser changed this roster, so the usual note doesn't apply.`;
+  });
+})();
+function chainBanner(){
+  if (!CHAINED.length) return '';
+  return `<div class="banner" id="chainnote"><b>Using your own ${CHAINED.map(y => esc(BAKED[y].team) + ' ' + y).join(' and ')} draft${CHAINED.length > 1 ? 's' : ''}</b>
+    from this browser. <button id="chainoff">Use the standard board instead</button></div>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.id === 'chainoff'){ const c = chainGet(); c.off = true; chainSet(c); location.reload(); }
+  if (e.target.id === 'chainon'){ const c = chainGet(); delete c.off; chainSet(c); location.reload(); }
+  if (e.target.id === 'chaincarry'){
+    const c = chainGet(); c[YEAR] = {picks: Object.assign({}, curDraft()), at: Date.now()}; delete c.off; chainSet(c);
+    e.target.outerHTML = `<b>Saved.</b> <a href="protection-board-${YEAR + 1}.html" style="color:var(--accent)">Open the ${YEAR + 1} board</a>, and this roster will be ${esc(EXPANSION)}'s there.`;
+  }
+});
+function chainCarryBox(){
+  if (YEAR >= 2030) return '';
+  const n = Object.keys(curDraft()).length;
+  if (n < TEAMS.filter(t => exposed(t).length).length) return '';
+  return `<div class="dealnote" id="chainbox">Play on: <button id="chaincarry" class="go">Carry this roster into the ${YEAR + 1} draft</button>
+    <span class="meta">Saved in this browser. The ${YEAR + 1} board will use it instead of the built-in ${YEAR} draft.</span></div>`;
+}
+
 function computeSuggest(){
   SUGG.clear();
   TEAMS.forEach(t => DATA[t].map((p,i)=>({p,i})).filter(x=>x.p.likely)
@@ -509,6 +570,7 @@ document.getElementById('pname').addEventListener('keydown', e => {
   if (e.key === 'Enter') document.getElementById('padd').click();
 });
 document.getElementById('psolo').onclick = () => {
+  S.gm = null;
   S.people = ['Me'];
   TEAMS.forEach(t => S.assign[t] = 'Me');
   renderPeople();
@@ -779,6 +841,76 @@ function previewSection(people){
     </tbody></table></div>`;
 }
 
+/* ================= GM mode: play one team =================
+   You protect one team. The computer protects the others: the model's order, with each player's value
+   nudged up or down a little (about 15%) so close calls go different ways each game. Then it drafts for the
+   expansion team: from each team one of the top three open players by pick score, the higher the score the
+   likelier, with at most one free agent (as the PUFA). Seeded, so a reload shows the same game. */
+function gmRand(){ let x = (S.gmSeed = (S.gmSeed * 1103515245 + 12345) % 2147483648); return x / 2147483648; }
+function gmNoise(){ const u = Math.max(1e-9, gmRand()), v = gmRand(); return Math.exp(0.15 * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)); }
+function gmProtect(){
+  TEAMS.forEach(t => {
+    if (t === S.gm) return;
+    const cand = DATA[t].filter(p => p.likely).map(p => [p, p.value * gmNoise()]).sort((a, b) => b[1] - a[1]);
+    const pool = cand.length >= need(t) ? cand : DATA[t].map(p => [p, p.value * gmNoise()]).sort((a, b) => b[1] - a[1]);
+    S.picked[t] = new Set(pool.slice(0, need(t)).map(x => x[0].name));
+  });
+}
+function gmDraft(){
+  const d = {}, ps = p => (p.pick ?? p.value);
+  TEAMS.forEach(t => {
+    const top = exposed(t).filter(p => !p.ufa).sort((a, b) => ps(b) - ps(a)).slice(0, 3);
+    if (!top.length) return;
+    const w = top.map(p => Math.pow(Math.max(ps(p), 0.1), 4)), tot = w.reduce((a, b) => a + b, 0);
+    let r = gmRand() * tot, i = 0; while (i < top.length - 1 && (r -= w[i]) > 0) i++;
+    d[t] = top[i].name;
+  });
+  if (PUFA_ON){
+    let best = null;
+    TEAMS.forEach(t => exposed(t).filter(p => p.ufa && (p.svc_draft ?? 0) >= 5).forEach(p => {
+      const cur = byName[d[t]], gain = ps(p) - (cur ? ps(cur) : 0);
+      if (gain > 0 && (!best || gain > best.gain)) best = {t, p, gain};
+    }));
+    if (best){ d[best.t] = best.p.name; S.pufas.Me = best.t; }
+  }
+  S.drafts.Me = d;
+}
+function gmReport(){
+  if (!S.gm) return '';
+  const t = S.gm, took = curDraft()[t], p = byName[took], ps = q => (q.pick ?? q.value);
+  const ex = exposed(t).filter(q => !q.ufa || S.pufas.Me === t).sort((a, b) => ps(b) - ps(a));
+  const model = DATA[t].filter(isSug).map(q => q.name), mine = [...S.picked[t]];
+  const diff = mine.filter(n => !model.includes(n));
+  let why = '', alt = '';
+  if (p){
+    const rank = ex.findIndex(q => q.name === took) + 1;
+    why = S.pufas.Me === t ? `She was their free-agent pick: her deal had ended, and she was the best free agent left anywhere.`
+      : rank === 1 ? `She was the most valuable player you left open to ${esc(EXPANSION)} (pick score ${ps(p).toFixed(0)}: her tier, age and how sure she is to stay on a roster).`
+      : `She wasn't your highest-rated open player, but ${esc(EXPANSION)} liked her enough to take her over ${esc(ex[0].name)}.`;
+    const next = ex.find(q => q.name !== took);
+    alt = next ? `If you'd protected her, they'd most likely have taken ${esc(next.name)} (${ps(next).toFixed(0)}) instead.` : `If you'd protected her, they'd have had nobody left to take from you.`;
+  }
+  const lostVal = p ? p.value.toFixed(0) : 0;
+  return `<div class="gmrep"><h3>Your ${esc(t)} result</h3>
+    <p>${p ? `${esc(EXPANSION)} took <b>${esc(took)}</b> (${esc(p.pos || '')}, ${p.age}, ${esc(p.tier)}, worth ${lostVal} to you).` : `${esc(EXPANSION)} took nobody from ${esc(t)}.`}</p>
+    ${why ? `<p>${why}</p>` : ''}${alt ? `<p>${alt}</p>` : ''}
+    <p>${diff.length ? `You protected ${diff.map(esc).join(', ')} where the model would have kept ${model.filter(n => !S.picked[t].has(n)).map(esc).join(', ')}.` : 'Your protections matched the model\'s.'}</p>
+    <p><button id="gmagain" class="go">Play ${esc(t)} again</button> <span class="meta">The computer's teams protect a little differently each game.</span></p></div>`;
+}
+document.getElementById('gmteam').innerHTML += TEAMS.filter(t => DATA[t].length).map(t => `<option>${esc(t)}</option>`).join('');
+function gmStart(t){
+  S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = x === t ? 'Me' : 'Computer'; S.picked[x] = new Set(); });
+  S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
+  gmProtect(); setPhase('protect');
+}
+document.getElementById('pgm').onclick = () => {
+  const t = document.getElementById('gmteam').value;
+  if (!t) { document.getElementById('gmteam').focus(); return; }
+  gmStart(t);
+};
+document.addEventListener('click', e => { if (e.target.id === 'gmagain') gmStart(S.gm); });
+
 /* ================= draft ================= */
 function exposed(t){
   const d = typeof dealOn === 'function' ? dealOn(t) : null;
@@ -812,6 +944,8 @@ function draftCard(t){
       <tbody>${teamBody(t,'draft',ex)}</tbody></table>`:''}</section>`;
 }
 function renderDraft(){
+  if (S.gm && !Object.keys(S.drafts.Me || {}).length) gmDraft();
+  document.body.classList.toggle('gm-on', !!S.gm);
   const w = document.getElementById('whodrafts');
   w.innerHTML = S.people.map(n=>`<option${n===S.drafter?' selected':''}>${esc(n)}</option>`).join('');
   document.getElementById('drafthow').innerHTML =
@@ -823,22 +957,25 @@ function renderDraft(){
        : 'The free-agent (PUFA) pick is off, so only exposed players can be taken.'} The "likely pick" tag marks the player the model expects ${esc(EXPANSION)} to take, and "Computer drafts the rest" fills any team you skip with it. ${S.people.length>1
        ? 'Everyone drafts their own roster from the same pool - switch person above when you hand over, then compare at the end.'
        : ''}`;
-  document.getElementById('draftview').innerHTML = dealsSummary() + TEAMS.map(draftCard).join('');
+  { const g = document.getElementById('gmrepbox'); if (g) g.remove(); }
+  if (S.gm) document.getElementById('drafthow').outerHTML = `<div class="how" id="drafthow"><b>The computer drafted ${esc(EXPANSION)}'s roster.</b> Here's what happened to your team. Every team's open players are below, with the pick marked.</div>${gmReport().replace('class="gmrep"', 'class="gmrep" id="gmrepbox"')}`;
+  document.getElementById('draftview').innerHTML = chainCarryBox() + dealsSummary() + TEAMS.map(draftCard).join('');
   renderRoster();
 }
 function renderRoster(){
   const cur = curDraft();
+  const who = S.gm ? 'The computer' : S.drafter;
   const picks = TEAMS.filter(t=>cur[t]);
   const n = picks.length;
   const pufa = PUFA_ON ? S.pufas[S.drafter] : null;
   document.getElementById('dtxt').textContent =
-    `${esc(S.drafter)}: ${n} of ${TEAMS.length} selections` + (!PUFA_ON ? '' : pufa?` · PUFA on ${pufa}`:' · PUFA unused')
+    `${esc(who)}: ${n} of ${TEAMS.length} selections` + (!PUFA_ON ? '' : pufa?` · PUFA on ${pufa}`:' · PUFA unused')
     + ` · payroll taken: ${picks.reduce((a,t)=>a+((byName[cur[t]]||{}).sal||0),0).toFixed(0)}% of the cap`
     + (() => { const extra = picks.filter(t => (byName[cur[t]]||{}).ufa && t !== pufa).length;
                return extra ? ` · ${extra} free agent${extra===1?'':'s'} beyond the PUFA (not allowed: swap or mark as PUFA)` : ''; })();
   document.getElementById('dfill').style.width = (n/TEAMS.length*100)+'%';
   document.getElementById('rosterbox').innerHTML =
-    `<b>${esc(S.drafter)}'s ${esc(EXPANSION)} roster - ${n} player${n===1?'':'s'}</b>` + (n
+    `<b>${S.gm ? '' : esc(S.drafter) + "'s "}${esc(EXPANSION)} roster - ${n} player${n===1?'':'s'}</b>` + (n
       ? `<ol>${picks.map(t=>{
           const p = byName[cur[t]];
           return `<li>${esc(cur[t])} <span class="tm">- ${esc(p?p.pos:'')}, age ${p?p.age:'?'},
@@ -888,7 +1025,7 @@ function renderCompare(){
 
   const stats = people.map(who => ({who, ...rosterStats(S.drafts[who])}));
 
-  cv.innerHTML = dealsSummary() + previewSection(people) + `
+  cv.innerHTML = chainCarryBox() + dealsSummary() + previewSection(people) + `
     <div class="lgwrap" style="margin-bottom:16px">
       <h2 style="margin-top:10px">Roster summaries</h2>
       <table tabindex="0" aria-label="Rosters compared"><thead><tr><th>Drafter</th><th>Players</th><th>Total value</th><th>Avg age</th><th>Pay % cap</th>
@@ -1344,7 +1481,7 @@ const hasWork = o => o.S.people.length || TEAMS.some(t => (o.S.picked[t]||[]).le
 function restoreState(o){
   let dropped = 0;
   PROT = [4,5,6].includes(o.prot) ? o.prot : 5; PUFA_ON = o.pufa !== false;
-  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals'];
+  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals','gm','gmSeed'];
   keep.forEach(k => { if (k in o.S) S[k] = o.S[k]; });
   TEAMS.forEach(t => {
     const ok = new Set(DATA[t].map(p => p.name));
@@ -1366,6 +1503,9 @@ function restoreState(o){
 ['click','change','input','keyup'].forEach(ev =>
   document.addEventListener(ev, () => setTimeout(saveState, 0), true));
 window.addEventListener('pagehide', saveState);
+if (CHAINED.length) document.getElementById('errbox').insertAdjacentHTML('afterbegin', chainBanner());
+else if (chainGet().off && Object.keys(BAKED).some(y => chainGet()[y])) document.getElementById('errbox').insertAdjacentHTML('afterbegin',
+  `<div class="banner">This browser has its own earlier draft saved, but the standard board is showing. <button id="chainon">Use my draft</button></div>`);
 renderPeople();
 setPhase('setup');
 const SAVED = readSaved();

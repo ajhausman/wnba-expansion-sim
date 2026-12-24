@@ -20,6 +20,13 @@ for Y in (2028, 2029, 2030):
                 o = O.get(r["name"])
                 if o and o["board_team"] == r["team"]:
                     r["odds"] = {"same": o["same_team"], "prot": o["protected"], "pick": o["likely_pick"]}
+    # earlier expansion drafts baked into this board, so a browser can swap in its own (chain play)
+    baked = {}
+    for py in sorted(model.EXPANSION):
+        fp = os.path.join(model.HERE, "drafts", f"{py}.json")
+        if py < Y and os.path.exists(fp):
+            baked[str(py)] = {"team": model.EXPANSION[py], "picks": json.load(open(fp))["picks"]}
+    html = swap(html, "BAKED", baked)
     proj_path = os.path.join(model.HERE, "projections.json")  # season preview: from projections.py
     if os.path.exists(proj_path):
         PJ = json.load(open(proj_path))
