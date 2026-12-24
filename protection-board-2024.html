@@ -156,6 +156,20 @@ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:1
 #livebox{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:9px;padding:12px 15px;margin:0 0 16px;font-size:13.5px}#livebox:empty{display:none}#livebox .row{margin:8px 0 4px}#livebox .lvlink{min-width:260px;max-width:100%}.live-guest #toreveal,.live-guest #tocompare,.live-guest #backprot,.live-guest #backdraft,.live-guest #startprotect,.live-guest #impsetup,.live-on #padd,.live-on #psolo,.live-on #pname,.live-on label:has(#whoami),.live-on label:has(#whodrafts){display:none}
 .deal{margin:10px 0 0;padding:9px 11px;border:1px dashed var(--line);border-radius:8px;font-size:13px}.deal select{margin:2px 4px 2px 0}.deal .dok{color:var(--good);font-weight:700}.deal .dno{color:var(--warn);font-weight:700}.deal .dhint{color:var(--dim);margin-top:4px}.dealnote{font-size:13px;margin:8px 0 0}
 .gmpick{margin-left:8px;white-space:nowrap}.gmrep{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:13px 16px;margin:0 0 16px;font-size:14px}.gmrep h3{margin:0 0 6px}.gmrep p{margin:6px 0}.gm-on #whodrafts,.gm-on label:has(#whodrafts),.gm-on #autodraft,.gm-on #clrdraft{display:none}
+/* color pass */
+body:before{content:"";display:block;height:6px;background:linear-gradient(90deg,#ff6b35,#e8366f 50%,#7b3ff2)}
+h1{background:linear-gradient(90deg,#ff8a3d,#ff5d8f 55%,#b794f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step.on{border-color:#ff5d8f;background:linear-gradient(135deg,rgba(255,107,53,.18),rgba(123,63,242,.18));color:var(--ink)}
+.step.on b{color:#ff8a3d}
+button.go{background:linear-gradient(135deg,#e8541f,#c42a5c);border-color:#e8541f;color:#fff}
+button.go:hover{filter:brightness(1.1)}
+.tSTAR{background:#6d3ae0}.tSTARTER{background:#c2185b}
+@media (prefers-color-scheme: light){
+h1{background:linear-gradient(90deg,#c2410c,#be185d 55%,#6d28d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step.on{border-color:#be185d;background:linear-gradient(135deg,#fff1e8,#f6ecff)}.step.on b{color:#c2410c}
+button.go{background:linear-gradient(135deg,#c2410c,#be185d);border-color:#c2410c;color:#fff}
+.tSTAR{background:#6d28d9}.tSTARTER{background:#be185d}
+}
 .deal,.dealnote{display:none!important}.step[data-p=compare],.step[data-p=done],#rulesctl,#rulesctl+.hide+.meta,#rulesctl ~ .meta,#p-draft .bar label,#autodraft,#clrdraft,#tocompare,#rosterbox{display:none!important}
 .card table th:nth-child(9),.card table td:nth-child(9),#lgtable th:nth-child(10),#lgtable td:nth-child(10){display:none}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
@@ -220,7 +234,7 @@ tr.mine td{background:rgba(78,161,255,.12)}
 
 <div class="steps">
   <div class="step" data-p="setup"><b>Step 1</b>Set up the room</div>
-  <div class="step" data-p="protect"><b>Step 2</b>Protect - blind</div>
+  <div class="step" data-p="protect"><b>Step 2</b>Protect in secret</div>
   <div class="step" data-p="reveal"><b>Step 3</b>Reveal</div>
   <div class="step" data-p="draft"><b>Step 4</b>The real draft</div>
   <div class="step" data-p="compare"><b>Step 5</b>Compare rosters</div>
@@ -231,10 +245,10 @@ tr.mine td{background:rgba(78,161,255,.12)}
 
 <!-- ============ SETUP ============ -->
 <div id="p-setup">
-<div class="how"><b>Blind protection round.</b> Add everyone playing, split the 12 teams
-between you, then each person sets protections for their own teams without seeing anyone else's.
-Working on one machine? Just hand it round - the board only ever shows the current person's teams.
-Working separately? Each person exports their code and you merge them at reveal.</div>
+<div class="how"><b>Everyone protects in secret.</b> Add who's playing and split the 12 teams.
+Each person protects only their own teams.
+One phone? Pass it around. It only shows the current person's teams.
+Different phones? Each person exports a code, and you merge them at the reveal.</div>
 
 <div id="livebox" aria-live="polite"></div>
 <div class="setup">
@@ -242,7 +256,7 @@ Working separately? Each person exports their code and you merge them at reveal.
   <div class="row">
     <input id="pname" placeholder="Name" style="min-width:170px">
     <button id="padd" class="primary">Add person</button>
-    <button id="psolo">Just me</button>
+    <button id="psolo">Only me</button>
     <span class="gmpick"><b>or</b> <select id="gmteam" aria-label="Team to play"><option value="">Pick a team...</option></select>
     <button id="pgm" class="go">Play one team</button></span>
     <button id="pexp">Be the new team</button>
@@ -262,10 +276,10 @@ Working separately? Each person exports their code and you merge them at reveal.
   <div class="row rulebox" id="rulesctl">
     <label>Protected players per team
       <select id="rprot"><option>4</option><option selected>5</option><option>6</option></select></label>
-    <label><input type="checkbox" id="rpufa" checked> Free-agent pick (PUFA) allowed</label>
+    <label><input type="checkbox" id="rpufa" checked> Allow one free-agent pick</label>
   </div>
   <div class="row tm hide" id="rulestxt"></div>
-  <div class="meta">Pick the rules before anyone protects. They lock when protecting starts, and they travel with every exported code.</div>
+  <div class="meta">Set the rules before anyone protects. They lock once protecting starts and go along with every code.</div>
 
   <div class="row" style="margin-top:16px">
     <button id="startprotect" class="go">Start protecting</button>
@@ -328,10 +342,9 @@ Working separately? Each person exports their code and you merge them at reveal.
 <!-- ============ COMPARE ============ -->
 <div id="p-compare" class="hide">
 <div class="ruleline"><b class="rt"></b><button class="startover">Start over</button><span class="finder"><input class="psearch" type="search" placeholder="Find a player" aria-label="Find a player" autocomplete="off"><span class="sres" role="listbox"></span></span></div>
-<div class="how"><b>Side by side.</b> Everyone drafted from the same exposed pool, so overlaps are
-where you agreed and gaps are where somebody saw something the others didn't. Pick one roster as
-<b>canonical</b> - that's the one that becomes Detroit's real roster and carries into the
-next draft.</div>
+<div class="how"><b>Side by side.</b> Everyone drafted from the same pool. Where rosters match, you agreed. Where they
+don't, someone saw something the others missed. Pick one roster as the <b>official</b> one.
+It becomes Detroit's roster and carries into the next draft.</div>
 
 <div class="bar">
   <div class="prog"><span id="ctxt"></span><div class="track"><i id="cfill"></i></div></div>
@@ -349,8 +362,8 @@ next draft.</div>
 <button id="dlink" class="hide">Copy link</button><button id="dcopy">Copy</button><button id="dok" class="primary">Done</button></div></dialog>
 
 <footer>Built from the <code>pipeline/</code> folder in this repo. Value = tier weight x age
-curve x probability the player is on a 2025 roster. Real picks: valkyries.wnba.com. Progress saves in this browser only - export
-to move it to another device. Not affiliated with the WNBA.</footer>
+x chance she's on a 2025 roster. Real picks: valkyries.wnba.com. Your progress saves in this browser. Export it to
+move it to another device. Not affiliated with the WNBA.</footer>
 </div>
 <script>
 const YEAR = 2024, EXPANSION = "Golden State";
@@ -1176,8 +1189,8 @@ function renderCompare(){
           <td class="num">${s.ROTATION||0}</td><td class="num">${s.FRINGE||0}</td>
           ${PUFA_ON?`<td class="tm">${esc(S.pufas[s.who]||'-')}</td>`:''}
           <td>${s.who===S.canonical
-              ? '<span class="pill conf-high">canonical</span>'
-              : `<button data-canon="${esc(s.who)}">Make canonical</button>`}</td>
+              ? '<span class="pill conf-high">official</span>'
+              : `<button data-canon="${esc(s.who)}">Make official</button>`}</td>
         </tr>`).join('')}
       </tbody></table>
       <p class="note" style="margin-top:12px">Value is the same tier x age x probability score the
@@ -1211,7 +1224,7 @@ function renderCompare(){
 
   const done = people.length;
   document.getElementById('ctxt').textContent =
-    `${done} roster${done===1?'':'s'} drafted · canonical: ${S.canonical}`;
+    `${done} roster${done===1?'':'s'} drafted · official roster: ${S.canonical}`;
   document.getElementById('cfill').style.width = '100%';
 }
 
@@ -1496,8 +1509,8 @@ document.getElementById('expresults').onclick = () => {
   TEAMS.forEach(t => out.protections[t] = [...S.picked[t]]);
   setPhase('done');
   openDlg('export', 'Draft results',
-    (missing.length ? `${missing.length} team(s) still have exposed players and no pick in the canonical roster: ${missing.join(', ')}. ` : '')
-    + `Canonical roster is ${S.canonical}'s${people.length>1?` - the other ${people.length-1} are included for the record but do not carry forward.`:'.'}`,
+    (missing.length ? `${missing.length} team(s) still have exposed players and no pick in the official roster: ${missing.join(', ')}. ` : '')
+    + `The official roster is ${S.canonical}'s.${people.length>1?` The other ${people.length-1} are saved for the record but don't carry forward.`:''}`,
     'RESULTS ' + YEAR + '\n' + JSON.stringify(out, null, 1));
   offerLink(out);
 };
@@ -1545,7 +1558,7 @@ document.getElementById('dok').onclick = () => {
     renderPeople();
     if (obj.kind === 'results'){
       setPhase('compare');
-      alert(`Loaded the draft results: ${Object.keys(S.drafts).length} roster(s), canonical is ${S.canonical || 'not set'}.`);
+      alert(`Loaded the draft results: ${Object.keys(S.drafts).length} roster(s). Official roster: ${S.canonical || 'not set'}.`);
       return;
     }
     setPhase(S.phase === 'setup' ? 'reveal' : S.phase);

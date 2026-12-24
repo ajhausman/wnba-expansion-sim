@@ -80,18 +80,34 @@ code{background:#eef1f5}.box b{color:var(--ink)}dialog::backdrop{background:rgba
 tr.unlikely{opacity:1}tr.unlikely td{color:#3d4450}tr.unlikely .sub{color:#4f5763}
 tr.unlikely .nm{color:#3d4450}
 }
+/* color pass */
+:root{--c-future:#ff8a3d;--c-check:#2ec4b6;--c-replay:#b794f6;--c-settle:#5aa9ff}
+.hero{background:linear-gradient(135deg,#ff6b35 0%,#e8366f 55%,#7b3ff2 100%);border-radius:16px;padding:30px 26px 24px;margin:0 0 10px;color:#fff}
+.hero h1{color:#fff}.hero .lede{color:#fff;font-weight:500;margin:0 0 10px}.hero .small{color:#fff;opacity:.95;margin:0}
+h2.s-future,h2.s-check,h2.s-replay,h2.s-settle{display:flex;align-items:center;gap:10px}
+h2.s-future:before,h2.s-check:before,h2.s-replay:before,h2.s-settle:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--c)}
+.s-future{--c:var(--c-future)}.s-check{--c:var(--c-check)}.s-replay{--c:var(--c-replay)}.s-settle{--c:var(--c-settle)}
+.grid.s-future a.card,.grid.s-check a.card,.grid.s-replay a.card,.grid.s-settle a.card{border-left:5px solid var(--c)}
+.grid a.card:hover{border-color:var(--c,var(--accent));box-shadow:0 0 0 1px var(--c,var(--accent))}
+.grid .card h3{color:var(--c,var(--ink))}
+ol.steps{padding-left:22px}ol.steps li::marker{color:var(--c-future);font-weight:800}
+@media (prefers-color-scheme: light){
+:root{--c-future:#c2410c;--c-check:#0f766e;--c-replay:#6d28d9;--c-settle:#1d4ed8}
+}
+h2{color:var(--c-future)}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115"><link rel="apple-touch-icon" href="icon-180.png">
 </head><body><div class="wrap">
 
-<p class="small"><a href="./">Back to the drafts</a></p>
+<p class="small"><a href="./" style="color:var(--accent)">Back to the drafts</a></p>
+<header class="hero">
 <h1>How the model works</h1>
-<p class="lede">Every board starts with the model's best guess at each team's roster and its five
-most important players. Here's how it gets there, and how well it has done on real drafts.</p>
+<p class="lede">Where the suggested protections come from, and how they held up on the real drafts.</p>
+</header>
 
-<div class="box"><b>The short version.</b> For every player, the model asks two things: how good is
-she, and how likely is she to still be on a roster in the draft year? Multiply those, adjust for
-age, and you get her <b>Value</b>. Each team's five highest-value players are the suggested
-protections. Everything is a projection. You can protect whoever you want.</div>
+<div class="box"><b>The short version.</b> Two questions for every player: how good is she, and
+will she still be in the league in the draft year? Multiply the answers, adjust for age, and that's
+her <b>Value</b>. Each team's top five by Value are the suggested protections. They're a starting
+point. Protect whoever you want.</div>
 
 <h2>1. Who's on each team</h2>
 <ul>
@@ -140,8 +156,8 @@ protection or can be drafted in the draft step.</li>
 <tr><td></td><td></td><td>36 or older</td><td class="n">0.40</td></tr>
 </table>
 <p>Value rewards young players who are sure to be around. A 24-year-old starter under contract can
-outrank a better 35-year-old whose deal runs out. That's on purpose: an expansion draft is about
-the next few years, not this one.</p>
+outrank a better 35-year-old whose deal runs out. New teams build for the next few years, not
+this one.</p>
 
 <h2>4. Free agency between drafts</h2>
 <ul>
@@ -161,15 +177,15 @@ expects the expansion team to take. It looks at the draft from the expansion tea
 <ul>
 <li>Rights the expansion team takes over count as controlled, so a restricted or reserved player
 is worth more to it than to the team that exposed her.</li>
-<li>A big salary makes a player less appealing, by up to a quarter for a max contract. This part is
-a judgment call. It couldn't be tested, because past salaries weren't collected.</li>
+<li>A big salary makes a player less appealing, by up to a quarter for a max contract. That number is
+a guess. There's no past salary data to test it on.</li>
 <li>"Computer drafts the rest" fills any team you skip with its likely pick.</li>
 </ul>
 
 <h2>6. Salaries</h2>
 <p>The <b>Pay % cap</b> column is her cap hit for the draft season as a share of that season's
 cap: $7.0 million in 2026, and Spotrac's projections of $8.25 million for 2027 and $9.75 million
-for 2028. Shares stay meaningful even though later caps aren't known. A * marks an estimate: past
+for 2028. Shares still compare fine even when the cap changes. A * marks an estimate: past
 her contract she keeps her last known share, draftees use the rookie scale, and anyone unknown gets
 the minimum. The draft step adds up the payroll you've taken. Nothing stops a roster from going over.</p>
 
@@ -190,6 +206,8 @@ total is compared with the average existing team. Tested on 2024 to 2026, it mis
 about 7 for guessing .500 for everyone. It had Portland 2026 at about 15 wins (they won 17) and Toronto at about 15
 (they won 11), but missed Golden State 2025 badly: about 13 against 23, because most of its players had never played
 in the league. That's why the board shows a range of plus or minus 5 wins.</p>
+<p>The <b>Play the season</b> button uses the same team ratings for every team after the draft, plays a 44-game schedule
+(home team gets a small edge), and repeats it 1,000 times for average wins and playoff odds.</p>
 
 <h2>7. How well it does</h2>
 <p>The model was run on the real 2024 (Golden State) and 2026 (Portland and Toronto) drafts, using
