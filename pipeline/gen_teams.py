@@ -84,8 +84,10 @@ a.play{color:var(--accent)}
 </style>
 </head><body><main class="wrap">
 <p class="small"><a href="./" style="color:var(--accent)">Home</a></p>
+<header class="hero">
 <h1>Team outlook</h1>
 <p class="lede">Who each team would likely protect, and lose, in the next three expansion drafts. These are the model's picks. Run the draft to make your own.</p>
+</header>
 <nav class="tchips" id="chips" aria-label="Teams"></nav>
 <div id="out"></div>
 <footer>Same data as the draft boards. Pay is the share of that year's cap. Free agents (deal over, no rights held) can't be a team's likely loss, since the new team only gets one of them. <a href="how-it-works.html">How it works</a></footer>

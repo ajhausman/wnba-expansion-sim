@@ -134,8 +134,10 @@ PLAYERS = HEAD + """<title>Player outlook - WNBA Expansion Draft Simulator</titl
 /*STYLE*/
 """ + CSS + """</head><body><main class="wrap">
 <p class="small"><a href="./" style="color:var(--accent)">Home</a> &middot; <a href="teams.html" style="color:var(--accent)">Team outlook</a></p>
+<header class="hero">
 <h1>Player outlook</h1>
 <p class="lede">Search a player to see whether the model protects her in each expansion draft, and which year she's most at risk.</p>
+</header>
 <label for="q" class="meta">Player name</label><br>
 <input type="search" id="q" list="names" autocomplete="off" placeholder="Start typing a name">
 <datalist id="names"></datalist>
@@ -194,8 +196,10 @@ DATAPAGE = HEAD + """<title>Numbers and downloads - WNBA Expansion Draft Simulat
 /*STYLE*/
 """ + CSS + """</head><body><main class="wrap">
 <p class="small"><a href="./" style="color:var(--accent)">Home</a></p>
+<header class="hero">
 <h1>Numbers and downloads</h1>
 <p class="lede">Every player on every board, with the model's call. Opens in Excel, Numbers or Google Sheets.</p>
+</header>
 <div id="dls"></div>
 <div id="facts"></div>
 <footer>Value = tier weight x age x chance she's on the roster. Pay is the share of that year's cap.

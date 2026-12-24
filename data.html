@@ -83,6 +83,21 @@ code{background:#eef1f5}.box b{color:var(--ink)}dialog::backdrop{background:rgba
 tr.unlikely{opacity:1}tr.unlikely td{color:#3d4450}tr.unlikely .sub{color:#4f5763}
 tr.unlikely .nm{color:#3d4450}
 }
+
+/* color pass */
+:root{--c-future:#ff8a3d;--c-check:#2ec4b6;--c-replay:#b794f6;--c-settle:#5aa9ff}
+.hero{background:linear-gradient(135deg,#ff6b35 0%,#e8366f 55%,#7b3ff2 100%);border-radius:16px;padding:30px 26px 24px;margin:0 0 10px;color:#fff}
+.hero h1{color:#fff}.hero .lede{color:#fff;font-weight:500;margin:0 0 10px}.hero .small{color:#fff;opacity:.95;margin:0}
+h2.s-future,h2.s-check,h2.s-replay,h2.s-settle{display:flex;align-items:center;gap:10px}
+h2.s-future:before,h2.s-check:before,h2.s-replay:before,h2.s-settle:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--c)}
+.s-future{--c:var(--c-future)}.s-check{--c:var(--c-check)}.s-replay{--c:var(--c-replay)}.s-settle{--c:var(--c-settle)}
+.grid.s-future a.card,.grid.s-check a.card,.grid.s-replay a.card,.grid.s-settle a.card{border-left:5px solid var(--c)}
+.grid a.card:hover{border-color:var(--c,var(--accent));box-shadow:0 0 0 1px var(--c,var(--accent))}
+.grid .card h3{color:var(--c,var(--ink))}
+ol.steps{padding-left:22px}ol.steps li::marker{color:var(--c-future);font-weight:800}
+@media (prefers-color-scheme: light){
+:root{--c-future:#c2410c;--c-check:#0f766e;--c-replay:#6d28d9;--c-settle:#1d4ed8}
+}
 </style>
 <style>
 table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -100,8 +115,10 @@ button.dl:hover{background:var(--accent);color:var(--bg)}
 </style>
 </head><body><main class="wrap">
 <p class="small"><a href="./" style="color:var(--accent)">Home</a></p>
+<header class="hero">
 <h1>Numbers and downloads</h1>
 <p class="lede">Every player on every board, with the model's call. Opens in Excel, Numbers or Google Sheets.</p>
+</header>
 <div id="dls"></div>
 <div id="facts"></div>
 <footer>Value = tier weight x age x chance she's on the roster. Pay is the share of that year's cap.
