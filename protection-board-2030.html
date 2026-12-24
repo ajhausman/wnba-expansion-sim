@@ -171,6 +171,20 @@ h2.withfriends{margin:22px 0 8px}
 #qdraft{border-left-color:#0f766e}#qdraft b{color:#0f766e}#pexp.qbtn{border-left-color:#6d28d9}#pexp.qbtn b{color:#6d28d9}
 .qteam{border-left-color:#1d4ed8}.qteam b{color:#1d4ed8}
 }
+.trades{margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-left:5px solid #e8366f;border-radius:12px;padding:12px 16px}
+.trades summary{cursor:pointer;font-size:15px}.trades summary b{color:#ff5d8f}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media (max-width:640px){.tgrid{grid-template-columns:1fr}}
+.tside select{width:100%;margin-bottom:6px}
+.tlist{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.tlist label{display:flex;gap:8px;align-items:baseline;padding:3px 0;font-size:14px}
+.tlist .sub{margin-left:auto;white-space:nowrap}
+.tbar{margin:12px 0 6px;font-size:14px}
+.tmade{margin:10px 0 0;padding-left:18px}.tmade li{margin:4px 0}
+@media (prefers-color-scheme: light){.trades{border-left-color:#be185d}.trades summary b{color:#be185d}}
+.qbtn i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--dim);margin-top:2px}
+#qfull{border-left-color:#8a93a3}#qfull b{color:var(--ink)}
+#modes h2{margin:4px 0 10px;font-size:22px}
 /* color pass */
 body:before{content:"";display:block;height:6px;background:linear-gradient(90deg,#ff6b35,#e8366f 50%,#7b3ff2)}
 h1{background:linear-gradient(90deg,#ff8a3d,#ff5d8f 55%,#b794f6);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -241,6 +255,18 @@ tr.mine td{background:rgba(78,161,255,.12)}
 
 <div id="errbox"></div>
 
+<div class="quick" id="modes">
+  <h2>Pick a game mode</h2>
+  <div class="qgrid">
+    <button class="qbtn" id="qdraft"><b>Draft only</b><span>Protections are already set. You build the new team.</span><i>About 3 minutes</i></button>
+    <div class="qbtn qteam"><b>One team</b><span>Pick your team, protect five, see who you lose.</span><i>About 2 minutes</i>
+      <span class="gmpick"><select id="gmteam" aria-label="Team to play"><option value="">Pick a team...</option></select>
+      <button id="pgm" class="go">Go</button></span></div>
+    <button class="qbtn" id="qprotect"><b>Protect only</b><span>You choose who every team keeps. The computer drafts.</span><i>About 10 minutes</i></button>
+    <button class="qbtn" id="pexp"><b>Surprise draft</b><span>Teams protect a little differently every time. You draft.</span><i>About 3 minutes</i></button>
+    <button class="qbtn" id="qfull"><b>Full draft</b><span>Protect and draft yourself, alone or with friends.</span><i>20 minutes or more</i></button>
+  </div>
+</div>
 <div class="steps">
   <div class="step" data-p="setup"><b>Step 1</b>Set up the room</div>
   <div class="step" data-p="protect"><b>Step 2</b>Protect in secret</div>
@@ -254,19 +280,11 @@ tr.mine td{background:rgba(78,161,255,.12)}
 
 <!-- ============ SETUP ============ -->
 <div id="p-setup">
-<div class="quick">
-  <h2>Quick play</h2>
-  <p class="meta">One person, no setup. Pick how much you want to do.</p>
-  <div class="qgrid">
-    <button class="qbtn" id="qprotect"><b>Protect only</b><span>You pick who every team keeps. The computer drafts.</span></button>
-    <button class="qbtn" id="qdraft"><b>Draft only</b><span>The model's protections are set. You draft.</span></button>
-    <button class="qbtn" id="pexp"><b>Be the new team</b><span>Teams protect a little differently each game. You draft.</span></button>
-    <div class="qbtn qteam"><b>Play one team</b><span>Protect one team. See who you lose.</span>
-      <span class="gmpick"><select id="gmteam" aria-label="Team to play"><option value="">Pick a team...</option></select>
-      <button id="pgm" class="go">Go</button></span></div>
-  </div>
-</div>
-<h2 class="withfriends">Or play with friends</h2>
+<details class="trades" id="tradebox">
+  <summary><b>Make trades first</b> <span class="meta">Move players between teams before anyone protects.</span></summary>
+  <div id="tradeui"></div>
+</details>
+<h2 class="withfriends" id="fullsetup">Full draft</h2>
 <div class="how"><b>Everyone protects in secret.</b> Add who's playing and split the 17 teams.
 Each person protects only their own teams.
 One phone? Pass it around. It only shows the current person's teams.
@@ -446,6 +464,30 @@ const CHAINED = [];
     DATA[t].forEach(p => p.suggest = false);
     DATA[t].filter(p => p.likely).slice(0, 5).forEach(p => p.suggest = true);
     NOTES[t] = `Your own ${CHAINED.map(y => BAKED[y].team + ' ' + y).join(' and ')} draft${CHAINED.length > 1 ? 's' : ''} from this browser changed this roster, so the usual note doesn't apply.`;
+  });
+})();
+/* ================= trades (made in step 1, applied before anything else) ================= */
+const TRADE_KEY = 'wnba-trades-' + YEAR;
+const tradesGet = () => { try { return JSON.parse(localStorage.getItem(TRADE_KEY) || '[]'); } catch(e){ return []; } };
+const tradesSet = l => { try { localStorage.setItem(TRADE_KEY, JSON.stringify(l)); } catch(e){} };
+const TRADED = [];
+(function applyTrades(){
+  const changed = new Set();
+  tradesGet().forEach(tr => {
+    const move = (from, to, name) => {
+      if (!DATA[from] || !DATA[to]) return false;
+      const i = DATA[from].findIndex(p => p.name === name); if (i < 0) return false;
+      const [row] = DATA[from].splice(i, 1); row.team = to; row.traded = true; DATA[to].push(row);
+      changed.add(from); changed.add(to); return true;
+    };
+    const ok = tr.give.map(n => move(tr.a, tr.b, n)).concat(tr.get.map(n => move(tr.b, tr.a, n)));
+    if (ok.some(Boolean)) TRADED.push(tr);
+  });
+  changed.forEach(t => {
+    DATA[t].sort((a, b) => (b.likely - a.likely) || (b.value - a.value));
+    DATA[t].forEach(p => p.suggest = false);
+    DATA[t].filter(p => p.likely).slice(0, 5).forEach(p => p.suggest = true);
+    NOTES[t] = 'A trade you made changed this roster, so the usual note doesn\'t apply.';
   });
 })();
 function chainBanner(){
@@ -1106,6 +1148,7 @@ function quickNote(){
     <button id="qagain">Let it draft again</button></div>`;
 }
 document.getElementById('qprotect').onclick = () => quickStart('protect');
+document.getElementById('qfull').onclick = () => { const h = document.getElementById('fullsetup'); h.scrollIntoView({behavior: 'smooth'}); document.getElementById('pname').focus({preventScroll: true}); };
 document.getElementById('qdraft').onclick = () => quickStart('draft');
 document.addEventListener('click', e => {
   if (e.target.id === 'qagain'){ S.gmSeed = Math.floor(Math.random() * 2147483647) || 1; S.pufas = {}; gmDraft(); saveState(); renderCompare(); }
@@ -1406,6 +1449,7 @@ function setPhase(p){
     if (el.dataset.p === p) el.classList.add('on');
   });
   document.getElementById('p-setup').classList.toggle('hide', p!=='setup');
+  document.getElementById('modes').classList.toggle('hide', p!=='setup');
   document.getElementById('p-protect').classList.toggle('hide', !(p==='protect'||p==='reveal'));
   document.getElementById('p-draft').classList.toggle('hide', p!=='draft');
   document.getElementById('p-compare').classList.toggle('hide', !(p==='compare'||p==='done'));
@@ -1728,6 +1772,58 @@ function restoreState(o){
   document.addEventListener(ev, () => setTimeout(saveState, 0), true));
 window.addEventListener('pagehide', saveState);
 if (CHAINED.length) document.getElementById('errbox').insertAdjacentHTML('afterbegin', chainBanner());
+/* ================= trade tool UI ================= */
+const tradeState = {a: '', b: '', give: new Set(), get: new Set()};
+function tradeSide(team, chosen, key){
+  const opts = TEAMS.filter(t => DATA[t].length).map(t => `<option${t === team ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  const list = team ? DATA[team].filter(p => p.likely).sort((x, y) => y.value - x.value).map(p =>
+    `<label><input type="checkbox" data-tside="${key}" value="${esc(p.name)}"${chosen.has(p.name) ? ' checked' : ''}> ${esc(p.name)}
+     <span class="sub">${esc(p.pos || '')}, ${p.age}, value ${p.value.toFixed(0)}</span></label>`).join('') : '<span class="meta">Pick a team.</span>';
+  return `<div class="tside"><select data-tteam="${key}" aria-label="Team ${key === 'give' ? 'one' : 'two'}"><option value="">Pick a team...</option>${opts}</select>
+    <div class="tlist" role="group" aria-label="${team ? esc(team) + ' players' : 'Players'}">${list}</div></div>`;
+}
+function renderTradeUI(){
+  const box = document.getElementById('tradeui'); if (!box) return;
+  const locked = rulesLocked(), st = tradeState;
+  const sum = (t, set) => [...set].reduce((a, n) => a + ((DATA[t] || []).find(p => p.name === n) || {value: 0}).value, 0);
+  const va = sum(st.a, st.give), vb = sum(st.b, st.get), gap = Math.abs(va - vb);
+  const verdict = !st.give.size && !st.get.size ? 'Pick players on either side.'
+    : gap < 8 ? `About even: ${va.toFixed(0)} in value each way.`
+    : `${esc(va > vb ? st.b : st.a)} wins this one by ${gap.toFixed(0)} in value (${va.toFixed(0)} vs ${vb.toFixed(0)}).`;
+  const made = TRADED.length ? `<h3 style="margin:14px 0 4px">Trades on this board</h3><ol class="tmade">${TRADED.map((tr, i) =>
+    `<li>${esc(tr.a)} sends ${tr.give.length ? tr.give.map(esc).join(', ') : 'nothing'} to ${esc(tr.b)} for ${tr.get.length ? tr.get.map(esc).join(', ') : 'nothing'}.
+     ${locked ? '' : `<button data-tundo="${i}">Undo</button>`}</li>`).join('')}</ol>` : '';
+  box.innerHTML = locked
+    ? `<p class="meta">Trades are set once protecting starts. Use Start over to change them.</p>${made}`
+    : `<div class="tgrid">${tradeSide(st.a, st.give, 'give')}${tradeSide(st.b, st.get, 'get')}</div>
+       <p class="tbar">${verdict}</p>
+       <p><button id="tmake" class="go"${st.a && st.b && st.a !== st.b && (st.give.size || st.get.size) ? '' : ' disabled'}>Make this trade</button>
+       <span class="meta">Players only. Trades stay on this board and save in this browser. The suggested protections update for both teams.</span></p>${made}`;
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.tteam){ const k = t.dataset.tteam; if (k === 'give'){ tradeState.a = t.value; tradeState.give.clear(); } else { tradeState.b = t.value; tradeState.get.clear(); } renderTradeUI(); }
+  else if (t.dataset && t.dataset.tside){ const set = tradeState[t.dataset.tside]; t.checked ? set.add(t.value) : set.delete(t.value); renderTradeUI(); }
+});
+document.addEventListener('click', e => {
+  if (e.target.id === 'tmake'){
+    const st = tradeState, l = tradesGet();
+    l.push({a: st.a, b: st.b, give: [...st.give], get: [...st.get]}); tradesSet(l);
+    sessionStorage.setItem('wnba-trade-open', '1'); location.reload();
+  }
+  if (e.target.dataset && e.target.dataset.tundo != null){
+    const l = tradesGet(), tr = TRADED[+e.target.dataset.tundo];
+    tradesSet(l.filter(x => JSON.stringify(x) !== JSON.stringify(tr)));
+    sessionStorage.setItem('wnba-trade-open', '1'); location.reload();
+  }
+  if (e.target.id === 'tradesoff'){ tradesSet([]); location.reload(); }
+});
+renderTradeUI();
+if (sessionStorage.getItem('wnba-trade-open')){ sessionStorage.removeItem('wnba-trade-open'); document.getElementById('tradebox').open = true; }
+if (TRADED.length) document.getElementById('errbox').insertAdjacentHTML('afterbegin',
+  `<div class="banner"><b>${TRADED.length} trade${TRADED.length === 1 ? '' : 's'} you made ${TRADED.length === 1 ? 'is' : 'are'} on this board.</b>
+   See them in step 1 under "Make trades first". <button id="tradesoff">Undo all trades</button></div>`);
+
 else if (chainGet().off && Object.keys(BAKED).some(y => chainGet()[y])) document.getElementById('errbox').insertAdjacentHTML('afterbegin',
   `<div class="banner">This browser has its own earlier draft saved, but the standard board is showing. <button id="chainon">Use my draft</button></div>`);
 renderPeople();

@@ -98,6 +98,11 @@ ol.steps{padding-left:22px}ol.steps li::marker{color:var(--c-future);font-weight
 @media (prefers-color-scheme: light){
 :root{--c-future:#c2410c;--c-check:#0f766e;--c-replay:#6d28d9;--c-settle:#1d4ed8}
 }
+.grid.modes{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.s-modes{--c:#ff5d8f}.grid.modes .m1{--c:var(--c-check)}.grid.modes .m2{--c:var(--c-settle)}.grid.modes .m3{--c:var(--c-future)}.grid.modes .m4{--c:var(--c-replay)}
+.grid.modes a.card{border-left:5px solid var(--c)}
+h2.s-modes{display:flex;align-items:center;gap:10px}h2.s-modes:before{content:"";width:6px;height:22px;border-radius:3px;background:#ff5d8f}
+@media (prefers-color-scheme: light){h2.s-modes:before{background:#be185d}}
 </style>
 <style>
 table{width:100%;border-collapse:collapse;font-size:14.5px}

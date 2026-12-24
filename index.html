@@ -106,6 +106,11 @@ ol.steps{padding-left:22px}ol.steps li::marker{color:var(--c-future);font-weight
 @media (prefers-color-scheme: light){
 :root{--c-future:#c2410c;--c-check:#0f766e;--c-replay:#6d28d9;--c-settle:#1d4ed8}
 }
+.grid.modes{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.s-modes{--c:#ff5d8f}.grid.modes .m1{--c:var(--c-check)}.grid.modes .m2{--c:var(--c-settle)}.grid.modes .m3{--c:var(--c-future)}.grid.modes .m4{--c:var(--c-replay)}
+.grid.modes a.card{border-left:5px solid var(--c)}
+h2.s-modes{display:flex;align-items:center;gap:10px}h2.s-modes:before{content:"";width:6px;height:22px;border-radius:3px;background:#ff5d8f}
+@media (prefers-color-scheme: light){h2.s-modes:before{background:#be185d}}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115"><link rel="apple-touch-icon" href="icon-180.png">
 </head><body><div class="wrap">
 
@@ -115,8 +120,25 @@ ol.steps{padding-left:22px}ol.steps li::marker{color:var(--c-future);font-weight
 <p class="small">No rules yet for 2028 to 2030, so we use 2026's: five protected per team, one round, one free agent.</p>
 </header>
 
+<h2 class="s-modes">Pick a game mode</h2>
+<p class="small">These start with Cleveland 2028. Every draft page has the same modes at the top.</p>
+<div class="grid modes s-modes">
+  <a class="card m1" href="protection-board-2028.html?quick=draft">
+    <div class="ct"><h3>Draft only</h3><span class="tag t-res">3 min</span></div>
+    <div class="cd">Protections are already set. You build the new team.</div></a>
+  <a class="card m2" href="protection-board-2028.html#modes">
+    <div class="ct"><h3>One team</h3><span class="tag t-res">2 min</span></div>
+    <div class="cd">Pick your team, protect five, see who you lose.</div></a>
+  <a class="card m3" href="protection-board-2028.html?quick=protect">
+    <div class="ct"><h3>Protect only</h3><span class="tag t-res">10 min</span></div>
+    <div class="cd">You choose who every team keeps. The computer drafts.</div></a>
+  <a class="card m4" href="protection-board-2028.html?quick=new">
+    <div class="ct"><h3>Surprise draft</h3><span class="tag t-res">3 min</span></div>
+    <div class="cd">Teams protect a little differently every time. You draft.</div></a>
+</div>
+
 <h2 class="s-future">Run a future draft</h2>
-<p class="small">Start with Cleveland. Finish a draft, hit "Carry this roster," and your picks roll into the next year. Short on time? Jump into <a href="protection-board-2028.html?quick=draft" style="color:var(--accent)">Draft only</a> or <a href="protection-board-2028.html?quick=protect" style="color:var(--accent)">Protect only</a> for 2028.</p>
+<p class="small">The full draft: you protect and you draft, alone or with friends. Start with Cleveland. Finish a draft, hit "Carry this roster," and your picks roll into the next year.</p>
 <div class="grid s-future">
   <a class="card" href="protection-board-2028.html">
     <div class="ct"><h3>Cleveland Sirens 2028</h3><span class="tag t-ready">Ready</span></div>

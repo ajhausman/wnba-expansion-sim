@@ -90,6 +90,10 @@ Tiers (STAR, STARTER, ROTATION, FRINGE) were reviewed against full 2026 season s
   picks 10 to 16 come from a single source.
 - **No overseas departures** and no EPIC extensions beyond deals already signed.
 
+## Game modes
+
+Each draft page opens with a mode picker: Draft only, One team, Protect only, Surprise draft and Full draft. Step 1 also has a trade tool (players only, saved in your browser). After a draft, Play the season runs one 44-game season and Play three years runs the new team's first three seasons.
+
 ## Files
 
 | File | What it is |
