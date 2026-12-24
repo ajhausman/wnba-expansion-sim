@@ -881,8 +881,9 @@ function previewSection(people){
       <td class="num"><b>${v.w}-${v.l}</b></td><td class="num">${v.lo} to ${v.hi} wins</td>
       <td>${v.five.map(p => `${esc(p.name)} <span class="sub">${esc(p.pos || '')}</span>`).join(', ')}</td></tr>`).join('')}
     </tbody></table>
-    <p>${rows.map(([who]) => `<button class="simseason" data-who="${esc(who)}">Play the season${rows.length > 1 ? ' with ' + esc(who) + "'s roster" : ''}</button>`).join(' ')}</p>
-    <div id="seasonbox" aria-live="polite"></div></div>`;
+    <p>${rows.map(([who]) => `<button class="simseason" data-who="${esc(who)}">Play the season${rows.length > 1 ? ' with ' + esc(who) + "'s roster" : ''}</button>`).join(' ')}
+    ${rows.map(([who]) => `<button class="sim3" data-who="${esc(who)}">Play three years${rows.length > 1 ? ' with ' + esc(who) + "'s roster" : ''}</button>`).join(' ')}</p>
+    <div id="seasonbox" aria-live="polite"></div><div id="threebox" aria-live="polite"></div></div>`;
 }
 
 /* ================= full first-season sim =================
@@ -953,6 +954,73 @@ document.addEventListener('click', e => {
   const box = document.getElementById('seasonbox'); if (!box) return;
   box.innerHTML = seasonTable(b.dataset.who);
   const nb = box.querySelector('.simseason'); if (nb) nb.focus();
+});
+
+/* ================= three-year mode =================
+   Same team rating as the season preview, run for three seasons.
+   - Age: each season after the first adds the projection step for her age (+0.6 to 24, +0.3 to 26, 0 to 29, -0.4 to 32, -0.8 after).
+   - Deals (an unknown end year counts as one more season): a deal that ends before a season makes her a free agent. She stays at the model's same-team rates:
+     58% with 4 or fewer years in the league (restricted), else 50% for Stars and Starters, 16% for everyone else.
+     A player who stays signs for two more years.
+   - Retirement: 15% a year at 34 and 35, 35% at 36 and 37, 60% at 38 or older.
+   - Rookie each year: a top-3 pick after 14 or fewer wins, a lottery pick after 19 or fewer, else a late pick.
+   - Holes in the top ten are filled with free agents at a typical bench level.
+   - The other teams stay as they are after the draft. */
+const THREE = {rookie: [10.5, 9, 7.5], fa: 7, keepRfa: 0.58, keepTop: 0.5, keepRest: 0.16};
+const ageStep = a => a <= 24 ? 0.6 : a <= 26 ? 0.3 : a <= 29 ? 0 : a <= 32 ? -0.4 : -0.8;
+const retireP = a => a >= 38 ? 0.6 : a >= 36 ? 0.35 : a >= 34 ? 0.15 : 0;
+const thruYear = p => { const m = String(p.thru || '').match(/\d{4}/); return m ? +m[0] : YEAR + 1; };   // unknown end: assume one more season
+function threeRun(roster, rnd, avg, log){
+  let team = Object.values(roster || {}).map(n => byName[n]).filter(Boolean)
+    .map(p => ({name: p.name, age: p.age, proj: p.proj ?? 6, tier: p.tier, thru: thruYear(p), svc: p.svc_draft ?? 0}));
+  const out = [];
+  for (let k = 0; k < 3; k++){
+    const season = YEAR + k, ev = [];
+    if (k > 0){
+      team.forEach(p => { p.age++; p.svc++; p.proj += ageStep(p.age); });
+      team = team.filter(p => { if (rnd() < retireP(p.age)){ ev.push(`${p.name} retired at ${p.age}.`); return false; } return true; });
+      team = team.filter(p => {
+        if (p.thru >= season) return true;
+        const keep = p.svc <= 4 ? THREE.keepRfa : (p.tier === 'STAR' || p.tier === 'STARTER') ? THREE.keepTop : THREE.keepRest;
+        if (rnd() < keep){ p.thru = season + 1; if (p.tier === 'STAR' || p.tier === 'STARTER') ev.push(`${p.name} re-signed.`); return true; }
+        if (p.tier !== 'FRINGE') ev.push(`${p.name} left in free agency.`); return false;
+      });
+    }
+    const list = team.map(p => ({proj: p.proj})), fill = Math.max(0, 10 - list.length);
+    for (let i = 0; i < fill; i++) list.push({proj: THREE.fa});
+    const pct = Math.max(0.05, Math.min(0.95, 0.5 + PREVIEW.slope * (teamStrength(list) - avg)));
+    let w = 0; for (let g = 0; g < PREVIEW.games; g++) if (rnd() < pct) w++;
+    const best = [...team].sort((a, b) => b.proj - a.proj)[0];
+    out.push({season, w, l: PREVIEW.games - w, ev, best: best ? best.name : '', fill});
+    const slot = w <= 14 ? 0 : w <= 19 ? 1 : 2, label = ['a top-3 pick', 'a lottery pick', 'a late pick'][slot];
+    team.push({name: `Rookie (${season + 1} draft)`, age: 22, proj: THREE.rookie[slot], tier: 'ROTATION', thru: season + 4, svc: 0});
+    if (log && k < 2) ev.push(`After the season: drafted a rookie with ${label}.`);
+  }
+  return out;
+}
+function threeTable(who){
+  const roster = S.drafts[who]; if (!roster) return '';
+  S.threeSeed = (S.threeSeed || 11) + 1;
+  const rnd = seasonRng(S.threeSeed);
+  const others = seasonTeams(roster).filter(t => !t.exp), avg = others.reduce((a, t) => a + t.s, 0) / others.length;
+  const shown = threeRun(roster, rnd, avg, true), N = 1000, wins = [[], [], []];
+  for (let i = 0; i < N; i++) threeRun(roster, rnd, avg, false).forEach((r, k) => wins[k].push(r.w));
+  const stat = k => { const a = wins[k].sort((x, y) => x - y); return {avg: a.reduce((s, x) => s + x, 0) / N, lo: a[Math.floor(N * 0.1)], hi: a[Math.floor(N * 0.9)]}; };
+  const total = shown.reduce((a, r) => a + r.w, 0);
+  return `<h3 style="margin:14px 0 6px">Three years with ${esc(who)}'s roster</h3>
+    <p class="meta">One run, then 1,000 runs for the average. Players age, deals end, some re-sign, older players retire, and the team adds a rookie each year. The other teams stay as they are after the draft.</p>
+    <table tabindex="0" aria-label="Three seasons"><thead><tr><th>Season</th><th>This run</th><th>Average wins</th><th>Most runs</th><th>What happened</th></tr></thead>
+    <tbody>${shown.map((r, k) => { const s = stat(k); return `<tr><td class="num">${r.season}</td><td class="num"><b>${r.w}-${r.l}</b></td>
+      <td class="num">${s.avg.toFixed(1)}</td><td class="num">${s.lo} to ${s.hi} wins</td>
+      <td>${r.ev.length ? r.ev.map(esc).join(' ') : (k ? 'No big moves.' : 'First season.')}${r.fill ? ` <span class="sub">Signed ${r.fill} free agent${r.fill === 1 ? '' : 's'} to fill out the rotation.</span>` : ''}</td></tr>`; }).join('')}</tbody></table>
+    <p class="meta">This run: ${total}-${3 * PREVIEW.games - total} over three seasons.</p>
+    <p><button class="sim3" data-who="${esc(who)}">Play another three years</button></p>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.sim3'); if (!b) return;
+  const box = document.getElementById('threebox'); if (!box) return;
+  box.innerHTML = threeTable(b.dataset.who);
+  const nb = box.querySelector('.sim3'); if (nb) nb.focus();
 });
 
 /* ================= GM mode: play one team =================
