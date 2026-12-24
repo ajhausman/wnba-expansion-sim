@@ -1,0 +1,5 @@
+1. Protections: each of the 13 existing teams protected a maximum of five players; Portland and Toronto could pick only from unprotected lists (Chicago's list was excluded due to trades). Source: https://www.wnba.com/news/wnba-expansion-draft-2026-results
+2. Rounds: two rounds; Portland and Toronto each made 11 selections; Toronto passed at pick 12 and Portland at pick 22 (24 slots, 22 players).
+3. Alternation: Portland had the first pick of round one and Toronto the first pick of round two, with picks alternating within each round (Portland odd picks in round one, Toronto even).
+4. Free agents: asterisked unrestricted free agents (Bridget Carleton, Marina Mabrey) could be designated "Core"; each team could select one "Potential Unrestricted Free Agent." Source: wnba.com link above; https://en.wikipedia.org/wiki/2026_WNBA_expansion_draft (same pick list)
+5. Source check: wnba.com and Wikipedia agree on all 22 picks; both list Alexa Held from Phoenix, not Indiana. Nyara Sabally at pick 4 from New York confirmed.
