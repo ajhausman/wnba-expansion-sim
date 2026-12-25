@@ -1,0 +1,674 @@
+{
+ "2024": {
+  "season": 2025,
+  "rows": [
+   {
+    "team": "Atlanta",
+    "real": [
+     {
+      "name": "Iliana Rupert",
+      "games": 21,
+      "minutes": 485,
+      "prod": 128.0,
+      "per36": 9.5
+     }
+    ],
+    "model": [
+     {
+      "name": "Nyadiew Puoch",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Chicago",
+    "real": [
+     {
+      "name": "Maria Conde",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "model": [
+     {
+      "name": "Dana Evans",
+      "games": 44,
+      "minutes": 780,
+      "prod": 168.8,
+      "per36": 7.8
+     }
+    ],
+    "edge": "model"
+   },
+   {
+    "team": "Connecticut",
+    "real": [
+     {
+      "name": "Veronica Burton",
+      "games": 44,
+      "minutes": 1291,
+      "prod": 456.2,
+      "per36": 12.7
+     }
+    ],
+    "model": [
+     {
+      "name": "Leila Lacan",
+      "games": 25,
+      "minutes": 665,
+      "prod": 184.4,
+      "per36": 10.0
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Dallas",
+    "real": [
+     {
+      "name": "Carla Leite",
+      "games": 37,
+      "minutes": 636,
+      "prod": 144.9,
+      "per36": 8.2
+     }
+    ],
+    "model": [
+     {
+      "name": "Carla Leite",
+      "games": 37,
+      "minutes": 636,
+      "prod": 144.9,
+      "per36": 8.2
+     }
+    ],
+    "edge": "tie"
+   },
+   {
+    "team": "Indiana",
+    "real": [
+     {
+      "name": "Temi Fagbenle",
+      "games": 39,
+      "minutes": 925,
+      "prod": 216.1,
+      "per36": 8.4
+     }
+    ],
+    "model": [
+     {
+      "name": "Kristy Wallace",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Las Vegas",
+    "real": [
+     {
+      "name": "Kate Martin",
+      "games": 42,
+      "minutes": 686,
+      "prod": 134.5,
+      "per36": 7.1
+     }
+    ],
+    "model": [
+     {
+      "name": "Elizabeth Kitley",
+      "games": 12,
+      "minutes": 99,
+      "prod": 12.6,
+      "per36": 4.6
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Los Angeles",
+    "real": [
+     {
+      "name": "Stephanie Talbot",
+      "games": 38,
+      "minutes": 536,
+      "prod": 99.2,
+      "per36": 6.7
+     }
+    ],
+    "model": [
+     {
+      "name": "Li Yueru",
+      "games": 31,
+      "minutes": 518,
+      "prod": 127.8,
+      "per36": 8.9
+     }
+    ],
+    "edge": "model"
+   },
+   {
+    "team": "Minnesota",
+    "real": [
+     {
+      "name": "Cecilia Zandalasini",
+      "games": 19,
+      "minutes": 450,
+      "prod": 118.8,
+      "per36": 9.5
+     }
+    ],
+    "model": [
+     {
+      "name": "Dorka Juhasz",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "New York",
+    "real": [
+     {
+      "name": "Kayla Thornton",
+      "games": 23,
+      "minutes": 687,
+      "prod": 196.6,
+      "per36": 10.3
+     }
+    ],
+    "model": [
+     {
+      "name": "Raquel Carrera",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Phoenix",
+    "real": [
+     {
+      "name": "Monique Billings",
+      "games": 26,
+      "minutes": 474,
+      "prod": 130.6,
+      "per36": 9.9
+     }
+    ],
+    "model": [
+     {
+      "name": "Mikiah Herbert Harrigan",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Washington",
+    "real": [
+     {
+      "name": "Julie Vanloo",
+      "games": 35,
+      "minutes": 445,
+      "prod": 52.7,
+      "per36": 4.3
+     }
+    ],
+    "model": [
+     {
+      "name": "Jade Melbourne",
+      "games": 43,
+      "minutes": 1005,
+      "prod": 161.9,
+      "per36": 5.8
+     }
+    ],
+    "edge": "model"
+   }
+  ],
+  "real_total": 1678,
+  "model_total": 800,
+  "real_played": 10,
+  "model_played": 6,
+  "picks": 11,
+  "same": 1,
+  "real_wins": 7,
+  "model_wins": 3
+ },
+ "2026": {
+  "season": 2026,
+  "rows": [
+   {
+    "team": "Atlanta",
+    "real": [
+     {
+      "name": "Maya Caldwell",
+      "games": 44,
+      "minutes": 628,
+      "prod": 129.4,
+      "per36": 7.4
+     },
+     {
+      "name": "Nyadiew Puoch",
+      "games": 42,
+      "minutes": 775,
+      "prod": 111.1,
+      "per36": 5.2
+     }
+    ],
+    "model": [
+     {
+      "name": "Isobel Borlase",
+      "games": 44,
+      "minutes": 573,
+      "prod": 122.2,
+      "per36": 7.7
+     },
+     {
+      "name": "Nyadiew Puoch",
+      "games": 42,
+      "minutes": 775,
+      "prod": 111.1,
+      "per36": 5.2
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Connecticut",
+    "real": [
+     {
+      "name": "Marina Mabrey",
+      "games": 33,
+      "minutes": 964,
+      "prod": 383.5,
+      "per36": 14.3
+     },
+     {
+      "name": "Nikolina Milic",
+      "games": 7,
+      "minutes": 63,
+      "prod": 10.1,
+      "per36": 5.8
+     }
+    ],
+    "model": [
+     {
+      "name": "Saniya Rivers",
+      "games": 38,
+      "minutes": 857,
+      "prod": 172.1,
+      "per36": 7.2
+     },
+     {
+      "name": "Nikolina Milic",
+      "games": 7,
+      "minutes": 63,
+      "prod": 10.1,
+      "per36": 5.8
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Dallas",
+    "real": [
+     {
+      "name": "Luisa Geiselsoder",
+      "games": 21,
+      "minutes": 348,
+      "prod": 52.1,
+      "per36": 5.4
+     },
+     {
+      "name": "Haley Jones",
+      "games": 10,
+      "minutes": 80,
+      "prod": 16.3,
+      "per36": 7.3
+     }
+    ],
+    "model": [
+     {
+      "name": "Luisa Geiselsoder",
+      "games": 21,
+      "minutes": 348,
+      "prod": 52.1,
+      "per36": 5.4
+     },
+     {
+      "name": "Haley Jones",
+      "games": 10,
+      "minutes": 80,
+      "prod": 16.3,
+      "per36": 7.3
+     }
+    ],
+    "edge": "tie"
+   },
+   {
+    "team": "Golden State",
+    "real": [
+     {
+      "name": "Carla Leite",
+      "games": 39,
+      "minutes": 1018,
+      "prod": 406.9,
+      "per36": 14.4
+     },
+     {
+      "name": "Maria Conde",
+      "games": 35,
+      "minutes": 925,
+      "prod": 188.1,
+      "per36": 7.3
+     }
+    ],
+    "model": [
+     {
+      "name": "Laeticia Amihere",
+      "games": 39,
+      "minutes": 455,
+      "prod": 124.0,
+      "per36": 9.8
+     },
+     {
+      "name": "Juste Jocyte",
+      "games": 16,
+      "minutes": 128,
+      "prod": 24.0,
+      "per36": 6.8
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Indiana",
+    "real": [
+     {
+      "name": "Chloe Bibby",
+      "games": 9,
+      "minutes": 106,
+      "prod": 19.1,
+      "per36": 6.5
+     },
+     {
+      "name": "Kristy Wallace",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "model": [
+     {
+      "name": "Chloe Bibby",
+      "games": 9,
+      "minutes": 106,
+      "prod": 19.1,
+      "per36": 6.5
+     },
+     {
+      "name": "Kristy Wallace",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "edge": "tie"
+   },
+   {
+    "team": "Las Vegas",
+    "real": [
+     {
+      "name": "Aaliyah Nye",
+      "games": 18,
+      "minutes": 56,
+      "prod": 10.2,
+      "per36": 6.6
+     }
+    ],
+    "model": [
+     {
+      "name": "Aaliyah Nye",
+      "games": 18,
+      "minutes": 56,
+      "prod": 10.2,
+      "per36": 6.6
+     }
+    ],
+    "edge": "tie"
+   },
+   {
+    "team": "Los Angeles",
+    "real": [
+     {
+      "name": "Julie Allemand",
+      "games": 33,
+      "minutes": 936,
+      "prod": 238.4,
+      "per36": 9.2
+     },
+     {
+      "name": "Sarah Ashlee Barker",
+      "games": 26,
+      "minutes": 643,
+      "prod": 178.1,
+      "per36": 10.0
+     }
+    ],
+    "model": [
+     {
+      "name": "Rae Burrell",
+      "games": 43,
+      "minutes": 1242,
+      "prod": 373.6,
+      "per36": 10.8
+     },
+     {
+      "name": "Julie Allemand",
+      "games": 33,
+      "minutes": 936,
+      "prod": 238.4,
+      "per36": 9.2
+     }
+    ],
+    "edge": "model"
+   },
+   {
+    "team": "Minnesota",
+    "real": [
+     {
+      "name": "Bridget Carleton",
+      "games": 40,
+      "minutes": 1235,
+      "prod": 399.0,
+      "per36": 11.6
+     },
+     {
+      "name": "Maria Kliundikova",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "model": [
+     {
+      "name": "Maria Kliundikova",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     },
+     {
+      "name": "Aubrey Griffin",
+      "games": 2,
+      "minutes": 7,
+      "prod": 1.2,
+      "per36": 5.9
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "New York",
+    "real": [
+     {
+      "name": "Nyara Sabally",
+      "games": 24,
+      "minutes": 574,
+      "prod": 199.0,
+      "per36": 12.5
+     },
+     {
+      "name": "Adja Kane",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "model": [
+     {
+      "name": "Raquel Carrera",
+      "games": 25,
+      "minutes": 161,
+      "prod": 30.8,
+      "per36": 6.9
+     },
+     {
+      "name": "Marine Fauthoux",
+      "games": 20,
+      "minutes": 259,
+      "prod": 54.7,
+      "per36": 7.6
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Phoenix",
+    "real": [
+     {
+      "name": "Lexi Held",
+      "games": 42,
+      "minutes": 646,
+      "prod": 132.3,
+      "per36": 7.4
+     },
+     {
+      "name": "Kitija Laksa",
+      "games": 4,
+      "minutes": 39,
+      "prod": 5.2,
+      "per36": 4.8
+     }
+    ],
+    "model": [
+     {
+      "name": "Kathryn Westbeld",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     },
+     {
+      "name": "Julia Ayrault",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "edge": "real"
+   },
+   {
+    "team": "Seattle",
+    "real": [
+     {
+      "name": "Nika Muhl",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "model": [
+     {
+      "name": "Jordan Horston",
+      "games": 37,
+      "minutes": 650,
+      "prod": 121.5,
+      "per36": 6.7
+     }
+    ],
+    "edge": "model"
+   },
+   {
+    "team": "Washington",
+    "real": [
+     {
+      "name": "Emily Engstler",
+      "games": 44,
+      "minutes": 1085,
+      "prod": 344.8,
+      "per36": 11.4
+     },
+     {
+      "name": "Sug Sutton",
+      "games": 25,
+      "minutes": 260,
+      "prod": 55.3,
+      "per36": 7.7
+     }
+    ],
+    "model": [
+     {
+      "name": "Sug Sutton",
+      "games": 25,
+      "minutes": 260,
+      "prod": 55.3,
+      "per36": 7.7
+     },
+     {
+      "name": "Txell Alarcon",
+      "games": 0,
+      "minutes": 0,
+      "prod": 0.0,
+      "per36": null
+     }
+    ],
+    "edge": "real"
+   }
+  ],
+  "real_total": 2879,
+  "model_total": 1537,
+  "real_played": 18,
+  "model_played": 17,
+  "picks": 22,
+  "same": 10,
+  "real_wins": 7,
+  "model_wins": 2
+ }
+}

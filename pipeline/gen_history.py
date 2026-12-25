@@ -37,9 +37,25 @@ def main():
 <p class="meta">{esc(prot)} {esc(d["note"])}</p><p>{recs}</p>
 <div class="scroll" tabindex="0" role="region" aria-label="{d["year"]} picks"><table><thead><tr>{head}<th scope="col">Player</th><th scope="col">From</th></tr></thead><tbody>{body}</tbody></table></div>
 {replay}<p class="meta">Sources: {src}</p></section>''')
+    hind = ""
+    hp = HERE / "data/history/hindsight.json"
+    if hp.exists():
+        H = json.load(open(hp, encoding="utf-8")); parts = []
+        def who(l): return "<br>".join(f'{esc(x["name"])} <span class="meta">{x["minutes"]} min, {x["prod"]:.0f}</span>' if x["minutes"] else f'{esc(x["name"])} <span class="meta">did not play</span>' for x in l)
+        for y, h in H.items():
+            body = "".join(f'<tr><td>{esc(r["team"])}</td><td>{who(r["real"])}</td><td>{who(r["model"])}</td>'
+                           f'<td>{"Real pick" if r["edge"] == "real" else "Model" if r["edge"] == "model" else "Same"}</td></tr>' for r in h["rows"])
+            parts.append(f'''<h3>{y} draft, judged on the {h["season"]} season</h3>
+<p>The real picks put up <b>{h["real_total"]}</b> in total production. The model's picks would have put up <b>{h["model_total"]}</b>.
+The real pick did better at {h["real_wins"]} teams, the model at {h["model_wins"]}, and they took the same player {h["same"]} of {h["picks"]} times.
+{h["real_played"]} of the {h["picks"]} real picks played in the WNBA that season, against {h["model_played"]} of the model's.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="{y} hindsight"><table><thead><tr><th scope="col">Lost by</th><th scope="col">Real pick</th><th scope="col">Model's pick</th><th scope="col">Better</th></tr></thead><tbody>{body}</tbody></table></div>''')
+        hind = ('<h2 id="hindsight">Hindsight: real picks vs the model</h2><p class="small">Who each new team really took, against who the model would have taken from the same team, '
+                'by how they played the next season. Production is Game Score per 36 minutes times minutes played, divided by 36: a box-score total that rewards playing a lot and playing well. '
+                'One catch: the real picks played for a new team that needed bodies, so they likely got more minutes than they would have elsewhere.</p>' + "".join(parts))
     idx = (ROOT / "index.html").read_text(encoding="utf-8")
     style = re.search(r"<style>.*?</style>", idx, re.S).group(0)
-    page = TEMPLATE.replace("/*STYLE*/", style).replace("/*ROWS*/", "".join(rows)).replace("/*FACTS*/", "".join(f"<li>{esc(f)}</li>" for f in facts)).replace("/*CARDS*/", "\n".join(cards))
+    page = TEMPLATE.replace("/*STYLE*/", style).replace("/*ROWS*/", "".join(rows)).replace("/*FACTS*/", "".join(f"<li>{esc(f)}</li>" for f in facts)).replace("/*CARDS*/", "\n".join(cards)).replace("/*HIND*/", hind)
     assert "\u2014" not in page
     (ROOT / "history.html").write_text(page, encoding="utf-8")
     print("history.html:", len(D), "drafts,", sum(len(d["picks"]) for d in D), "picks")
@@ -72,6 +88,7 @@ main a{color:var(--accent)}
 <h2>First seasons</h2>
 <div class="scroll" tabindex="0" role="region" aria-label="First seasons"><table><thead><tr><th scope="col">Draft</th><th scope="col">New team</th><th scope="col">Players taken</th><th scope="col">Year-one record</th><th scope="col">Playoffs</th></tr></thead>
 <tbody>/*ROWS*/</tbody></table></div>
+/*HIND*/
 <h2>Every draft</h2>
 /*CARDS*/
 <footer>Picks come from Wikipedia's WNBA expansion draft page, and for 2024 and 2026 from the teams' and league's own announcements. Records come from each season's standings. Players a team got outside the draft (allocations) aren't listed. <a href="how-it-works.html">How the model works</a></footer>
