@@ -191,6 +191,9 @@ h2.withfriends{margin:22px 0 8px}
 .grade>b{font-size:40px;line-height:1;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#fff;flex:none}
 .gA>b{background:#0f7a4f}.gB>b{background:#1d5fd1}.gC>b{background:#8a6100}.gD>b{background:#b4471c}.gF>b{background:#b02040}
 .grade .gt{font-weight:700}
+.chbox{background:var(--card);border:1px solid var(--line);border-left:5px solid #ff5d8f;border-radius:12px;padding:14px 18px;margin:0 0 16px}
+.chres h3{margin:0 0 6px;font-size:20px}
+@media (prefers-color-scheme: light){.chbox{border-left-color:#be185d}}
 /* color pass */
 body:before{content:"";display:block;height:6px;background:linear-gradient(90deg,#ff6b35,#e8366f 50%,#7b3ff2)}
 h1{background:linear-gradient(90deg,#ff8a3d,#ff5d8f 55%,#b794f6);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1208,14 +1211,14 @@ function gmReport(){
 }
 document.getElementById('gmteam').innerHTML += TEAMS.filter(t => DATA[t].length).map(t => `<option>${esc(t)}</option>`).join('');
 function expStart(){
-  S.quick = null; S.gm = '*'; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.challenge = null; S.quick = null; S.gm = '*'; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = 'Computer'; S.picked[x] = new Set(); });
   S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   gmProtect(); setPhase('reveal');
 }
 document.getElementById('pexp').onclick = expStart;
 function gmStart(t){
-  S.quick = null; S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.challenge = null; S.quick = null; S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = x === t ? 'Me' : 'Computer'; S.picked[x] = new Set(); });
   S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   gmProtect(); setPhase('protect');
@@ -1230,7 +1233,7 @@ document.addEventListener('click', e => { if (e.target.id === 'gmagain') gmStart
    Protect only: you protect every team, then the computer drafts (same drafter as GM mode) and you land on compare.
    Draft only: the model's protections are filled in and you start at the draft step. */
 function quickStart(mode){
-  S.gm = null; S.quick = mode; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.challenge = null; S.gm = null; S.quick = mode; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   TEAMS.forEach(t => { S.assign[t] = 'Me'; S.picked[t] = mode === 'draft' ? new Set(DATA[t].filter(isSug).map(p => p.name)) : new Set(); });
   renderPeople();
@@ -1421,7 +1424,7 @@ function renderCompare(){
 
   const stats = people.map(who => ({who, ...rosterStats(S.drafts[who])}));
 
-  cv.innerHTML = quickNote() + gradeBox() + chainCarryBox() + dealsSummary() + previewSection(people) + `
+  cv.innerHTML = challengeBox() + quickNote() + gradeBox() + chainCarryBox() + dealsSummary() + previewSection(people) + `
     <div class="lgwrap" style="margin-bottom:16px">
       <h2 style="margin-top:10px">Roster summaries</h2>
       <table tabindex="0" aria-label="Rosters compared"><thead><tr><th>Drafter</th><th>Players</th><th>Total value</th><th>Avg age</th><th>Pay % cap</th>
@@ -1879,7 +1882,7 @@ const hasWork = o => o.S.people.length || TEAMS.some(t => (o.S.picked[t]||[]).le
 function restoreState(o){
   let dropped = 0;
   PROT = [4,5,6].includes(o.prot) ? o.prot : 5; PUFA_ON = o.pufa !== false;
-  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals','gm','gmSeed','quick'];
+  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals','gm','gmSeed','quick','challenge','chName'];
   keep.forEach(k => { if (k in o.S) S[k] = o.S[k]; });
   TEAMS.forEach(t => {
     const ok = new Set(DATA[t].map(p => p.name));
@@ -1964,6 +1967,97 @@ document.addEventListener('click', e => {
 });
 renderTradeUI();
 if (sessionStorage.getItem('wnba-trade-open')){ sessionStorage.removeItem('wnba-trade-open'); document.getElementById('tradebox').open = true; }
+/* ================= challenge a friend =================
+   Link: ?challenge=<code>. The code holds the rules, every team's protections and your roster as positions in each
+   team's list, so it only works on the standard board (no trades or carried-over drafts).
+   Series: best of seven, the challenger has home court in games 1, 2, 5 and 7. Each game: .5 + slope x (strength gap)
+   + .03 for the home team, kept between 5% and 95%. Seeded by the code, so both of you see the same series. */
+const chEnc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const chDec = c => { try { return JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g, '+').replace(/_/g, '/'))))); } catch(e){ return null; } };
+const chOk = () => !TRADED.length && !CHAINED.length;
+function chRosterIdx(roster){ return TEAMS.map(t => roster[t] ? DATA[t].findIndex(p => p.name === roster[t]) : -1); }
+function chRoster(idx){ const r = {}; TEAMS.forEach((t, i) => { const k = idx[i]; if (k >= 0 && DATA[t][k]) r[t] = DATA[t][k].name; }); return r; }
+function chUrl(extra){ return location.origin + location.pathname + '?challenge=' + extra; }
+function chMake(name){
+  const roster = S.drafts.Me || S.drafts[S.people[0]] || {};
+  const o = {v: 1, y: YEAR, n: name || 'A friend', p: PROT, u: PUFA_ON ? 1 : 0, s: Math.floor(Math.random() * 1e9),
+             pr: TEAMS.map(t => [...S.picked[t]].map(n => DATA[t].findIndex(p => p.name === n)).filter(i => i >= 0)), d: chRosterIdx(roster)};
+  return chUrl(chEnc(o));
+}
+function chSeries(a, b, seed){
+  const sa = teamStrength(Object.values(a).map(n => byName[n]).filter(Boolean)), sb = teamStrength(Object.values(b).map(n => byName[n]).filter(Boolean));
+  const rnd = seasonRng(seed), home = [1, 1, 0, 0, 1, 0, 1], games = []; let wa = 0, wb = 0;
+  for (let g = 0; g < 7 && wa < 4 && wb < 4; g++){
+    const p = Math.max(0.05, Math.min(0.95, 0.5 + PREVIEW.slope * (sa - sb) + (home[g] ? 0.03 : -0.03)));
+    const aWins = rnd() < p; aWins ? wa++ : wb++; games.push(aWins);
+  }
+  const pOne = Math.max(0.05, Math.min(0.95, 0.5 + PREVIEW.slope * (sa - sb)));
+  return {wa, wb, games, pOne};
+}
+function chSeriesHtml(nameA, a, nameB, b, seed){
+  const r = chSeries(a, b, seed), win = r.wa > r.wb ? nameA : nameB, ga = draftGrade(a), gb = draftGrade(b);
+  return `<div class="chres"><h3>${esc(win)} ${win === 'You' ? 'win' : 'wins'} the series ${Math.max(r.wa, r.wb)}-${Math.min(r.wa, r.wb)}</h3>
+    <p class="meta">${r.games.map((x, i) => `Game ${i + 1}: ${esc(x ? nameA : nameB)}`).join(' &middot; ')}</p>
+    <p class="meta">Before tip-off, ${esc(nameA)} had a ${Math.round(r.pOne * 100)}% chance to win any one game on a neutral floor.</p>
+    <table tabindex="0" aria-label="Challenge rosters"><thead><tr><th>Drafter</th><th>Grade</th><th>Year-one wins</th></tr></thead><tbody>
+    <tr><td>${esc(nameA)}</td><td><b>${ga ? ga.letter : '-'}</b></td><td class="num">${ga ? ga.wins : '-'}</td></tr>
+    <tr><td>${esc(nameB)}</td><td><b>${gb ? gb.letter : '-'}</b></td><td class="num">${gb ? gb.wins : '-'}</td></tr></tbody></table></div>`;
+}
+function challengeBox(){
+  const c = S.challenge;
+  if (c && c.r){                               // result view: both rosters are in the link
+    return `<div class="chbox">${chSeriesHtml(c.n, chRoster(c.d), c.rn || 'Your friend', chRoster(c.r), c.s)}</div>`;
+  }
+  if (c){                                      // the friend has drafted: play the series and offer the result link
+    const mine = S.drafts.Me || {}; if (!Object.keys(mine).length) return '';
+    return `<div class="chbox"><h2 style="margin-top:0">Your challenge from ${esc(c.n)}</h2>
+      ${chSeriesHtml(c.n, chRoster(c.d), 'You', mine, c.s)}
+      <p><label>Your name <input id="chname2" value="${esc(S.chName || '')}" placeholder="Name" style="max-width:160px"></label>
+      <button id="chback" class="go">Send the result back</button> <span class="meta" id="chmsg" aria-live="polite"></span></p></div>`;
+  }
+  const mode = gradeModeName(), people = Object.keys(S.drafts).filter(w => Object.keys(S.drafts[w] || {}).length);
+  if (!mode || mode === 'Protect your team' || people.length !== 1) return '';
+  if (!chOk()) return `<div class="chbox"><p class="meta">Challenge a friend works on the standard board. Undo your trades or carried-over drafts to use it.</p></div>`;
+  return `<div class="chbox"><h2 style="margin-top:0">Challenge a friend</h2>
+    <p class="meta">Send a link. Your friend drafts from the same pool without seeing your picks, then your rosters play a best-of-seven series.</p>
+    <p><label>Your name <input id="chname" value="${esc(S.chName || '')}" placeholder="Name" style="max-width:160px"></label>
+    <button id="chmake" class="go">Make the link</button> <span class="meta" id="chmsg" aria-live="polite"></span></p></div>`;
+}
+async function chShare(url, msgText){
+  const msg = document.getElementById('chmsg');
+  try { if (navigator.share){ await navigator.share({title: 'WNBA expansion draft challenge', text: msgText, url}); if (msg) msg.textContent = 'Sent.'; return; } } catch(e){ if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); if (msg) msg.textContent = 'Link copied. Paste it to your friend.'; }
+  catch(e){ if (msg) msg.innerHTML = `Copy this link: <input readonly value="${esc(url)}" style="width:100%" aria-label="Challenge link">`; }
+}
+document.addEventListener('click', e => {
+  if (e.target.id === 'chmake'){
+    const n = (document.getElementById('chname').value || '').trim().slice(0, 24); S.chName = n; saveState();
+    chShare(chMake(n), `${n || 'I'} drafted a ${EXPANSION} roster. Can you beat it?`);
+  }
+  if (e.target.id === 'chback'){
+    const n = (document.getElementById('chname2').value || '').trim().slice(0, 24) || 'Your friend'; S.chName = n; saveState();
+    const o = Object.assign({}, S.challenge, {r: chRosterIdx(S.drafts.Me || {}), rn: n});
+    chShare(chUrl(chEnc(o)), `I took your ${EXPANSION} challenge. See who won.`);
+  }
+});
+setTimeout(() => {
+  const code = new URLSearchParams(location.search).get('challenge'); if (!code) return;
+  history.replaceState(null, '', location.pathname);
+  const c = chDec(code);
+  if (!c || c.y !== YEAR || !Array.isArray(c.pr) || c.pr.length !== TEAMS.length || !chOk()){
+    document.getElementById('errbox').insertAdjacentHTML('afterbegin', '<div class="banner"><b>That challenge link didn\'t work on this board.</b> It may be from an older version of the site, or this browser has trades or carried-over drafts turned on.</div>');
+    return;
+  }
+  PROT = [4, 5, 6].includes(c.p) ? c.p : 5; PUFA_ON = !!c.u;
+  S.gm = null; S.quick = 'draft'; S.challenge = c; S.people = c.r ? [c.n, c.rn || 'Your friend'] : ['Me'];
+  S.assign = {}; S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = S.people[0]; S.drafter = 'Me';
+  TEAMS.forEach((t, i) => { S.assign[t] = S.people[0]; S.picked[t] = new Set(c.pr[i].map(k => DATA[t][k] && DATA[t][k].name).filter(Boolean)); });
+  if (c.r){ S.drafts[c.n] = chRoster(c.d); S.drafts[c.rn || 'Your friend'] = chRoster(c.r); renderPeople(); setPhase('compare'); }
+  else {
+    renderPeople(); setPhase('draft');
+    document.getElementById('errbox').insertAdjacentHTML('afterbegin', `<div class="banner"><b>${esc(c.n)} challenged you.</b> The protections are set. Draft your ${esc(EXPANSION)} roster, then go to Compare to play the series. You won't see their picks until then.</div>`);
+  }
+}, 0);
 if (TRADED.length) document.getElementById('errbox').insertAdjacentHTML('afterbegin',
   `<div class="banner"><b>${TRADED.length} trade${TRADED.length === 1 ? '' : 's'} you made ${TRADED.length === 1 ? 'is' : 'are'} on this board.</b>
    See them in step 1 under "Make trades first". <button id="tradesoff">Undo all trades</button></div>`);
