@@ -105,6 +105,7 @@ Each draft page opens with a mode picker: Draft only, Protect your team, Protect
 | `protection-board-2029.html` | Detroit 2029, with Cleveland's roster from the 2028 draft |
 | `protection-board-2030.html` | Philadelphia 2030. Detroit's roster comes from the computer's 2029 draft (`pipeline/drafts/2029.json`) until the group plays its own |
 | `players.html` | Player outlook: search a player, see her status in each draft and the year she's most at risk |
+| `city.html` | Your city 2031: a what-if fourth expansion draft, built from the 2030 board |
 | `history.html` | Every WNBA expansion draft since 1998, with first-season records |
 | `data.html` | Every board as a spreadsheet download, plus notable numbers |
 | `teams.html` | Team outlook: each team's likely protections and loss in 2028, 2029 and 2030 |

@@ -112,6 +112,8 @@ ol.steps{padding-left:22px}ol.steps li::marker{color:var(--c-future);font-weight
 h2.s-modes{display:flex;align-items:center;gap:10px}h2.s-modes:before{content:"";width:6px;height:22px;border-radius:3px;background:#ff5d8f}
 @media (prefers-color-scheme: light){h2.s-modes:before{background:#be185d}}
 .mytable{width:100%;border-collapse:collapse;font-size:15px}.mytable th,.mytable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.mytable th{color:var(--dim);font-size:13px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media (max-width:640px){.hgrid{grid-template-columns:1fr}}
+.hcol{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px}.hcol h4{margin:0 0 6px}.hcol ol{padding-left:20px;margin:6px 0 0}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115"><link rel="apple-touch-icon" href="icon-180.png">
 </head><body><div class="wrap">
 
@@ -143,8 +145,9 @@ h2.s-modes{display:flex;align-items:center;gap:10px}h2.s-modes:before{content:""
 
 <section id="mydrafts" hidden>
 <h2 class="s-modes">My drafts</h2>
-<p class="small">Your best grade in each mode, kept in this browser.</p>
+<p class="small">Your best grade in each mode and your last 10 drafts, kept in this browser.</p>
 <div id="mygrades"></div>
+<div id="myhistory"></div>
 </section>
 
 <h2 class="s-future">Run a future draft</h2>
@@ -162,6 +165,10 @@ h2.s-modes{display:flex;align-items:center;gap:10px}h2.s-modes:before{content:""
     <div class="ct"><h3>Philadelphia 2030</h3><span class="tag t-ready">Ready</span></div>
     <div class="cd">17 teams. Detroit has to protect its own players for the first time.
     Uses the computer's Detroit picks until we draft ours.</div></a>
+
+  <a class="card" href="city.html">
+    <div class="ct"><h3>Your city 2031</h3><span class="tag t-prov">What-if</span></div>
+    <div class="cd">Name a city and run a fourth expansion draft. Philadelphia is one of the 18 teams, and everyone is a year older.</div></a>
 </div>
 
 <h2 class="s-check">Who's safe?</h2>
@@ -241,6 +248,30 @@ descriptively. No league imagery is used anywhere on this site.
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('mygrades').innerHTML = '<div class="scroll" tabindex="0" role="region" aria-label="My best grades"><table class="mytable"><thead><tr><th scope="col">Draft</th><th scope="col">Mode</th><th scope="col">Best grade</th><th scope="col">Year-one wins</th></tr></thead><tbody>' +
     rows.map(r => `<tr><td><a href="protection-board-${r.year}.html" style="color:var(--accent)">${r.year}</a></td><td>${esc(r.mode)}${r.team ? ' (' + esc(r.team) + ')' : ''}</td><td><b>${esc(r.letter)}</b></td><td>${r.wins ?? '-'}</td></tr>`).join('') + '</tbody></table></div>';
+  document.getElementById('mydrafts').hidden = false;
+})();
+</script>
+<script>
+(function(){
+  let h = []; try { h = JSON.parse(localStorage.getItem('wnba-history') || '[]'); } catch(e){}
+  if (!h.length) return;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const when = t => new Date(t).toLocaleDateString([], {month: 'short', day: 'numeric'});
+  const box = document.getElementById('myhistory');
+  box.innerHTML = '<h3 style="margin:18px 0 6px">Last ' + h.length + ' draft' + (h.length === 1 ? '' : 's') + '</h3><p class="small">Tick two to compare them.</p>' +
+    '<div class="scroll" tabindex="0" role="region" aria-label="My last drafts"><table class="mytable"><thead><tr><th scope="col">Compare</th><th scope="col">Draft</th><th scope="col">Mode</th><th scope="col">Grade</th><th scope="col">Year-one wins</th><th scope="col">Date</th></tr></thead><tbody>' +
+    h.map((d, i) => `<tr><td><input type="checkbox" data-h="${i}" aria-label="Compare ${esc(d.team)} ${d.year}, ${esc(d.mode)}"></td><td><a href="${esc(d.page)}" style="color:var(--accent)">${esc(d.team)} ${d.year}</a></td><td>${esc(d.mode)}</td><td><b>${esc(d.letter)}</b></td><td>${d.wins ?? '-'}</td><td>${when(d.when)}</td></tr>`).join('') +
+    '</tbody></table></div><div id="hcompare" aria-live="polite"></div>';
+  const show = () => {
+    const pick = [...box.querySelectorAll('input[data-h]:checked')].map(x => h[+x.dataset.h]);
+    const out = document.getElementById('hcompare');
+    if (pick.length !== 2){ out.innerHTML = pick.length > 2 ? '<p class="small">Pick only two.</p>' : ''; return; }
+    const col = d => `<div class="hcol"><h4>${esc(d.team)} ${d.year}: ${esc(d.mode)}</h4><p><b>Grade ${esc(d.letter)}</b>${d.wins != null ? `, about ${d.wins} wins in year one` : ''}</p><ol>` +
+      d.players.slice().sort((a, b) => (b.v || 0) - (a.v || 0)).map(p => `<li>${esc(p.n)} <span class="small">${esc(p.pos)}${p.age ? ', ' + p.age : ''}, from ${esc(p.from)}</span></li>`).join('') + '</ol></div>';
+    const both = pick[0].players.map(p => p.n).filter(n => pick[1].players.some(q => q.n === n));
+    out.innerHTML = `<div class="hgrid">${col(pick[0])}${col(pick[1])}</div><p class="small">${both.length ? `In both: ${both.map(esc).join(', ')}.` : 'No players in common.'}</p>`;
+  };
+  box.addEventListener('change', show);
   document.getElementById('mydrafts').hidden = false;
 })();
 </script>

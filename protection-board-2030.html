@@ -525,13 +525,16 @@ document.addEventListener('click', e => {
   if (e.target.id === 'chainon'){ const c = chainGet(); delete c.off; chainSet(c); location.reload(); }
   if (e.target.id === 'chaincarry'){
     const c = chainGet(); c[YEAR] = {picks: Object.assign({}, curDraft()), at: Date.now()}; delete c.off; chainSet(c);
-    e.target.outerHTML = `<b>Saved.</b> <a href="protection-board-${YEAR + 1}.html" style="color:var(--accent)">Open the ${YEAR + 1} board</a>, and this roster will be ${esc(EXPANSION)}'s there.`;
+    e.target.outerHTML = YEAR === 2030 ? `<b>Saved.</b> <a href="city.html" style="color:var(--accent)">Open the 2031 board for your city</a>. This roster will be ${esc(EXPANSION)}'s there.`
+      : `<b>Saved.</b> <a href="protection-board-${YEAR + 1}.html" style="color:var(--accent)">Open the ${YEAR + 1} board</a>, and this roster will be ${esc(EXPANSION)}'s there.`;
   }
 });
 function chainCarryBox(){
-  if (YEAR >= 2030) return Object.keys(curDraft()).length ? `<div class="dealnote">${shareBtn()}</div>` : '';
+  if (YEAR > 2030) return Object.keys(curDraft()).length ? `<div class="dealnote">${shareBtn()}</div>` : '';
   const n = Object.keys(curDraft()).length;
   if (n < TEAMS.filter(t => exposed(t).length).length) return '';
+  if (YEAR === 2030) return `<div class="dealnote" id="chainbox">${shareBtn()} Play on: <button id="chaincarry" class="go">Take this roster into a 2031 draft for your own city</button>
+    <span class="meta">Saved in this browser. A made-up fourth expansion team picks next, with ${esc(EXPANSION)} now one of the teams.</span></div>`;
   return `<div class="dealnote" id="chainbox">${shareBtn()} Play on: <button id="chaincarry" class="go">Carry this roster into the ${YEAR + 1} draft</button>
     <span class="meta">Saved in this browser. The ${YEAR + 1} board will use it instead of the built-in ${YEAR} draft.</span></div>`;
 }
@@ -1196,6 +1199,21 @@ function smartPick(t, d){
   return l.length ? l[0][0].name : null;
 }
 
+/* ================= my draft history (last 10 finished solo drafts, this browser only) ================= */
+const HIST_KEY = 'wnba-history';
+function histRecord(roster, letter){
+  roster = roster || {}; const names = Object.values(roster); if (names.length < 3) return;
+  const mode = (typeof gradeModeName === 'function' && gradeModeName()) || (S.quick === 'protect' ? 'Protect only' : 'Draft');
+  const g = typeof draftGrade === 'function' ? draftGrade(roster) : null;
+  const v = seasonPreview(roster), page = location.pathname.split('/').pop() || 'index.html';
+  const sig = [YEAR, EXPANSION, mode, ...names.slice().sort()].join('|');
+  let l = []; try { l = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch(e){}
+  if (l.some(x => x.sig === sig)) return;
+  l.unshift({sig, when: Date.now(), year: YEAR, team: EXPANSION, mode, page, letter: letter || (g ? g.letter : '-'), wins: v ? v.w : null,
+             players: Object.entries(roster).map(([t, n]) => { const p = byName[n] || {}; return {n, from: t, pos: p.pos || '', age: p.age || null, v: p.value != null ? Math.round(p.value) : null}; })});
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(l.slice(0, 10))); } catch(e){}
+}
+
 /* ================= GM mode: play one team =================
    You protect one team. The computer protects the others: the model's order, with each player's value
    nudged up or down a little (about 15%) so close calls go different ways each game. Then it drafts for the
@@ -1271,6 +1289,7 @@ function gmReport(){
   }
   const lostVal = p ? p.value.toFixed(0) : 0;
   const gg = gmGrade(); if (gg) gradeSave(gradeModeName(), {letter: gg.letter}, t);
+  histRecord(curDraft(), gg ? gg.letter : null);
   const gradeHtml = gg ? `<div class="grade g${gg.letter}"><b>${gg.letter}</b><div><div class="gt">Your protections</div><div class="meta">${gg.you ? `The new team's likely pick from you: ${esc(gg.you.name)} (value ${gg.you.value.toFixed(0)})` : 'You left nobody worth taking'}. Behind the model's protections: ${gg.model ? `${esc(gg.model.name)} (${gg.model.value.toFixed(0)})` : 'nobody'}.</div></div></div>` : '';
   return `<div class="gmrep"><h3>Your ${esc(t)} result</h3>${gradeHtml}
     <p>${p ? `${esc(EXPANSION)} took <b>${esc(took)}</b> (${esc(p.pos || '')}, ${p.age}, ${esc(p.tier)}, worth ${lostVal} to you).` : `${esc(EXPANSION)} took nobody from ${esc(t)}.`}</p>
@@ -1552,6 +1571,7 @@ function renderCompare(){
   document.getElementById('ctxt').textContent =
     `${done} roster${done===1?'':'s'} drafted · official roster: ${S.canonical}`;
   document.getElementById('cfill').style.width = '100%';
+  if (people.length === 1 && !(S.challenge && S.challenge.r)) histRecord(S.drafts[people[0]]);
 }
 
 /* ================= phases ================= */
