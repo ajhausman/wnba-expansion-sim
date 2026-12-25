@@ -180,6 +180,7 @@ h2.withfriends{margin:22px 0 8px}
 .tlist label{display:flex;gap:8px;align-items:baseline;padding:3px 0;font-size:14px}
 .tlist .sub{margin-left:auto;white-space:nowrap}
 .tbar{margin:12px 0 6px;font-size:14px}
+.tpicks{margin-top:6px;padding:4px 8px;border:1px dashed var(--line);border-radius:8px}.tpicks label{display:flex;gap:8px;align-items:baseline;padding:3px 0;font-size:14px}.tpicks .sub{margin-left:auto}
 .tmade{margin:10px 0 0;padding-left:18px}.tmade li{margin:4px 0}
 @media (prefers-color-scheme: light){.trades{border-left-color:#be185d}.trades summary b{color:#be185d}}
 .qbtn i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--dim);margin-top:2px}
@@ -293,7 +294,7 @@ tr.mine td{background:rgba(78,161,255,.12)}
 <!-- ============ SETUP ============ -->
 <div id="p-setup">
 <details class="trades" id="tradebox">
-  <summary><b>Make trades first</b> <span class="meta">Move players between teams before anyone protects.</span></summary>
+  <summary><b>Make trades first</b> <span class="meta">Swap players and draft picks before anyone protects.</span></summary>
   <div id="tradeui"></div>
 </details>
 <h2 class="withfriends" id="fullsetup">Full draft</h2>
@@ -495,7 +496,7 @@ const TRADED = [];
       changed.add(from); changed.add(to); return true;
     };
     const ok = tr.give.map(n => move(tr.a, tr.b, n)).concat(tr.get.map(n => move(tr.b, tr.a, n)));
-    if (ok.some(Boolean)) TRADED.push(tr);
+    if (ok.some(Boolean) || (tr.givePk || []).length || (tr.getPk || []).length) TRADED.push(tr);
   });
   changed.forEach(t => {
     DATA[t].sort((a, b) => (b.likely - a.likely) || (b.value - a.value));
@@ -1902,42 +1903,56 @@ function restoreState(o){
 window.addEventListener('pagehide', saveState);
 if (CHAINED.length) document.getElementById('errbox').insertAdjacentHTML('afterbegin', chainBanner());
 /* ================= trade tool UI ================= */
-const tradeState = {a: '', b: '', give: new Set(), get: new Set()};
+const tradeState = {a: '', b: '', give: new Set(), get: new Set(), givePk: new Set(), getPk: new Set()};
+let WEAK4 = null;
+function pickValue(team, kind){
+  if (kind === '2nd') return ASSETS['2nd'].v;
+  if (!WEAK4) WEAK4 = TEAMS.filter(t => DATA[t].length >= 5).sort((x, y) => teamStrength(DATA[x].filter(p => p.likely)) - teamStrength(DATA[y].filter(p => p.likely))).slice(0, 4);
+  return WEAK4.includes(team) ? ASSETS.top.v : ASSETS['1st'].v;
+}
+const pickLabel = (team, kind) => `${team}'s next ${kind === '2nd' ? 'second' : 'first'}-round pick`;
 function tradeSide(team, chosen, key){
   const opts = TEAMS.filter(t => DATA[t].length).map(t => `<option${t === team ? ' selected' : ''}>${esc(t)}</option>`).join('');
   const list = team ? DATA[team].filter(p => p.likely).sort((x, y) => y.value - x.value).map(p =>
     `<label><input type="checkbox" data-tside="${key}" value="${esc(p.name)}"${chosen.has(p.name) ? ' checked' : ''}> ${esc(p.name)}
      <span class="sub">${esc(p.pos || '')}, ${p.age}, value ${p.value.toFixed(0)}</span></label>`).join('') : '<span class="meta">Pick a team.</span>';
+  const pk = key === 'give' ? tradeState.givePk : tradeState.getPk;
+  const picks = team ? ['1st', '2nd'].map(k => `<label><input type="checkbox" data-tpick="${key}" value="${k}"${pk.has(k) ? ' checked' : ''}>
+     ${k === '1st' ? 'Next first-round pick' : 'Next second-round pick'} <span class="sub">value ${pickValue(team, k)}</span></label>`).join('') : '';
   return `<div class="tside"><select data-tteam="${key}" aria-label="Team ${key === 'give' ? 'one' : 'two'}"><option value="">Pick a team...</option>${opts}</select>
-    <div class="tlist" role="group" aria-label="${team ? esc(team) + ' players' : 'Players'}">${list}</div></div>`;
+    <div class="tlist" role="group" aria-label="${team ? esc(team) + ' players' : 'Players'}">${list}</div>
+    ${team ? `<div class="tpicks" role="group" aria-label="${esc(team)} picks">${picks}</div>` : ''}</div>`;
 }
+function tradeWhat(players, picks, team){ const l = players.map(esc).concat((picks || []).map(k => esc(pickLabel(team, k)))); return l.length ? l.join(', ') : 'nothing'; }
 function renderTradeUI(){
   const box = document.getElementById('tradeui'); if (!box) return;
   const locked = rulesLocked(), st = tradeState;
   const sum = (t, set) => [...set].reduce((a, n) => a + ((DATA[t] || []).find(p => p.name === n) || {value: 0}).value, 0);
-  const va = sum(st.a, st.give), vb = sum(st.b, st.get), gap = Math.abs(va - vb);
-  const verdict = !st.give.size && !st.get.size ? 'Pick players on either side.'
+  const pv = (t, set) => [...set].reduce((a, k) => a + pickValue(t, k), 0);
+  const va = sum(st.a, st.give) + pv(st.a, st.givePk), vb = sum(st.b, st.get) + pv(st.b, st.getPk), gap = Math.abs(va - vb);
+  const verdict = !st.give.size && !st.get.size && !st.givePk.size && !st.getPk.size ? 'Pick players or picks on either side.'
     : gap < 8 ? `About even: ${va.toFixed(0)} in value each way.`
     : `${esc(va > vb ? st.b : st.a)} wins this one by ${gap.toFixed(0)} in value (${va.toFixed(0)} vs ${vb.toFixed(0)}).`;
   const made = TRADED.length ? `<h3 style="margin:14px 0 4px">Trades on this board</h3><ol class="tmade">${TRADED.map((tr, i) =>
-    `<li>${esc(tr.a)} sends ${tr.give.length ? tr.give.map(esc).join(', ') : 'nothing'} to ${esc(tr.b)} for ${tr.get.length ? tr.get.map(esc).join(', ') : 'nothing'}.
+    `<li>${esc(tr.a)} sends ${tradeWhat(tr.give, tr.givePk, tr.a)} to ${esc(tr.b)} for ${tradeWhat(tr.get, tr.getPk, tr.b)}.
      ${locked ? '' : `<button data-tundo="${i}">Undo</button>`}</li>`).join('')}</ol>` : '';
   box.innerHTML = locked
     ? `<p class="meta">Trades are set once protecting starts. Use Start over to change them.</p>${made}`
     : `<div class="tgrid">${tradeSide(st.a, st.give, 'give')}${tradeSide(st.b, st.get, 'get')}</div>
        <p class="tbar">${verdict}</p>
-       <p><button id="tmake" class="go"${st.a && st.b && st.a !== st.b && (st.give.size || st.get.size) ? '' : ' disabled'}>Make this trade</button>
-       <span class="meta">Players only. Trades stay on this board and save in this browser. The suggested protections update for both teams.</span></p>${made}`;
+       <p><button id="tmake" class="go"${st.a && st.b && st.a !== st.b && (st.give.size || st.get.size || st.givePk.size || st.getPk.size) ? '' : ' disabled'}>Make this trade</button>
+       <span class="meta">Picks count in the value check but don't change who's on the board. Trades stay on this board and save in this browser. The suggested protections update for both teams.</span></p>${made}`;
 }
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset && t.dataset.tteam){ const k = t.dataset.tteam; if (k === 'give'){ tradeState.a = t.value; tradeState.give.clear(); } else { tradeState.b = t.value; tradeState.get.clear(); } renderTradeUI(); }
+  if (t.dataset && t.dataset.tteam){ const k = t.dataset.tteam; if (k === 'give'){ tradeState.a = t.value; tradeState.give.clear(); tradeState.givePk.clear(); } else { tradeState.b = t.value; tradeState.get.clear(); tradeState.getPk.clear(); } renderTradeUI(); }
+  else if (t.dataset && t.dataset.tpick){ const set = t.dataset.tpick === 'give' ? tradeState.givePk : tradeState.getPk; t.checked ? set.add(t.value) : set.delete(t.value); renderTradeUI(); }
   else if (t.dataset && t.dataset.tside){ const set = tradeState[t.dataset.tside]; t.checked ? set.add(t.value) : set.delete(t.value); renderTradeUI(); }
 });
 document.addEventListener('click', e => {
   if (e.target.id === 'tmake'){
     const st = tradeState, l = tradesGet();
-    l.push({a: st.a, b: st.b, give: [...st.give], get: [...st.get]}); tradesSet(l);
+    l.push({a: st.a, b: st.b, give: [...st.give], get: [...st.get], givePk: [...st.givePk], getPk: [...st.getPk]}); tradesSet(l);
     sessionStorage.setItem('wnba-trade-open', '1'); location.reload();
   }
   if (e.target.dataset && e.target.dataset.tundo != null){
