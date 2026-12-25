@@ -185,6 +185,11 @@ h2.withfriends{margin:22px 0 8px}
 .qbtn i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--dim);margin-top:2px}
 #qfull{border-left-color:#8a93a3}#qfull b{color:var(--ink)}
 #modes h2{margin:4px 0 10px;font-size:22px}
+.gradebox{margin:0 0 16px}
+.grade{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 8px}
+.grade>b{font-size:40px;line-height:1;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:12px;color:#fff;flex:none}
+.gA>b{background:#0f7a4f}.gB>b{background:#1d5fd1}.gC>b{background:#8a6100}.gD>b{background:#b4471c}.gF>b{background:#b02040}
+.grade .gt{font-weight:700}
 /* color pass */
 body:before{content:"";display:block;height:6px;background:linear-gradient(90deg,#ff6b35,#e8366f 50%,#7b3ff2)}
 h1{background:linear-gradient(90deg,#ff8a3d,#ff5d8f 55%,#b794f6);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1065,6 +1070,83 @@ document.addEventListener('click', e => {
   const nb = box.querySelector('.sim3'); if (nb) nb.focus();
 });
 
+/* ================= draft grades =================
+   Drafting: rating = the season preview's team strength. Floor = the average of 300 random drafts (one random open
+   player per team). Ceiling = the best open player by projection from each team, plus the best free-agent swap.
+   Year-one score = (yours - floor) / (ceiling - floor). Long-term score: the same for total value (tier, age and
+   roster odds), from an average open player per team to the best. Grade = half each. A 80%+, B 60%+, C 40%+, D 20%+, else F.
+   Protect your team: compares the value of the player the new team most likely takes from you with the one it would
+   take behind the model's protections. A: you lose 10% less or better, B: within 5%, C: up to 30% more, D: up to 60%, else F. */
+const GRADE_KEY = 'wnba-grades';
+const gradeLetter = x => x >= 0.8 ? 'A' : x >= 0.6 ? 'B' : x >= 0.4 ? 'C' : x >= 0.2 ? 'D' : 'F';
+const projOf = p => p.proj ?? 6;
+function gradeModeName(){
+  if (S.gm && S.gm !== '*') return 'Protect your team';
+  if (S.gm === '*') return 'Surprise draft';
+  if (S.quick === 'draft') return 'Draft only';
+  if (S.quick === 'protect') return null;
+  return 'Full draft';
+}
+function draftGrade(roster){
+  const ps = Object.values(roster || {}).map(n => byName[n]).filter(Boolean);
+  if (!ps.length) return null;
+  const open = TEAMS.map(t => exposed(t)).filter(l => l.length);
+  const mine = teamStrength(ps);
+  const best = open.map(l => { const c = l.filter(p => !p.ufa); return c.length ? c.reduce((a, b) => projOf(b) > projOf(a) ? b : a) : null; });
+  let ceil = teamStrength(best.filter(Boolean));
+  if (PUFA_ON){
+    open.forEach((l, i) => l.filter(p => p.ufa).forEach(p => {
+      const alt = best.slice(); alt[i] = p; ceil = Math.max(ceil, teamStrength(alt.filter(Boolean)));
+    }));
+  }
+  const rnd = seasonRng(12345); let tot = 0;
+  for (let k = 0; k < 300; k++){
+    tot += teamStrength(open.map(l => { const c = l.filter(p => !p.ufa); return c.length ? c[Math.floor(rnd() * c.length)] : null; }).filter(Boolean));
+  }
+  const floor = tot / 300, now = ceil > floor ? (mine - floor) / (ceil - floor) : 1;
+  // long-term half: total value (tier, age, roster odds) against the best and an average open player per team
+  const val = l => l.reduce((a, p) => a + p.value, 0), nonUfa = open.map(l => l.filter(p => !p.ufa)).filter(l => l.length);
+  const vMine = val(ps), vBest = nonUfa.reduce((a, l) => a + Math.max(...l.map(p => p.value)), 0) + (PUFA_ON ? 0 : 0);
+  const vFloor = nonUfa.reduce((a, l) => a + val(l) / l.length, 0);
+  const later = vBest > vFloor ? (vMine - vFloor) / (vBest - vFloor) : 1;
+  const x = 0.5 * Math.max(0, Math.min(1, now)) + 0.5 * Math.max(0, Math.min(1, later));
+  const pct = s => Math.round(Math.max(0.05, Math.min(0.95, 0.5 + PREVIEW.slope * (s - leagueAvg()))) * PREVIEW.games);
+  return {letter: gradeLetter(x), score: x, wins: pct(mine), best: pct(ceil), floor: pct(floor),
+          later: Math.round(Math.max(0, Math.min(1, later)) * 100)};
+}
+function gmGrade(){
+  const t = S.gm; if (!t || t === '*') return null;
+  const ps = p => (p.pick ?? p.value), likely = DATA[t].filter(p => p.likely && !p.ufa);
+  const top = set => { const l = likely.filter(p => !set.has(p.name)).sort((a, b) => ps(b) - ps(a)); return l[0] || null; };
+  const you = top(S.picked[t]), model = top(new Set(DATA[t].filter(isSug).map(p => p.name)));
+  const lv = you ? you.value : 0, mv = model ? model.value : 0;
+  const r = mv > 0 ? lv / mv : (lv > 0 ? 2 : 1);
+  const letter = r <= 0.9 ? 'A' : r <= 1.05 ? 'B' : r <= 1.3 ? 'C' : r <= 1.6 ? 'D' : 'F';
+  return {letter, you, model};
+}
+function gradesGet(){ try { return JSON.parse(localStorage.getItem(GRADE_KEY) || '{}'); } catch(e){ return {}; } }
+function gradeSave(mode, g, extra){
+  if (!mode || !g) return false;
+  const all = gradesGet(), k = YEAR + '|' + mode + (extra ? '|' + extra : ''), rank = 'ABCDF'.indexOf(g.letter);
+  const old = all[k], better = !old || rank < 'ABCDF'.indexOf(old.letter) || (rank === 'ABCDF'.indexOf(old.letter) && (g.wins || 0) > (old.wins || 0));
+  if (better){ all[k] = {letter: g.letter, wins: g.wins ?? null, year: YEAR, mode, team: extra || null, when: Date.now()};
+    try { localStorage.setItem(GRADE_KEY, JSON.stringify(all)); } catch(e){} }
+  return better && !!old;
+}
+function gradeBox(){
+  const mode = gradeModeName(); if (!mode || mode === 'Protect your team') return '';
+  const rows = Object.keys(S.drafts).filter(w => Object.keys(S.drafts[w] || {}).length).map(w => [w, draftGrade(S.drafts[w])]).filter(x => x[1]);
+  if (!rows.length) return '';
+  const single = rows.length === 1 && (S.gm === '*' || S.quick === 'draft' || S.people.length === 1);
+  const newBest = single ? gradeSave(mode, rows[0][1]) : false;
+  return `<div class="gradebox">${rows.map(([w, g]) => `<div class="grade g${g.letter}"><b>${g.letter}</b><div>
+    <div class="gt">${rows.length > 1 ? esc(w) + "'s draft" : 'Your draft'}: about ${g.wins} wins in year one</div>
+    <div class="meta">Best possible year one: about ${g.best}. Random picks: about ${g.floor}.
+    Long-term value: ${g.later} out of 100. The grade counts year one and long-term value equally.</div></div></div>`).join('')}
+    ${newBest ? '<p class="meta"><b>New best grade</b> for this mode and year.</p>' : ''}
+    <p class="meta">${esc(mode)}, ${YEAR}. Your best grades are kept in this browser. <a href="./#mydrafts" style="color:var(--accent)">My drafts</a></p></div>`;
+}
+
 /* ================= GM mode: play one team =================
    You protect one team. The computer protects the others: the model's order, with each player's value
    nudged up or down a little (about 15%) so close calls go different ways each game. Then it drafts for the
@@ -1115,7 +1197,9 @@ function gmReport(){
     alt = next ? `If you'd protected her, they'd most likely have taken ${esc(next.name)} (${ps(next).toFixed(0)}) instead.` : `If you'd protected her, they'd have had nobody left to take from you.`;
   }
   const lostVal = p ? p.value.toFixed(0) : 0;
-  return `<div class="gmrep"><h3>Your ${esc(t)} result</h3>
+  const gg = gmGrade(); if (gg) gradeSave('Protect your team', {letter: gg.letter}, t);
+  const gradeHtml = gg ? `<div class="grade g${gg.letter}"><b>${gg.letter}</b><div><div class="gt">Your protections</div><div class="meta">${gg.you ? `The new team's likely pick from you: ${esc(gg.you.name)} (value ${gg.you.value.toFixed(0)})` : 'You left nobody worth taking'}. Behind the model's protections: ${gg.model ? `${esc(gg.model.name)} (${gg.model.value.toFixed(0)})` : 'nobody'}.</div></div></div>` : '';
+  return `<div class="gmrep"><h3>Your ${esc(t)} result</h3>${gradeHtml}
     <p>${p ? `${esc(EXPANSION)} took <b>${esc(took)}</b> (${esc(p.pos || '')}, ${p.age}, ${esc(p.tier)}, worth ${lostVal} to you).` : `${esc(EXPANSION)} took nobody from ${esc(t)}.`}</p>
     ${why ? `<p>${why}</p>` : ''}${alt ? `<p>${alt}</p>` : ''}
     <p>${diff.length ? `You protected ${diff.map(esc).join(', ')} where the model would have kept ${model.filter(n => !S.picked[t].has(n)).map(esc).join(', ')}.` : 'Your protections matched the model\'s.'}</p>
@@ -1336,7 +1420,7 @@ function renderCompare(){
 
   const stats = people.map(who => ({who, ...rosterStats(S.drafts[who])}));
 
-  cv.innerHTML = quickNote() + chainCarryBox() + dealsSummary() + previewSection(people) + `
+  cv.innerHTML = quickNote() + gradeBox() + chainCarryBox() + dealsSummary() + previewSection(people) + `
     <div class="lgwrap" style="margin-bottom:16px">
       <h2 style="margin-top:10px">Roster summaries</h2>
       <table tabindex="0" aria-label="Rosters compared"><thead><tr><th>Drafter</th><th>Players</th><th>Total value</th><th>Avg age</th><th>Pay % cap</th>

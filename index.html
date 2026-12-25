@@ -111,6 +111,7 @@ ol.steps{padding-left:22px}ol.steps li::marker{color:var(--c-future);font-weight
 .grid.modes a.card{border-left:5px solid var(--c)}
 h2.s-modes{display:flex;align-items:center;gap:10px}h2.s-modes:before{content:"";width:6px;height:22px;border-radius:3px;background:#ff5d8f}
 @media (prefers-color-scheme: light){h2.s-modes:before{background:#be185d}}
+.mytable{width:100%;border-collapse:collapse;font-size:15px}.mytable th,.mytable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.mytable th{color:var(--dim);font-size:13px}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115"><link rel="apple-touch-icon" href="icon-180.png">
 </head><body><div class="wrap">
 
@@ -136,6 +137,12 @@ h2.s-modes{display:flex;align-items:center;gap:10px}h2.s-modes:before{content:""
     <div class="ct"><h3>Surprise draft</h3><span class="tag t-res">3 min</span></div>
     <div class="cd">Teams protect a little differently every time. You draft.</div></a>
 </div>
+
+<section id="mydrafts" hidden>
+<h2 class="s-modes">My drafts</h2>
+<p class="small">Your best grade in each mode, kept in this browser.</p>
+<div id="mygrades"></div>
+</section>
 
 <h2 class="s-future">Run a future draft</h2>
 <p class="small">The full draft: you protect and you draft, alone or with friends. Start with Cleveland. Finish a draft, hit "Carry this roster," and your picks roll into the next year.</p>
@@ -220,4 +227,15 @@ descriptively. No league imagery is used anywhere on this site.
 </div>
 
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<script>
+(function(){
+  let g = {}; try { g = JSON.parse(localStorage.getItem('wnba-grades') || '{}'); } catch(e){}
+  const rows = Object.values(g).sort((a, b) => a.year - b.year || a.mode.localeCompare(b.mode));
+  if (!rows.length) return;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('mygrades').innerHTML = '<div class="scroll" tabindex="0" role="region" aria-label="My best grades"><table class="mytable"><thead><tr><th scope="col">Draft</th><th scope="col">Mode</th><th scope="col">Best grade</th><th scope="col">Year-one wins</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td><a href="protection-board-${r.year}.html" style="color:var(--accent)">${r.year}</a></td><td>${esc(r.mode)}${r.team ? ' (' + esc(r.team) + ')' : ''}</td><td><b>${esc(r.letter)}</b></td><td>${r.wins ?? '-'}</td></tr>`).join('') + '</tbody></table></div>';
+  document.getElementById('mydrafts').hidden = false;
+})();
+</script>
 </body></html>
