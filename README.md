@@ -92,7 +92,7 @@ Tiers (STAR, STARTER, ROTATION, FRINGE) were reviewed against full 2026 season s
 
 ## Game modes
 
-Each draft page opens with a mode picker: Draft only, Protect your team, Protect only, Surprise draft and Full draft. Step 1 also has a trade tool (players only, saved in your browser). After a draft, Play the season runs one 44-game season and Play three years runs the new team's first three seasons.
+Each draft page opens with a mode picker: Draft only, Protect your team, Protect only, Surprise draft, Shot clock and Full draft. Step 1 also has a trade tool (players only, saved in your browser). After a draft, Play the season runs one 44-game season and Play three years runs the new team's first three seasons. Every finished draft gets a grade, and Challenge a friend sends a link for a best-of-seven series.
 
 ## Files
 

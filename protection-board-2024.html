@@ -194,6 +194,11 @@ h2.withfriends{margin:22px 0 8px}
 .chbox{background:var(--card);border:1px solid var(--line);border-left:5px solid #ff5d8f;border-radius:12px;padding:14px 18px;margin:0 0 16px}
 .chres h3{margin:0 0 6px;font-size:20px}
 @media (prefers-color-scheme: light){.chbox{border-left-color:#be185d}}
+#clockbar{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-left:5px solid #ff8a3d;border-radius:12px;padding:10px 14px;margin:0 0 12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#clockbar .clk{font-size:30px;font-weight:800;min-width:46px;text-align:center;color:#ff8a3d}
+#clockbar .clk.low{color:#ff5d6c}#clockbar .clkteam{font-weight:700;flex:1}
+@media (prefers-color-scheme: light){#clockbar{border-left-color:#c2410c;box-shadow:0 4px 14px rgba(0,0,0,.08)}#clockbar .clk{color:#c2410c}#clockbar .clk.low{color:#b02020}}
 /* color pass */
 body:before{content:"";display:block;height:6px;background:linear-gradient(90deg,#ff6b35,#e8366f 50%,#7b3ff2)}
 h1{background:linear-gradient(90deg,#ff8a3d,#ff5d8f 55%,#b794f6);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -280,6 +285,7 @@ tr.mine td{background:rgba(78,161,255,.12)}
       <button id="pgm" class="go">Go</button></span></div>
     <button class="qbtn" id="qprotect"><b>Protect only</b><span>You choose who every team keeps. The computer drafts.</span><i>About 10 minutes</i></button>
     <button class="qbtn" id="pexp"><b>Surprise draft</b><span>Teams protect a little differently every time. You draft.</span><i>About 3 minutes</i></button>
+    <button class="qbtn" id="qclock"><b>Shot clock</b><span>Draft only, with 20 seconds a pick. Run out and the computer picks.</span><i>About 5 minutes</i></button>
     <button class="qbtn" id="qfull"><b>Full draft</b><span>Protect and draft yourself, alone or with friends.</span><i>20 minutes or more</i></button>
   </div>
 </div>
@@ -376,6 +382,7 @@ Different phones? Each person exports a code, and you merge them at the reveal.<
 
 <!-- ============ DRAFT ============ -->
 <div id="p-draft" class="hide">
+<div id="clockbar" class="hide"><span class="clk" aria-hidden="true"></span><span class="clkteam" aria-live="polite"></span><button id="clockoff">Stop the clock</button></div>
 <div class="ruleline"><b class="rt"></b><button class="startover">Start over</button><span class="finder"><input class="psearch" type="search" placeholder="Find a player" aria-label="Find a player" autocomplete="off"><span class="sres" role="listbox"></span></span></div>
 <div class="how" id="drafthow"></div>
 
@@ -1087,7 +1094,7 @@ const projOf = p => p.proj ?? 6;
 function gradeModeName(){
   if (S.gm && S.gm !== '*') return 'Protect your team';
   if (S.gm === '*') return 'Surprise draft';
-  if (S.quick === 'draft') return 'Draft only';
+  if (S.quick === 'draft') return S.clockMode ? 'Shot clock' : 'Draft only';
   if (S.quick === 'protect') return null;
   return 'Full draft';
 }
@@ -1211,14 +1218,14 @@ function gmReport(){
 }
 document.getElementById('gmteam').innerHTML += TEAMS.filter(t => DATA[t].length).map(t => `<option>${esc(t)}</option>`).join('');
 function expStart(){
-  S.challenge = null; S.quick = null; S.gm = '*'; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.clock = false; S.clockMode = false; S.challenge = null; S.quick = null; S.gm = '*'; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = 'Computer'; S.picked[x] = new Set(); });
   S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   gmProtect(); setPhase('reveal');
 }
 document.getElementById('pexp').onclick = expStart;
 function gmStart(t){
-  S.challenge = null; S.quick = null; S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.clock = false; S.clockMode = false; S.challenge = null; S.quick = null; S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = x === t ? 'Me' : 'Computer'; S.picked[x] = new Set(); });
   S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   gmProtect(); setPhase('protect');
@@ -1233,7 +1240,7 @@ document.addEventListener('click', e => { if (e.target.id === 'gmagain') gmStart
    Protect only: you protect every team, then the computer drafts (same drafter as GM mode) and you land on compare.
    Draft only: the model's protections are filled in and you start at the draft step. */
 function quickStart(mode){
-  S.challenge = null; S.gm = null; S.quick = mode; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  S.clock = false; S.clockMode = false; S.challenge = null; S.gm = null; S.quick = mode; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   TEAMS.forEach(t => { S.assign[t] = 'Me'; S.picked[t] = mode === 'draft' ? new Set(DATA[t].filter(isSug).map(p => p.name)) : new Set(); });
   renderPeople();
@@ -1254,7 +1261,7 @@ setTimeout(() => {
   const q = new URLSearchParams(location.search).get('quick');
   if (!q) return;
   history.replaceState(null, '', location.pathname + location.hash);
-  if (q === 'protect' || q === 'draft') quickStart(q); else if (q === 'new') expStart();
+  if (q === 'protect' || q === 'draft') quickStart(q); else if (q === 'new') expStart(); else if (q === 'clock') document.getElementById('qclock').click();
 }, 0);
 
 
@@ -1882,7 +1889,7 @@ const hasWork = o => o.S.people.length || TEAMS.some(t => (o.S.picked[t]||[]).le
 function restoreState(o){
   let dropped = 0;
   PROT = [4,5,6].includes(o.prot) ? o.prot : 5; PUFA_ON = o.pufa !== false;
-  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals','gm','gmSeed','quick','challenge','chName'];
+  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals','gm','gmSeed','quick','challenge','chName','clock','clockMode'];
   keep.forEach(k => { if (k in o.S) S[k] = o.S[k]; });
   TEAMS.forEach(t => {
     const ok = new Set(DATA[t].map(p => p.name));
@@ -2058,6 +2065,35 @@ setTimeout(() => {
     document.getElementById('errbox').insertAdjacentHTML('afterbegin', `<div class="banner"><b>${esc(c.n)} challenged you.</b> The protections are set. Draft your ${esc(EXPANSION)} roster, then go to Compare to play the series. You won't see their picks until then.</div>`);
   }
 }, 0);
+/* ================= shot clock =================
+   Teams come up in board order. Each pick gets 20 seconds; any pick resets the clock and moves it to the next team
+   without a pick. When time runs out, the computer takes that team's likely pick. */
+const CLOCK_SECS = 20;
+let clockLeft = CLOCK_SECS, clockCount = -1, clockTimer = null;
+function clockTeam(){ const d = S.drafts.Me || {}; return TEAMS.find(t => !d[t] && exposed(t).some(p => !p.ufa)) || null; }
+function clockTick(){
+  const bar = document.getElementById('clockbar');
+  const on = S.clock && S.phase === 'draft';
+  bar.classList.toggle('hide', !on);
+  if (!on){ clearInterval(clockTimer); clockTimer = null; return; }
+  const n = Object.keys(S.drafts.Me || {}).length;
+  if (n !== clockCount){ clockCount = n; clockLeft = CLOCK_SECS; }
+  const t = clockTeam();
+  if (!t){ clearInterval(clockTimer); clockTimer = null; S.clock = false; saveState(); setPhase('compare'); return; }
+  if (clockLeft <= 0){
+    const name = topPick(t);
+    if (name){ S.drafts.Me = S.drafts.Me || {}; S.drafts.Me[t] = name; saveState(); renderDraft(); }
+    clockCount = -1; return clockTick();
+  }
+  const clk = bar.querySelector('.clk'), tm = bar.querySelector('.clkteam'), txt = `On the clock: ${t}`;
+  clk.textContent = clockLeft; clk.classList.toggle('low', clockLeft <= 5);
+  if (tm.textContent !== txt) tm.textContent = txt;
+  clockLeft--;
+}
+function clockStart(){ clockCount = -1; clockLeft = CLOCK_SECS; clearInterval(clockTimer); clockTick(); clockTimer = setInterval(clockTick, 1000); }
+document.getElementById('qclock').onclick = () => { quickStart('draft'); S.clock = true; S.clockMode = true; saveState(); clockStart(); };
+document.getElementById('clockoff').onclick = () => { S.clock = false; saveState(); clockTick(); };
+if (S.clock && S.phase === 'draft') clockStart();
 if (TRADED.length) document.getElementById('errbox').insertAdjacentHTML('afterbegin',
   `<div class="banner"><b>${TRADED.length} trade${TRADED.length === 1 ? '' : 's'} you made ${TRADED.length === 1 ? 'is' : 'are'} on this board.</b>
    See them in step 1 under "Make trades first". <button id="tradesoff">Undo all trades</button></div>`);
