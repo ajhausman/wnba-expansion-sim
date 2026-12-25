@@ -1,0 +1,693 @@
+[
+ {
+  "year": 1998,
+  "season": 1998,
+  "teams": [
+   "Detroit Shock",
+   "Washington Mystics"
+  ],
+  "protect": null,
+  "note": "Each team also got two players before the draft (allocations), not listed here.",
+  "picks": [
+   {
+    "team": "Detroit Shock",
+    "player": "Rhonda Blades",
+    "from": "New York Liberty"
+   },
+   {
+    "team": "Detroit Shock",
+    "player": "Tajama Abraham",
+    "from": "Sacramento Monarchs"
+   },
+   {
+    "team": "Detroit Shock",
+    "player": "Tara Williams",
+    "from": "Phoenix Mercury"
+   },
+   {
+    "team": "Detroit Shock",
+    "player": "Lynette Woodard",
+    "from": "Cleveland Rockers"
+   },
+   {
+    "team": "Washington Mystics",
+    "player": "Heidi Burge",
+    "from": "Los Angeles Sparks"
+   },
+   {
+    "team": "Washington Mystics",
+    "player": "Penny Moore",
+    "from": "Charlotte Sting"
+   },
+   {
+    "team": "Washington Mystics",
+    "player": "Deborah Carter",
+    "from": "Utah Starzz"
+   },
+   {
+    "team": "Washington Mystics",
+    "player": "Tammy Jackson",
+    "from": "Houston Comets"
+   }
+  ],
+  "records": {
+   "Detroit Shock": [
+    "17-13",
+    false
+   ],
+   "Washington Mystics": [
+    "3-27",
+    false
+   ]
+  },
+  "src": [
+   "https://en.wikipedia.org/wiki/WNBA_expansion_draft",
+   "https://en.wikipedia.org/wiki/1998_WNBA_season"
+  ]
+ },
+ {
+  "year": 1999,
+  "season": 1999,
+  "teams": [
+   "Minnesota Lynx",
+   "Orlando Miracle"
+  ],
+  "protect": null,
+  "note": "Each team also got players before the draft (allocations), not listed here.",
+  "picks": [
+   {
+    "team": "Minnesota Lynx",
+    "player": "Brandy Reed",
+    "from": "Phoenix Mercury"
+   },
+   {
+    "team": "Minnesota Lynx",
+    "player": "Kim Williams",
+    "from": "Utah Starzz"
+   },
+   {
+    "team": "Minnesota Lynx",
+    "player": "Octavia Blue",
+    "from": "Los Angeles Sparks"
+   },
+   {
+    "team": "Minnesota Lynx",
+    "player": "Adia Barnes",
+    "from": "Sacramento Monarchs"
+   },
+   {
+    "team": "Orlando Miracle",
+    "player": "Andrea Congreaves",
+    "from": "Charlotte Sting"
+   },
+   {
+    "team": "Orlando Miracle",
+    "player": "Kisha Ford",
+    "from": "New York Liberty"
+   },
+   {
+    "team": "Orlando Miracle",
+    "player": "Yolanda Moore",
+    "from": "Houston Comets"
+   },
+   {
+    "team": "Orlando Miracle",
+    "player": "Adrienne Johnson",
+    "from": "Cleveland Rockers"
+   }
+  ],
+  "records": {
+   "Minnesota Lynx": [
+    "15-17",
+    false
+   ],
+   "Orlando Miracle": [
+    "15-17",
+    false
+   ]
+  },
+  "src": [
+   "https://en.wikipedia.org/wiki/WNBA_expansion_draft",
+   "https://en.wikipedia.org/wiki/1999_WNBA_season"
+  ]
+ },
+ {
+  "year": 2000,
+  "season": 2000,
+  "teams": [
+   "Indiana Fever",
+   "Miami Sol",
+   "Portland Fire",
+   "Seattle Storm"
+  ],
+  "protect": null,
+  "note": "",
+  "picks": [
+   {
+    "team": "Indiana Fever",
+    "player": "Gordana Grubin",
+    "from": "Los Angeles Sparks"
+   },
+   {
+    "team": "Indiana Fever",
+    "player": "Stephanie McCarthy",
+    "from": "Charlotte Sting"
+   },
+   {
+    "team": "Indiana Fever",
+    "player": "Rita Williams",
+    "from": "Washington Mystics"
+   },
+   {
+    "team": "Indiana Fever",
+    "player": "Kara Wolters",
+    "from": "Houston Comets"
+   },
+   {
+    "team": "Indiana Fever",
+    "player": "Chantel Tremitiere",
+    "from": "Utah Starzz"
+   },
+   {
+    "team": "Miami Sol",
+    "player": "Kate Starbird",
+    "from": "Sacramento Monarchs"
+   },
+   {
+    "team": "Miami Sol",
+    "player": "Sandy Brondello",
+    "from": "Detroit Shock"
+   },
+   {
+    "team": "Miami Sol",
+    "player": "Debbie Black",
+    "from": "Utah Starzz"
+   },
+   {
+    "team": "Miami Sol",
+    "player": "Sharon Manning",
+    "from": "Charlotte Sting"
+   },
+   {
+    "team": "Miami Sol",
+    "player": "Lesley Brown",
+    "from": "Detroit Shock"
+   },
+   {
+    "team": "Miami Sol",
+    "player": "Yolanda Moore",
+    "from": "Orlando Miracle"
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Alisa Burras",
+    "from": "Cleveland Rockers"
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Sophia Witherspoon",
+    "from": "New York Liberty"
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Tari Phillips",
+    "from": "Orlando Miracle"
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Coquese Washington",
+    "from": "New York Liberty"
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Molly Goodenbour",
+    "from": "Sacramento Monarchs"
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Jamila Wideman",
+    "from": "Cleveland Rockers"
+   },
+   {
+    "team": "Seattle Storm",
+    "player": "Edna Campbell",
+    "from": "Phoenix Mercury"
+   },
+   {
+    "team": "Seattle Storm",
+    "player": "Sonja Henning",
+    "from": "Houston Comets"
+   },
+   {
+    "team": "Seattle Storm",
+    "player": "Nina Bjedov",
+    "from": "Los Angeles Sparks"
+   },
+   {
+    "team": "Seattle Storm",
+    "player": "Toni Foster",
+    "from": "Phoenix Mercury"
+   },
+   {
+    "team": "Seattle Storm",
+    "player": "Angela Aycock",
+    "from": "Minnesota Lynx"
+   },
+   {
+    "team": "Seattle Storm",
+    "player": "Charmin Smith",
+    "from": "Minnesota Lynx"
+   }
+  ],
+  "records": {
+   "Indiana Fever": [
+    "9-23",
+    false
+   ],
+   "Miami Sol": [
+    "13-19",
+    false
+   ],
+   "Portland Fire": [
+    "10-22",
+    false
+   ],
+   "Seattle Storm": [
+    "6-26",
+    false
+   ]
+  },
+  "src": [
+   "https://en.wikipedia.org/wiki/WNBA_expansion_draft",
+   "https://en.wikipedia.org/wiki/2000_WNBA_season"
+  ]
+ },
+ {
+  "year": 2005,
+  "season": 2006,
+  "teams": [
+   "Chicago Sky"
+  ],
+  "protect": null,
+  "note": "Held in November 2005, one player from each of the 13 teams.",
+  "picks": [
+   {
+    "team": "Chicago Sky",
+    "player": "Jia Perkins",
+    "from": "Charlotte Sting"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Brooke Wyckoff",
+    "from": "Connecticut Sun"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Elaine Powell",
+    "from": "Detroit Shock"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Kiesha Brown",
+    "from": "Houston Comets"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Deanna Jackson",
+    "from": "Indiana Fever"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Laura Macchi",
+    "from": "Los Angeles Sparks"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Stacey Lovelace-Tolbert",
+    "from": "Minnesota Lynx"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "DeTrina White",
+    "from": "New York Liberty"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Ashley Robinson",
+    "from": "Phoenix Mercury"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Chelsea Newton",
+    "from": "Sacramento Monarchs"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Bernadette Ngoyisa",
+    "from": "San Antonio Silver Stars"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Francesca Zara",
+    "from": "Seattle Storm"
+   },
+   {
+    "team": "Chicago Sky",
+    "player": "Stacey Dales-Schuman",
+    "from": "Washington Mystics"
+   }
+  ],
+  "records": {
+   "Chicago Sky": [
+    "5-29",
+    false
+   ]
+  },
+  "src": [
+   "https://en.wikipedia.org/wiki/WNBA_expansion_draft",
+   "https://en.wikipedia.org/wiki/2006_WNBA_season"
+  ]
+ },
+ {
+  "year": 2008,
+  "season": 2008,
+  "teams": [
+   "Atlanta Dream"
+  ],
+  "protect": null,
+  "note": "Held in February 2008, one player from each of the 13 teams.",
+  "picks": [
+   {
+    "team": "Atlanta Dream",
+    "player": "Carla Thomas",
+    "from": "Chicago Sky"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Érika de Souza",
+    "from": "Connecticut Sun"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Katie Feenstra",
+    "from": "Detroit Shock"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Roneeka Hodges",
+    "from": "Houston Comets"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Ann Strother",
+    "from": "Indiana Fever"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "LaToya Thomas",
+    "from": "Los Angeles Sparks"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Kristen Mann",
+    "from": "Minnesota Lynx"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Ann Wauters",
+    "from": "New York Liberty"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Jennifer Lacy",
+    "from": "Phoenix Mercury"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Kristin Haynie",
+    "from": "Sacramento Monarchs"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Chantelle Anderson",
+    "from": "San Antonio Silver Stars"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Betty Lennox",
+    "from": "Seattle Storm"
+   },
+   {
+    "team": "Atlanta Dream",
+    "player": "Yelena Leuchanka",
+    "from": "Washington Mystics"
+   }
+  ],
+  "records": {
+   "Atlanta Dream": [
+    "4-30",
+    false
+   ]
+  },
+  "src": [
+   "https://en.wikipedia.org/wiki/WNBA_expansion_draft",
+   "https://en.wikipedia.org/wiki/2008_WNBA_season"
+  ]
+ },
+ {
+  "year": 2024,
+  "season": 2025,
+  "teams": [
+   "Golden State Valkyries"
+  ],
+  "protect": 6,
+  "note": "Held in December 2024. Seattle had no pick taken.",
+  "picks": [
+   {
+    "team": "Golden State Valkyries",
+    "player": "Iliana Rupert",
+    "from": "Atlanta Dream"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "María Conde",
+    "from": "Chicago Sky"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "Veronica Burton",
+    "from": "Connecticut Sun"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "Carla Leite",
+    "from": "Dallas Wings"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "Temi Fagbenle",
+    "from": "Indiana Fever"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "Kate Martin",
+    "from": "Las Vegas Aces"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "Stephanie Talbot",
+    "from": "Los Angeles Sparks"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "Cecilia Zandalasini",
+    "from": "Minnesota Lynx"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "Kayla Thornton",
+    "from": "New York Liberty"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "Monique Billings",
+    "from": "Phoenix Mercury"
+   },
+   {
+    "team": "Golden State Valkyries",
+    "player": "Julie Vanloo",
+    "from": "Washington Mystics"
+   }
+  ],
+  "records": {
+   "Golden State Valkyries": [
+    "23-21",
+    true
+   ]
+  },
+  "src": [
+   "https://valkyries.wnba.com/news/valkyries-announce-expansion-draft-selections-20241206",
+   "https://en.wikipedia.org/wiki/2025_WNBA_season"
+  ],
+  "replay": "protection-board-2024.html"
+ },
+ {
+  "year": 2026,
+  "season": 2026,
+  "teams": [
+   "Portland Fire",
+   "Toronto Tempo"
+  ],
+  "protect": 5,
+  "note": "Held in April 2026, two rounds. Chicago traded picks to both teams, so neither took a Chicago player.",
+  "picks": [
+   {
+    "team": "Portland Fire",
+    "player": "Bridget Carleton",
+    "from": "Minnesota",
+    "pick": 1
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Julie Allemand",
+    "from": "Los Angeles",
+    "pick": 2
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Carla Leite",
+    "from": "Golden State",
+    "pick": 3
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Nyara Sabally",
+    "from": "New York",
+    "pick": 4
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Luisa Geiselsöder",
+    "from": "Dallas",
+    "pick": 5
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Marina Mabrey",
+    "from": "Connecticut",
+    "pick": 6
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Emily Engstler",
+    "from": "Washington",
+    "pick": 7
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Aaliyah Nye",
+    "from": "Las Vegas",
+    "pick": 8
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Maya Caldwell",
+    "from": "Atlanta",
+    "pick": 9
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Alexa Held",
+    "from": "Phoenix",
+    "pick": 10
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Chloe Bibby",
+    "from": "Indiana",
+    "pick": 11
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "María Conde",
+    "from": "Golden State",
+    "pick": 13
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Haley Jones",
+    "from": "Dallas",
+    "pick": 14
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Maria Kliundikova",
+    "from": "Minnesota",
+    "pick": 15
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Nyadiew Puoch",
+    "from": "Atlanta",
+    "pick": 16
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Adja Kane",
+    "from": "New York",
+    "pick": 17
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Sarah Ashlee Barker",
+    "from": "Los Angeles",
+    "pick": 18
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Nikolina Milić",
+    "from": "Connecticut",
+    "pick": 19
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Sug Sutton",
+    "from": "Washington",
+    "pick": 20
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Kitija Laksa",
+    "from": "Phoenix",
+    "pick": 21
+   },
+   {
+    "team": "Toronto Tempo",
+    "player": "Kristy Wallace",
+    "from": "Indiana",
+    "pick": 23
+   },
+   {
+    "team": "Portland Fire",
+    "player": "Nika Mühl",
+    "from": "Seattle",
+    "pick": 24
+   }
+  ],
+  "records": {
+   "Portland Fire": [
+    "17-27",
+    false
+   ],
+   "Toronto Tempo": [
+    "11-33",
+    false
+   ]
+  },
+  "src": [
+   "https://www.wnba.com/news/wnba-expansion-draft-2026-results",
+   "https://en.wikipedia.org/wiki/2026_WNBA_season"
+  ],
+  "replay": "protection-board-2026.html"
+ }
+]

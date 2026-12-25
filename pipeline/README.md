@@ -18,6 +18,7 @@ python3 gen_boards.py .. ..
 python3 -I gen_real.py ..
 python3 -I gen_teams.py ..
 python3 -I gen_players.py ..
+python3 -I gen_history.py ..
 ```
 
 - `test_model.py` checks the model still reproduces the original 2028 board (220 players, exact).
@@ -32,6 +33,8 @@ python3 -I gen_players.py ..
   from the data baked into the three future boards. Run it last.
 - `gen_players.py` builds `players.html` (search a player) and `data.html` (spreadsheet downloads and
   notable numbers) from the same data. Run it after `gen_teams.py`.
+- `gen_history.py` builds `history.html` (every past expansion draft) from `data/history/drafts.json`,
+  which lists a source for each draft.
 
 ## Monthly refresh
 

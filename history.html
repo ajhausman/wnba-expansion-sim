@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f1115"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Expansion draft history - WNBA Expansion Draft Simulator</title>
+<meta name="description" content="Every WNBA expansion draft since 1998: who each new team took and how its first season went.">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--ink:#e8eaf0;--dim:#9aa3b2;
+--accent:#4da3ff;--good:#6ee7b7;--warn:#f0c078}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:48px 20px 90px}
+h1{font-size:38px;margin:0 0 8px;letter-spacing:-.025em;line-height:1.12}
+h2{font-size:22px;margin:38px 0 12px;letter-spacing:-.01em}
+.lede{font-size:18px;color:#c3cad6;margin:0 0 26px}
+.banner{background:#1c1408;border:1px solid #4a3a12;border-left:3px solid #c99a2e;
+padding:14px 17px;border-radius:9px;margin:0 0 28px;font-size:14px;color:#e8d9b8}
+.banner b{color:#f5c451}
+.grid{display:grid;gap:13px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:11px;
+padding:18px 20px;text-decoration:none;color:inherit;transition:border-color .15s}
+a.card:hover{border-color:var(--accent)}
+a.card.soon{opacity:.9}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ct h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap;
+letter-spacing:.05em}
+.t-ready{background:#123a2a;color:var(--good)}
+.t-prov{background:#3a3012;color:var(--warn)}
+.t-res{background:#1c2b3d;color:#9ec9f0}
+.cd{color:var(--dim);font-size:14.5px;margin-top:7px}
+ul{padding-left:20px}li{margin:6px 0}
+.small{color:var(--dim);font-size:14px}
+code{background:#1c212b;padding:2px 6px;border-radius:4px;font-size:13px}
+footer{color:var(--dim);font-size:13.5px;margin-top:48px;padding-top:20px;
+border-top:1px solid var(--line)}
+footer a{color:var(--accent)}
+/* light mode: follows the device setting */
+@media (prefers-color-scheme: light){
+:root{--bg:#f5f6f8;--card:#fff;--line:#d3d8e0;--ink:#16191f;--dim:#525c6b;--accent:#0a5fc2;
+--good:#0b6e45;--warn:#8a5600;--bad:#b02020;--rot:#4a5262;--fringe:#5c6371}
+.banner{background:#fff7e6;border-color:#e8c97a;border-left-color:#c99a2e;color:#4a3a12}.banner b{color:#7a5200}
+.err,.warnbox{background:#fdecec;border-color:#efb3b3;color:#8a1c1c}.err{border-left-color:#c04a4a}
+.how{background:#eaf3fd;border-color:#b9d5f2;border-left-color:var(--accent);color:#173a5c}
+.step{background:#fff}.step b{color:#5d6675}.step.on{background:#eaf3fd}
+.step.done{border-color:#6fb592;color:#0b6e45}
+.bar{background:#fff}.prog .track,.pbar{background:#e1e5eb}
+button,select,input,textarea,.psearch,.opt{background:#fff}
+button.primary{background:#0a5fc2;border-color:#0a5fc2;color:#fff}
+button.go{background:#0b7a4b;border-color:#0b7a4b;color:#fff}
+button.warn{border-color:#e0a3a3}
+.seg button{background:#eef1f5}.seg button.on{background:#0a5fc2;color:#fff}
+.card.done{border-color:#6fb592}.card.agreed{border-left-color:#6fb592}
+.owner,.t-res{background:#e5f0fc;color:#0d4a8a;border-color:#a9cbee}
+.cnt{background:#f1f3f6}.cnt.full{background:#e3f5ec;border-color:#6fb592}
+.cnt.over{background:#fdecec;border-color:#efb3b3}.cnt.over b,.full5{color:#b02020}
+.note,.lede{color:#363d48}
+td{border-bottom-color:#e6e9ee}tr.pick:hover{background:#f0f3f7}
+tr.on,.opt.on{background:#e3f5ec!important}tr.taken{background:#fdf1dc!important}
+tr.taken td:first-child{box-shadow:inset 3px 0 0 #c98a1e}
+tr.sep td{background:#eef1f5;color:#0b6e45}tr.sep.dim td{color:#525c6b}
+.box,.radio{border-color:#7a8291}tr.on .box:after{border-color:#fff}
+tr.taken .box{background:#c98a1e;border-color:#c98a1e}
+.tROTATION,.tFRINGE{color:#fff}
+.tag.lock{background:#e3f5ec;color:#0b6e45;border-color:#8fcaa9}
+.tag.core{background:#f1eafe;color:#5a2db3;border-color:#c7b2f0}
+.tag.draft{background:#e3f4f9;color:#0d5f78;border-color:#9fd1e0}
+.tag.sug{background:#fbf8dc;color:#665c00;border-color:#d9d18a}
+.tag.fa{background:#fbe9f8;color:#8a2a7c;border-color:#e3b1da}
+.tag.car{background:#e6f2fa;color:#125a85;border-color:#a7cde6}
+.tag.pufa{background:#fdf1dc;color:#7a4c00;border-color:#e3c08a}
+.conf-high,.conf-High,.t-ready,.b-agreed{background:#e3f5ec;color:#0b6e45}
+.conf-medium,.conf-Medium,.t-prov,.b-majority{background:#fbf3dc;color:#7a5200}
+.conf-low,.conf-Low,.b-split{background:#fdecec;color:#b02020}
+.flag.err{background:#fdecec;border-color:#efb3b3}.flag.warn{background:#fdf1dc;border-color:#e3c08a}
+.flag.ok,.okbox{background:#e3f5ec;border-color:#8fcaa9}.okbox{color:#0b5c3a}
+.chip{background:#e5f0fc;border-color:#a9cbee;color:#0d3f73}.chip button{color:#0a5fc2}
+.roster{background:#f8f9fb}textarea::placeholder{color:#6b7380}
+.sres{box-shadow:0 8px 24px #0002}tr.flash td{background:#dbe8fb!important}
+code{background:#eef1f5}.box b{color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.35)}
+.vsm{background:#f1f3f6}
+tr.unlikely{opacity:1}tr.unlikely td{color:#3d4450}tr.unlikely .sub{color:#4f5763}
+tr.unlikely .nm{color:#3d4450}
+}
+
+/* color pass */
+:root{--c-future:#ff8a3d;--c-check:#2ec4b6;--c-replay:#b794f6;--c-settle:#5aa9ff}
+.hero{background:linear-gradient(135deg,#ff6b35 0%,#e8366f 55%,#7b3ff2 100%);border-radius:16px;padding:30px 26px 24px;margin:0 0 10px;color:#fff}
+.hero h1{color:#fff}.hero .lede{color:#fff;font-weight:500;margin:0 0 10px}.hero .small{color:#fff;opacity:.95;margin:0}
+h2.s-future,h2.s-check,h2.s-replay,h2.s-settle{display:flex;align-items:center;gap:10px}
+h2.s-future:before,h2.s-check:before,h2.s-replay:before,h2.s-settle:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--c)}
+.s-future{--c:var(--c-future)}.s-check{--c:var(--c-check)}.s-replay{--c:var(--c-replay)}.s-settle{--c:var(--c-settle)}
+.grid.s-future a.card,.grid.s-check a.card,.grid.s-replay a.card,.grid.s-settle a.card{border-left:5px solid var(--c)}
+.grid a.card:hover{border-color:var(--c,var(--accent));box-shadow:0 0 0 1px var(--c,var(--accent))}
+.grid .card h3{color:var(--c,var(--ink))}
+ol.steps{padding-left:22px}ol.steps li::marker{color:var(--c-future);font-weight:800}
+@media (prefers-color-scheme: light){
+:root{--c-future:#c2410c;--c-check:#0f766e;--c-replay:#6d28d9;--c-settle:#1d4ed8}
+}
+.grid.modes{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.s-modes{--c:#ff5d8f}.grid.modes .m1{--c:var(--c-check)}.grid.modes .m2{--c:var(--c-settle)}.grid.modes .m3{--c:var(--c-future)}.grid.modes .m4{--c:var(--c-replay)}
+.grid.modes a.card{border-left:5px solid var(--c)}
+h2.s-modes{display:flex;align-items:center;gap:10px}h2.s-modes:before{content:"";width:6px;height:22px;border-radius:3px;background:#ff5d8f}
+@media (prefers-color-scheme: light){h2.s-modes:before{background:#be185d}}
+.mytable{width:100%;border-collapse:collapse;font-size:15px}.mytable th,.mytable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.mytable th{color:var(--dim);font-size:13px}
+</style>
+<style>
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:13px}td.num{text-align:right}
+.scroll{overflow-x:auto}
+.yr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c-replay);border-radius:11px;padding:16px 20px;margin:0 0 14px}
+.yr h3{margin:0 0 6px;font-size:19px;color:var(--c-replay)}
+.meta{color:var(--dim);font-size:13.5px}
+main a{color:var(--accent)}
+</style>
+</head><body><main class="wrap">
+<p class="small"><a href="./">Home</a></p>
+<header class="hero">
+<h1>Expansion draft history</h1>
+<p class="lede">Every WNBA expansion draft since 1998: who each new team took, and how year one went.</p>
+</header>
+<h2>Quick facts</h2>
+<ul><li>13 new teams since 1998. 1 made the playoffs in year one.</li><li>Together they won 33% of their first-season games.</li><li>Best start: Detroit Shock, 17-13 in 1998. Worst: Washington Mystics, 3-27 in 1998.</li></ul>
+<h2>First seasons</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="First seasons"><table><thead><tr><th scope="col">Draft</th><th scope="col">New team</th><th scope="col">Players taken</th><th scope="col">Year-one record</th><th scope="col">Playoffs</th></tr></thead>
+<tbody><tr><td>1998</td><td><a href="#d1998">Detroit Shock</a></td><td class="num">4</td><td class="num">17-13</td><td>No</td></tr><tr><td>1998</td><td><a href="#d1998">Washington Mystics</a></td><td class="num">4</td><td class="num">3-27</td><td>No</td></tr><tr><td>1999</td><td><a href="#d1999">Minnesota Lynx</a></td><td class="num">4</td><td class="num">15-17</td><td>No</td></tr><tr><td>1999</td><td><a href="#d1999">Orlando Miracle</a></td><td class="num">4</td><td class="num">15-17</td><td>No</td></tr><tr><td>2000</td><td><a href="#d2000">Indiana Fever</a></td><td class="num">5</td><td class="num">9-23</td><td>No</td></tr><tr><td>2000</td><td><a href="#d2000">Miami Sol</a></td><td class="num">6</td><td class="num">13-19</td><td>No</td></tr><tr><td>2000</td><td><a href="#d2000">Portland Fire</a></td><td class="num">6</td><td class="num">10-22</td><td>No</td></tr><tr><td>2000</td><td><a href="#d2000">Seattle Storm</a></td><td class="num">6</td><td class="num">6-26</td><td>No</td></tr><tr><td>2005</td><td><a href="#d2005">Chicago Sky</a></td><td class="num">13</td><td class="num">5-29</td><td>No</td></tr><tr><td>2008</td><td><a href="#d2008">Atlanta Dream</a></td><td class="num">13</td><td class="num">4-30</td><td>No</td></tr><tr><td>2024</td><td><a href="#d2024">Golden State Valkyries</a></td><td class="num">11</td><td class="num">23-21</td><td>Yes</td></tr><tr><td>2026</td><td><a href="#d2026">Portland Fire</a></td><td class="num">11</td><td class="num">17-27</td><td>No</td></tr><tr><td>2026</td><td><a href="#d2026">Toronto Tempo</a></td><td class="num">11</td><td class="num">11-33</td><td>No</td></tr></tbody></table></div>
+<h2>Every draft</h2>
+<section class="yr" id="d1998"><h3>1998: Detroit Shock and Washington Mystics</h3>
+<p class="meta">Protection count not listed in the source. Each team also got two players before the draft (allocations), not listed here.</p><p>Detroit Shock went 17-13 in 1998. Washington Mystics went 3-27 in 1998.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="1998 picks"><table><thead><tr><th scope="col">New team</th><th scope="col">Player</th><th scope="col">From</th></tr></thead><tbody><tr><td>Detroit Shock</td><td>Rhonda Blades</td><td>New York Liberty</td></tr><tr><td>Detroit Shock</td><td>Tajama Abraham</td><td>Sacramento Monarchs</td></tr><tr><td>Detroit Shock</td><td>Tara Williams</td><td>Phoenix Mercury</td></tr><tr><td>Detroit Shock</td><td>Lynette Woodard</td><td>Cleveland Rockers</td></tr><tr><td>Washington Mystics</td><td>Heidi Burge</td><td>Los Angeles Sparks</td></tr><tr><td>Washington Mystics</td><td>Penny Moore</td><td>Charlotte Sting</td></tr><tr><td>Washington Mystics</td><td>Deborah Carter</td><td>Utah Starzz</td></tr><tr><td>Washington Mystics</td><td>Tammy Jackson</td><td>Houston Comets</td></tr></tbody></table></div>
+<p class="meta">Sources: <a href="https://en.wikipedia.org/wiki/WNBA_expansion_draft">en.wikipedia.org</a> <a href="https://en.wikipedia.org/wiki/1998_WNBA_season">en.wikipedia.org</a></p></section>
+<section class="yr" id="d1999"><h3>1999: Minnesota Lynx and Orlando Miracle</h3>
+<p class="meta">Protection count not listed in the source. Each team also got players before the draft (allocations), not listed here.</p><p>Minnesota Lynx went 15-17 in 1999. Orlando Miracle went 15-17 in 1999.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="1999 picks"><table><thead><tr><th scope="col">New team</th><th scope="col">Player</th><th scope="col">From</th></tr></thead><tbody><tr><td>Minnesota Lynx</td><td>Brandy Reed</td><td>Phoenix Mercury</td></tr><tr><td>Minnesota Lynx</td><td>Kim Williams</td><td>Utah Starzz</td></tr><tr><td>Minnesota Lynx</td><td>Octavia Blue</td><td>Los Angeles Sparks</td></tr><tr><td>Minnesota Lynx</td><td>Adia Barnes</td><td>Sacramento Monarchs</td></tr><tr><td>Orlando Miracle</td><td>Andrea Congreaves</td><td>Charlotte Sting</td></tr><tr><td>Orlando Miracle</td><td>Kisha Ford</td><td>New York Liberty</td></tr><tr><td>Orlando Miracle</td><td>Yolanda Moore</td><td>Houston Comets</td></tr><tr><td>Orlando Miracle</td><td>Adrienne Johnson</td><td>Cleveland Rockers</td></tr></tbody></table></div>
+<p class="meta">Sources: <a href="https://en.wikipedia.org/wiki/WNBA_expansion_draft">en.wikipedia.org</a> <a href="https://en.wikipedia.org/wiki/1999_WNBA_season">en.wikipedia.org</a></p></section>
+<section class="yr" id="d2000"><h3>2000: Indiana Fever and Miami Sol and Portland Fire and Seattle Storm</h3>
+<p class="meta">Protection count not listed in the source. </p><p>Indiana Fever went 9-23 in 2000. Miami Sol went 13-19 in 2000. Portland Fire went 10-22 in 2000. Seattle Storm went 6-26 in 2000.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="2000 picks"><table><thead><tr><th scope="col">New team</th><th scope="col">Player</th><th scope="col">From</th></tr></thead><tbody><tr><td>Indiana Fever</td><td>Gordana Grubin</td><td>Los Angeles Sparks</td></tr><tr><td>Indiana Fever</td><td>Stephanie McCarthy</td><td>Charlotte Sting</td></tr><tr><td>Indiana Fever</td><td>Rita Williams</td><td>Washington Mystics</td></tr><tr><td>Indiana Fever</td><td>Kara Wolters</td><td>Houston Comets</td></tr><tr><td>Indiana Fever</td><td>Chantel Tremitiere</td><td>Utah Starzz</td></tr><tr><td>Miami Sol</td><td>Kate Starbird</td><td>Sacramento Monarchs</td></tr><tr><td>Miami Sol</td><td>Sandy Brondello</td><td>Detroit Shock</td></tr><tr><td>Miami Sol</td><td>Debbie Black</td><td>Utah Starzz</td></tr><tr><td>Miami Sol</td><td>Sharon Manning</td><td>Charlotte Sting</td></tr><tr><td>Miami Sol</td><td>Lesley Brown</td><td>Detroit Shock</td></tr><tr><td>Miami Sol</td><td>Yolanda Moore</td><td>Orlando Miracle</td></tr><tr><td>Portland Fire</td><td>Alisa Burras</td><td>Cleveland Rockers</td></tr><tr><td>Portland Fire</td><td>Sophia Witherspoon</td><td>New York Liberty</td></tr><tr><td>Portland Fire</td><td>Tari Phillips</td><td>Orlando Miracle</td></tr><tr><td>Portland Fire</td><td>Coquese Washington</td><td>New York Liberty</td></tr><tr><td>Portland Fire</td><td>Molly Goodenbour</td><td>Sacramento Monarchs</td></tr><tr><td>Portland Fire</td><td>Jamila Wideman</td><td>Cleveland Rockers</td></tr><tr><td>Seattle Storm</td><td>Edna Campbell</td><td>Phoenix Mercury</td></tr><tr><td>Seattle Storm</td><td>Sonja Henning</td><td>Houston Comets</td></tr><tr><td>Seattle Storm</td><td>Nina Bjedov</td><td>Los Angeles Sparks</td></tr><tr><td>Seattle Storm</td><td>Toni Foster</td><td>Phoenix Mercury</td></tr><tr><td>Seattle Storm</td><td>Angela Aycock</td><td>Minnesota Lynx</td></tr><tr><td>Seattle Storm</td><td>Charmin Smith</td><td>Minnesota Lynx</td></tr></tbody></table></div>
+<p class="meta">Sources: <a href="https://en.wikipedia.org/wiki/WNBA_expansion_draft">en.wikipedia.org</a> <a href="https://en.wikipedia.org/wiki/2000_WNBA_season">en.wikipedia.org</a></p></section>
+<section class="yr" id="d2005"><h3>2005: Chicago Sky</h3>
+<p class="meta">Protection count not listed in the source. Held in November 2005, one player from each of the 13 teams.</p><p>Chicago Sky went 5-29 in 2006.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="2005 picks"><table><thead><tr><th scope="col">Player</th><th scope="col">From</th></tr></thead><tbody><tr><td>Jia Perkins</td><td>Charlotte Sting</td></tr><tr><td>Brooke Wyckoff</td><td>Connecticut Sun</td></tr><tr><td>Elaine Powell</td><td>Detroit Shock</td></tr><tr><td>Kiesha Brown</td><td>Houston Comets</td></tr><tr><td>Deanna Jackson</td><td>Indiana Fever</td></tr><tr><td>Laura Macchi</td><td>Los Angeles Sparks</td></tr><tr><td>Stacey Lovelace-Tolbert</td><td>Minnesota Lynx</td></tr><tr><td>DeTrina White</td><td>New York Liberty</td></tr><tr><td>Ashley Robinson</td><td>Phoenix Mercury</td></tr><tr><td>Chelsea Newton</td><td>Sacramento Monarchs</td></tr><tr><td>Bernadette Ngoyisa</td><td>San Antonio Silver Stars</td></tr><tr><td>Francesca Zara</td><td>Seattle Storm</td></tr><tr><td>Stacey Dales-Schuman</td><td>Washington Mystics</td></tr></tbody></table></div>
+<p class="meta">Sources: <a href="https://en.wikipedia.org/wiki/WNBA_expansion_draft">en.wikipedia.org</a> <a href="https://en.wikipedia.org/wiki/2006_WNBA_season">en.wikipedia.org</a></p></section>
+<section class="yr" id="d2008"><h3>2008: Atlanta Dream</h3>
+<p class="meta">Protection count not listed in the source. Held in February 2008, one player from each of the 13 teams.</p><p>Atlanta Dream went 4-30 in 2008.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="2008 picks"><table><thead><tr><th scope="col">Player</th><th scope="col">From</th></tr></thead><tbody><tr><td>Carla Thomas</td><td>Chicago Sky</td></tr><tr><td>Érika de Souza</td><td>Connecticut Sun</td></tr><tr><td>Katie Feenstra</td><td>Detroit Shock</td></tr><tr><td>Roneeka Hodges</td><td>Houston Comets</td></tr><tr><td>Ann Strother</td><td>Indiana Fever</td></tr><tr><td>LaToya Thomas</td><td>Los Angeles Sparks</td></tr><tr><td>Kristen Mann</td><td>Minnesota Lynx</td></tr><tr><td>Ann Wauters</td><td>New York Liberty</td></tr><tr><td>Jennifer Lacy</td><td>Phoenix Mercury</td></tr><tr><td>Kristin Haynie</td><td>Sacramento Monarchs</td></tr><tr><td>Chantelle Anderson</td><td>San Antonio Silver Stars</td></tr><tr><td>Betty Lennox</td><td>Seattle Storm</td></tr><tr><td>Yelena Leuchanka</td><td>Washington Mystics</td></tr></tbody></table></div>
+<p class="meta">Sources: <a href="https://en.wikipedia.org/wiki/WNBA_expansion_draft">en.wikipedia.org</a> <a href="https://en.wikipedia.org/wiki/2008_WNBA_season">en.wikipedia.org</a></p></section>
+<section class="yr" id="d2024"><h3>2024: Golden State Valkyries</h3>
+<p class="meta">6 protected per team. Held in December 2024. Seattle had no pick taken.</p><p>Golden State Valkyries went 23-21 and made the playoffs in 2025.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="2024 picks"><table><thead><tr><th scope="col">Player</th><th scope="col">From</th></tr></thead><tbody><tr><td>Iliana Rupert</td><td>Atlanta Dream</td></tr><tr><td>María Conde</td><td>Chicago Sky</td></tr><tr><td>Veronica Burton</td><td>Connecticut Sun</td></tr><tr><td>Carla Leite</td><td>Dallas Wings</td></tr><tr><td>Temi Fagbenle</td><td>Indiana Fever</td></tr><tr><td>Kate Martin</td><td>Las Vegas Aces</td></tr><tr><td>Stephanie Talbot</td><td>Los Angeles Sparks</td></tr><tr><td>Cecilia Zandalasini</td><td>Minnesota Lynx</td></tr><tr><td>Kayla Thornton</td><td>New York Liberty</td></tr><tr><td>Monique Billings</td><td>Phoenix Mercury</td></tr><tr><td>Julie Vanloo</td><td>Washington Mystics</td></tr></tbody></table></div>
+<p><a class="play" href="protection-board-2024.html">Replay this draft</a></p><p class="meta">Sources: <a href="https://valkyries.wnba.com/news/valkyries-announce-expansion-draft-selections-20241206">valkyries.wnba.com</a> <a href="https://en.wikipedia.org/wiki/2025_WNBA_season">en.wikipedia.org</a></p></section>
+<section class="yr" id="d2026"><h3>2026: Portland Fire and Toronto Tempo</h3>
+<p class="meta">5 protected per team. Held in April 2026, two rounds. Chicago traded picks to both teams, so neither took a Chicago player.</p><p>Portland Fire went 17-27 in 2026. Toronto Tempo went 11-33 in 2026.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="2026 picks"><table><thead><tr><th scope="col">Pick</th><th scope="col">New team</th><th scope="col">Player</th><th scope="col">From</th></tr></thead><tbody><tr><td>1</td><td>Portland Fire</td><td>Bridget Carleton</td><td>Minnesota</td></tr><tr><td>2</td><td>Toronto Tempo</td><td>Julie Allemand</td><td>Los Angeles</td></tr><tr><td>3</td><td>Portland Fire</td><td>Carla Leite</td><td>Golden State</td></tr><tr><td>4</td><td>Toronto Tempo</td><td>Nyara Sabally</td><td>New York</td></tr><tr><td>5</td><td>Portland Fire</td><td>Luisa Geiselsöder</td><td>Dallas</td></tr><tr><td>6</td><td>Toronto Tempo</td><td>Marina Mabrey</td><td>Connecticut</td></tr><tr><td>7</td><td>Portland Fire</td><td>Emily Engstler</td><td>Washington</td></tr><tr><td>8</td><td>Toronto Tempo</td><td>Aaliyah Nye</td><td>Las Vegas</td></tr><tr><td>9</td><td>Portland Fire</td><td>Maya Caldwell</td><td>Atlanta</td></tr><tr><td>10</td><td>Toronto Tempo</td><td>Alexa Held</td><td>Phoenix</td></tr><tr><td>11</td><td>Portland Fire</td><td>Chloe Bibby</td><td>Indiana</td></tr><tr><td>13</td><td>Toronto Tempo</td><td>María Conde</td><td>Golden State</td></tr><tr><td>14</td><td>Portland Fire</td><td>Haley Jones</td><td>Dallas</td></tr><tr><td>15</td><td>Toronto Tempo</td><td>Maria Kliundikova</td><td>Minnesota</td></tr><tr><td>16</td><td>Portland Fire</td><td>Nyadiew Puoch</td><td>Atlanta</td></tr><tr><td>17</td><td>Toronto Tempo</td><td>Adja Kane</td><td>New York</td></tr><tr><td>18</td><td>Portland Fire</td><td>Sarah Ashlee Barker</td><td>Los Angeles</td></tr><tr><td>19</td><td>Toronto Tempo</td><td>Nikolina Milić</td><td>Connecticut</td></tr><tr><td>20</td><td>Portland Fire</td><td>Sug Sutton</td><td>Washington</td></tr><tr><td>21</td><td>Toronto Tempo</td><td>Kitija Laksa</td><td>Phoenix</td></tr><tr><td>23</td><td>Toronto Tempo</td><td>Kristy Wallace</td><td>Indiana</td></tr><tr><td>24</td><td>Portland Fire</td><td>Nika Mühl</td><td>Seattle</td></tr></tbody></table></div>
+<p><a class="play" href="protection-board-2026.html">Replay this draft</a></p><p class="meta">Sources: <a href="https://www.wnba.com/news/wnba-expansion-draft-2026-results">www.wnba.com</a> <a href="https://en.wikipedia.org/wiki/2026_WNBA_season">en.wikipedia.org</a></p></section>
+<footer>Picks come from Wikipedia's WNBA expansion draft page, and for 2024 and 2026 from the teams' and league's own announcements. Records come from each season's standings. Players a team got outside the draft (allocations) aren't listed. <a href="how-it-works.html">How the model works</a></footer>
+</main>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+</body></html>
