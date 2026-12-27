@@ -123,7 +123,7 @@ def build(DRAFT):
     s = sub(s, '<h2 style="margin-top:18px">Rules lab</h2>', '<h2 style="margin-top:18px">Rules lab</h2>\n  <div class="meta">' + G['rules'] + '</div>')
     s = sub(s, "const YEAR = 2029, EXPANSION = \"Detroit\";", f"const YEAR = {DRAFT}, EXPANSION = " + json.dumps(W) + ";\nconst REAL = " + json.dumps(REAL, ensure_ascii=False) + ", PELTON = " + json.dumps(PELTON, ensure_ascii=False) + ", PICKS_META = " + json.dumps(G['meta']) + ";")
     s = sub(s, "let PROT = 5, PUFA_ON = true;", f"let PROT = {N}, PUFA_ON = false;")
-    s = sub(s, "const rulesText = () => `${PROT} protected, free-agent pick ${PUFA_ON?'on':'off'}`" + " + (SKIP ? `, ${SKIP} skipped` : '') + (CAP_ON ? ', payroll cap on' : '');",
+    s = sub(s, "const rulesText = () => `${PROT} protected, free-agent pick ${PUFA_ON?'on':'off'}`" + " + (SKIP ? `, ${SKIP} skipped` : '') + (CAP_ON ? ', payroll cap on' : '') + (ROUNDS === 2 ? ', two rounds' : '');",
             "const rulesText = () => `${PROT} protected per team, the real " + str(DRAFT) + " rule`;")
     s = sub(s, "`${EXPANSION} enters in ${YEAR}. Each of the ${TEAMS.length} existing teams protects ${PROT}. Everyone else is exposed.`",
             "`" + W + " entered in " + str(DRAFT if DRAFT == 2026 else 2025) + ". Each of these ${TEAMS.length} teams could protect ${PROT}. Protect yours, then see who " + ("they" if DRAFT == 2026 else "it") + " really took.`")
