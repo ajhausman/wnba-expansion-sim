@@ -202,6 +202,10 @@ h2.withfriends{margin:22px 0 8px}
 .fitline{margin:6px 0 0;font-size:13.5px}.fitline .warn{color:#ff8a3d;font-weight:700}
 .hardtoggle{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-size:14.5px}
 @media (prefers-color-scheme: light){.fitline .warn{color:#b4471c}}
+#gmstyle{margin-left:8px}
+.chaosban{border-left:5px solid #b794f6}
+#qchaos{border-left-color:#ff5d8f}#qchaos b{color:#ff5d8f}
+@media (prefers-color-scheme: light){#qchaos{border-left-color:#be185d}#qchaos b{color:#be185d}.chaosban{border-left-color:#6d28d9}}
 /* color pass */
 body:before{content:"";display:block;height:6px;background:linear-gradient(90deg,#ff6b35,#e8366f 50%,#7b3ff2)}
 h1{background:linear-gradient(90deg,#ff8a3d,#ff5d8f 55%,#b794f6);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -275,6 +279,11 @@ tr.mine td{background:rgba(78,161,255,.12)}
 <div class="quick" id="modes">
   <h2>Pick a game mode</h2>
   <label class="hardtoggle"><input type="checkbox" id="hardmode"> Hard mode: the computer teams protect smarter and the computer drafts for need.</label>
+  <label class="hardtoggle">The new team's GM style
+    <select id="gmstyle" aria-label="The new team's GM style">
+      <option value="">Balanced</option><option value="now">Win now</option><option value="young">Youth movement</option><option value="cheap">Bargain hunter</option>
+    </select></label>
+  <p class="meta" id="stylenote">Balanced: takes the best player for the next few years.</p>
   <p class="meta">Want different rules? Set them in the <a href="#rulesctl" style="color:var(--accent)">rules lab</a> first.</p>
   <div class="qgrid">
     <button class="qbtn" id="qdraft"><b>Draft only</b><span>Protections are already set. You build the new team.</span><i>About 3 minutes</i></button>
@@ -284,6 +293,7 @@ tr.mine td{background:rgba(78,161,255,.12)}
     <button class="qbtn" id="qprotect"><b>Protect only</b><span>You choose who every team keeps. The computer drafts.</span><i>About 10 minutes</i></button>
     <button class="qbtn" id="pexp"><b>Surprise draft</b><span>Teams protect a little differently every time. You draft.</span><i>About 3 minutes</i></button>
     <button class="qbtn" id="qclock"><b>Shot clock</b><span>Draft only, with 20 seconds a pick. Run out and the computer picks.</span><i>About 5 minutes</i></button>
+    <button class="qbtn" id="qchaos"><b>Chaos draft</b><span>Random rules and a random GM style. Teams protect a little differently. You draft.</span><i>About 3 minutes</i></button>
     <button class="qbtn" id="qfull"><b>Full draft</b><span>Protect and draft yourself, alone or with friends.</span><i>20 minutes or more</i></button>
   </div>
 </div>
@@ -1101,10 +1111,11 @@ const gradeLetter = x => x >= 0.8 ? 'A' : x >= 0.6 ? 'B' : x >= 0.4 ? 'C' : x >=
 const projOf = p => p.proj ?? 6;
 function gradeModeName(){
   const h = hardOn() ? ' (hard)' : '';
-  if (S.gm && S.gm !== '*') return 'Protect your team' + h;
+  if (S.chaos) return 'Chaos draft';
+  if (S.gm && S.gm !== '*') return 'Protect your team' + h + styleTag();
   if (S.gm === '*') return 'Surprise draft' + h;
   if (S.quick === 'draft') return S.clockMode ? 'Shot clock' : 'Draft only';
-  if (S.quick === 'protect') return null;
+  if (S.quick === 'protect') return null;   // protect only: no grade, saved in history as 'Protect only'
   return 'Full draft';
 }
 function draftGrade(roster){
@@ -1137,7 +1148,7 @@ function draftGrade(roster){
 }
 function gmGrade(){
   const t = S.gm; if (!t || t === '*') return null;
-  const ps = p => (p.pick ?? p.value), likely = DATA[t].filter(p => p.likely && !p.ufa);
+  const ps = styleScore, likely = DATA[t].filter(p => p.likely && !p.ufa);
   const top = set => { const l = likely.filter(p => !set.has(p.name)).sort((a, b) => ps(b) - ps(a)); return l[0] || null; };
   const you = top(S.picked[t]), model = top(new Set(DATA[t].filter(isSug).map(p => p.name)));
   const lv = you ? you.value : 0, mv = model ? model.value : 0;
@@ -1192,7 +1203,7 @@ function capPay(d){ return Object.values(d).reduce((a, n) => a + ((byName[n] || 
 function capOk(d, t, n){ if (!CAP_ON) return true; const x = Object.assign({}, d, {[t]: n}); return capPay(x) <= 100; }
 // best open player for team t: pick score, boosted 25% for a short position in hard mode, and within the cap if it's on
 function smartPick(t, d){
-  const ps = p => (p.pick ?? p.value), fit = hardOn() ? rosterFit(d) : null;
+  const ps = styleScore, fit = hardOn() ? rosterFit(d) : null;
   const need = fit ? {G: 3 - fit.c.G, F: 3 - fit.c.F, C: 2 - fit.c.C} : {};
   const l = exposed(t).filter(p => !p.ufa && capOk(d, t, p.name))
     .map(p => [p, ps(p) * (fit && need[posGroup(p.pos)] > 0 ? 1.25 : 1)]).sort((a, b) => b[1] - a[1]);
@@ -1214,6 +1225,44 @@ function histRecord(roster, letter){
   try { localStorage.setItem(HIST_KEY, JSON.stringify(l.slice(0, 10))); } catch(e){}
 }
 
+/* ================= rival GM styles =================
+   How the computer's new team scores an open player when it drafts (Protect your team, Protect only, hard mode):
+   Balanced: pick score (tier, age, roster odds, how much the new team wants her).
+   Win now: projected Game Score per 36 this season, with a little pick score to break ties.
+   Youth movement: pick score x1.4 at 25 or younger, x1.0 at 26-27, x0.6 at 28 or older.
+   Bargain hunter: pick score per share of the cap (pay of 3% or less counts as 3%), scaled back to pick-score size. */
+const STYLES = {
+  '':    {name: 'Balanced', note: 'Balanced: takes the best player for the next few years.'},
+  now:   {name: 'Win now', note: 'Win now: takes whoever helps most this season, age be darned.'},
+  young: {name: 'Youth movement', note: 'Youth movement: wants players 25 and under, and passes on veterans.'},
+  cheap: {name: 'Bargain hunter', note: 'Bargain hunter: wants the most value for the money.'},
+};
+function styleScore(p){
+  const base = p.pick ?? p.value, st = S.style || '';
+  if (st === 'now') return (p.proj ?? 6) * 4 + base * 0.1;
+  if (st === 'young') return base * (p.age <= 25 ? 1.4 : p.age <= 27 ? 1.0 : 0.6);
+  if (st === 'cheap') return base * 12 / Math.max(p.sal || 6, 3);
+  return base;
+}
+const styleTag = () => S.style ? ' vs ' + STYLES[S.style].name : '';
+
+/* ================= chaos draft =================
+   Random rules: 3 to 7 protected, the free-agent pick on or off, a skipped team half the time, the payroll cap
+   about a third of the time, and a random GM style. Then a Surprise draft with those rules. */
+// leaving chaos puts the rules and GM style back to the defaults
+function chaosReset(){
+  PROT = 5; PUFA_ON = true; SKIP = ''; CAP_ON = false; S.style = ''; applyRules();
+  const g = document.getElementById('gmstyle'); if (g){ g.value = ''; document.getElementById('stylenote').textContent = STYLES[''].note; }
+}
+function chaosStart(){
+  const r = Math.random, teams = TEAMS.filter(t => DATA[t].length);
+  PROT = 3 + Math.floor(r() * 5); PUFA_ON = r() < 0.6; SKIP = r() < 0.5 ? teams[Math.floor(r() * teams.length)] : ''; CAP_ON = r() < 0.35;
+  S.style = ['', 'now', 'young', 'cheap'][Math.floor(r() * 4)];
+  applyRules(); expStart(); S.chaos = true; saveState();
+  document.getElementById('errbox').insertAdjacentHTML('afterbegin', `<div class="banner chaosban"><b>Chaos rules:</b> ${esc(rulesText())}.
+    The new team's GM style is ${esc(STYLES[S.style].name)}.</div>`);
+}
+
 /* ================= GM mode: play one team =================
    You protect one team. The computer protects the others: the model's order, with each player's value
    nudged up or down a little (about 15%) so close calls go different ways each game. Then it drafts for the
@@ -1231,7 +1280,7 @@ function gmProtect(){
   });
 }
 function fixFit(d, keep){
-  const ps = p => (p.pick ?? p.value);
+  const ps = styleScore;
   // fix short positions: swap in the open player of that position who costs the least pick score
     for (let k = 0; k < 4; k++){
       const fit = rosterFit(d); if (!fit.short.length) break;
@@ -1248,7 +1297,7 @@ function fixFit(d, keep){
     }
 }
 function gmDraft(){
-  const d = {}, ps = p => (p.pick ?? p.value);
+  const d = {}, ps = styleScore;
   if (hardOn()){
     // pick teams in order of their best open player, so the strongest needs get filled first
     const order = TEAMS.filter(t => exposed(t).some(p => !p.ufa)).sort((a, b) => Math.max(...exposed(b).map(ps)) - Math.max(...exposed(a).map(ps)));
@@ -1274,7 +1323,7 @@ function gmDraft(){
 }
 function gmReport(){
   if (!S.gm || S.gm === '*') return '';
-  const t = S.gm, took = curDraft()[t], p = byName[took], ps = q => (q.pick ?? q.value);
+  const t = S.gm, took = curDraft()[t], p = byName[took], ps = styleScore;
   const ex = exposed(t).filter(q => !q.ufa || S.pufas.Me === t).sort((a, b) => ps(b) - ps(a));
   const model = DATA[t].filter(isSug).map(q => q.name), mine = [...S.picked[t]];
   const diff = mine.filter(n => !model.includes(n));
@@ -1282,7 +1331,7 @@ function gmReport(){
   if (p){
     const rank = ex.findIndex(q => q.name === took) + 1;
     why = S.pufas.Me === t ? `She was their free-agent pick: her deal had ended, and she was the best free agent left anywhere.`
-      : rank === 1 ? `She was the most valuable player you left open to ${esc(EXPANSION)} (pick score ${ps(p).toFixed(0)}: her tier, age and how sure she is to stay on a roster).`
+      : rank === 1 ? `She was the most valuable player you left open to ${esc(EXPANSION)} (${S.style ? esc(STYLES[S.style].name) + ' score' : 'pick score'} ${ps(p).toFixed(0)}${S.style ? '' : ': her tier, age and how sure she is to stay on a roster'}).`
       : `She wasn't your highest-rated open player, but ${esc(EXPANSION)} liked her enough to take her over ${esc(ex[0].name)}.`;
     const next = ex.find(q => q.name !== took);
     alt = next ? `If you'd protected her, they'd most likely have taken ${esc(next.name)} (${ps(next).toFixed(0)}) instead.` : `If you'd protected her, they'd have had nobody left to take from you.`;
@@ -1299,14 +1348,14 @@ function gmReport(){
 }
 document.getElementById('gmteam').innerHTML += TEAMS.filter(t => DATA[t].length).map(t => `<option>${esc(t)}</option>`).join('');
 function expStart(){
-  S.clock = false; S.clockMode = false; S.challenge = null; S.quick = null; S.gm = '*'; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  if (S.chaos) chaosReset(); S.chaos = false; S.clock = false; S.clockMode = false; S.challenge = null; S.quick = null; S.gm = '*'; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = 'Computer'; S.picked[x] = new Set(); });
   S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   gmProtect(); setPhase('reveal');
 }
 document.getElementById('pexp').onclick = expStart;
 function gmStart(t){
-  S.clock = false; S.clockMode = false; S.challenge = null; S.quick = null; S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  if (S.chaos) chaosReset(); S.chaos = false; S.clock = false; S.clockMode = false; S.challenge = null; S.quick = null; S.gm = t; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; TEAMS.forEach(x => { S.assign[x] = x === t ? 'Me' : 'Computer'; S.picked[x] = new Set(); });
   S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   gmProtect(); setPhase('protect');
@@ -1321,7 +1370,7 @@ document.addEventListener('click', e => { if (e.target.id === 'gmagain') gmStart
    Protect only: you protect every team, then the computer drafts (same drafter as GM mode) and you land on compare.
    Draft only: the model's protections are filled in and you start at the draft step. */
 function quickStart(mode){
-  S.clock = false; S.clockMode = false; S.challenge = null; S.gm = null; S.quick = mode; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
+  if (S.chaos) chaosReset(); S.chaos = false; S.clock = false; S.clockMode = false; S.challenge = null; S.gm = null; S.quick = mode; S.gmSeed = Math.floor(Math.random() * 2147483647) || 1;
   S.people = ['Me']; S.assign = {}; S.drafts = {}; S.pufas = {}; S.deals = {}; S.me = 'Me'; S.drafter = 'Me';
   TEAMS.forEach(t => { S.assign[t] = 'Me'; S.picked[t] = mode === 'draft' ? new Set(DATA[t].filter(isSug).map(p => p.name)) : new Set(); });
   renderPeople();
@@ -1334,7 +1383,10 @@ function quickNote(){
 }
 document.getElementById('qprotect').onclick = () => quickStart('protect');
 document.getElementById('hardmode').onchange = e => { S.hard = e.target.checked; saveState(); };
-setTimeout(() => { document.getElementById('hardmode').checked = !!S.hard; }, 0);
+document.getElementById('gmstyle').onchange = e => { S.style = e.target.value; document.getElementById('stylenote').textContent = STYLES[S.style].note; saveState(); };
+document.getElementById('qchaos').onclick = chaosStart;
+setTimeout(() => { document.getElementById('hardmode').checked = !!S.hard;
+  document.getElementById('gmstyle').value = S.style || ''; document.getElementById('stylenote').textContent = STYLES[S.style || ''].note; }, 0);
 document.getElementById('qfull').onclick = () => { const h = document.getElementById('fullsetup'); h.scrollIntoView({behavior: 'smooth'}); document.getElementById('pname').focus({preventScroll: true}); };
 document.getElementById('qdraft').onclick = () => quickStart('draft');
 document.addEventListener('click', e => {
@@ -1344,7 +1396,7 @@ setTimeout(() => {
   const q = new URLSearchParams(location.search).get('quick');
   if (!q) return;
   history.replaceState(null, '', location.pathname + location.hash);
-  if (q === 'protect' || q === 'draft') quickStart(q); else if (q === 'new') expStart(); else if (q === 'clock') document.getElementById('qclock').click();
+  if (q === 'protect' || q === 'draft') quickStart(q); else if (q === 'new') expStart(); else if (q === 'chaos') chaosStart(); else if (q === 'clock') document.getElementById('qclock').click();
 }, 0);
 
 
@@ -1942,7 +1994,7 @@ function restoreState(o){
   let dropped = 0;
   PROT = [3,4,5,6,7].includes(o.prot) ? o.prot : 5; PUFA_ON = o.pufa !== false;
   SKIP = TEAMS.includes(o.skip) ? o.skip : ''; CAP_ON = !!o.cap;
-  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals','gm','gmSeed','quick','challenge','chName','clock','clockMode','hard'];
+  const keep = ['people','assign','me','drafts','pufas','drafter','canonical','blindDraft','deals','gm','gmSeed','quick','challenge','chName','clock','clockMode','hard','style','chaos'];
   keep.forEach(k => { if (k in o.S) S[k] = o.S[k]; });
   TEAMS.forEach(t => {
     const ok = new Set(DATA[t].map(p => p.name));
