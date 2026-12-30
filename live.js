@@ -11,12 +11,15 @@
   const CFG = window.LIVE_CONFIG || null;
   const box = document.getElementById('livebox');
   if (!box || (!CFG && !TEST)) return;              // live play not set up yet: page works as before
+  if (CFG && !TEST && QS.get('live') !== '1' && !window.LIVE_PUBLIC) return;   // trial: rooms show only with ?live=1
   const KEY = 'wnba-live-' + YEAR;                    // this browser's room, name and test id
   const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
   const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const L = { room: null, uid: null, name: null, host: false, pub: null, picks: null, drafts: null, pufas: null,
               last: {}, offs: [], applying: false };
   window.LIVE = L;
+  const enc = d => { const o = {}; Object.entries(d || {}).forEach(([k, v]) => o[k.replace('#', '~')] = v); return o; };
+  const dec = d => { const o = {}; Object.entries(d || {}).forEach(([k, v]) => o[k.replace('~', '#')] = v); return o; };
 
   /* ---------- storage: Firebase, or a stand-in for tests ---------- */
   const store = {};
@@ -70,7 +73,8 @@
       put('pub/meta/phase', S.phase === 'done' ? 'done' : S.phase);
       put('pub/assign', S.assign);
       put('pub/canonical', S.canonical || null);
-      if (ph === 'setup'){ put('pub/meta/prot', PROT); put('pub/meta/pufa', PUFA_ON); }
+      if (ph === 'setup'){ put('pub/meta/prot', PROT); put('pub/meta/pufa', PUFA_ON);
+        put('pub/meta/more', {skip: SKIP || '', cap: !!CAP_ON, rounds: ROUNDS || 1}); }
     }
     if (ph === 'setup' || ph === 'protect'){
       const p = {}; mine().forEach(t => p[t] = [...S.picked[t]]);
@@ -80,7 +84,7 @@
       put('pub/done/' + L.uid, mine().length > 0 && mine().every(t => S.picked[t].size === need(t)));
     }
     if (ph === 'draft'){
-      put('drafts/' + L.uid, S.drafts[L.name] || {});
+      put('drafts/' + L.uid, enc(S.drafts[L.name]));
       put('pufas/' + L.uid, S.pufas[L.name] || null);
       put('pub/drafted/' + L.uid, Object.keys(S.drafts[L.name] || {}).length);
     }
@@ -95,6 +99,7 @@
       S.people = ps.map(p => p.name);
       if (!L.host) S.assign = Object.assign({}, pub.assign || {});
       PROT = pub.meta.prot || PROT; PUFA_ON = pub.meta.pufa !== false;
+      if (pub.meta.more){ SKIP = pub.meta.more.skip || ''; CAP_ON = !!pub.meta.more.cap; ROUNDS = pub.meta.more.rounds === 2 ? 2 : 1; }
       S.me = L.name; S.drafter = L.name; S.blindDraft = true;
       if (L.picks) Object.entries(L.picks).forEach(([uid, p]) => {
         const who = nameOf(uid);
@@ -104,11 +109,11 @@
         const who = nameOf(uid);
         TEAMS.forEach(t => { if (S.assign[t] === who){ if (d && d[t]) S.deals[t] = d[t]; else delete S.deals[t]; } });
       });
-      if (L.drafts) Object.entries(L.drafts).forEach(([uid, d]) => { const who = nameOf(uid); if (who && who !== L.name) S.drafts[who] = d || {}; });
+      if (L.drafts) Object.entries(L.drafts).forEach(([uid, d]) => { const who = nameOf(uid); if (who && who !== L.name) S.drafts[who] = dec(d); });
       if (L.pufas) Object.entries(L.pufas).forEach(([uid, t]) => { const who = nameOf(uid); if (who && who !== L.name) { if (t) S.pufas[who] = t; else delete S.pufas[who]; } });
       if (pub.canonical) S.canonical = pub.canonical;
       const want = pub.meta.phase || 'setup';
-      const sig = JSON.stringify([S.people, S.assign, PROT, PUFA_ON, want, L.picks, L.deals, L.drafts, L.pufas, S.canonical]);
+      const sig = JSON.stringify([S.people, S.assign, PROT, PUFA_ON, SKIP, CAP_ON, ROUNDS, want, L.picks, L.deals, L.drafts, L.pufas, S.canonical]);
       if (want !== S.phase) baseSetPhase(want);
       else if (sig !== L.sig){
         if (S.phase === 'setup'){ applyRules(); renderPeople(); }
