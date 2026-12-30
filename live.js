@@ -11,8 +11,10 @@
   const CFG = window.LIVE_CONFIG || null;
   const box = document.getElementById('livebox');
   if (!box || (!CFG && !TEST)) return;              // live play not set up yet: page works as before
-  if (CFG && !TEST && QS.get('live') !== '1' && !window.LIVE_PUBLIC) return;   // trial: rooms show only with ?live=1
   const KEY = 'wnba-live-' + YEAR;                    // this browser's room, name and test id
+  // trial: rooms show only with ?live=1, on an invite link (?room=...), or in a browser already in a room
+  const inRoom = (() => { try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!(o && o.room); } catch(e){ return false; } })();
+  if (CFG && !TEST && !window.LIVE_PUBLIC && QS.get('live') !== '1' && !QS.get('room') && !inRoom) return;
   const SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
   const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const L = { room: null, uid: null, name: null, host: false, pub: null, picks: null, drafts: null, pufas: null,
