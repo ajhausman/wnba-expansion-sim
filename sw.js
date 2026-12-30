@@ -1,8 +1,8 @@
 // Offline support: keep a copy of every page, but always try the network first so updates show up.
-const CACHE = 'wnba-sim-v5';
+const CACHE = 'wnba-sim-v6';
 const CORE = ['./', 'index.html', 'how-it-works.html', 'teams.html', 'players.html', 'data.html', 'history.html', 'city.html', 'resolution-board-2028.html',
   'protection-board-2028.html', 'protection-board-2029.html', 'protection-board-2030.html',
-  'protection-board-2024.html', 'protection-board-2026.html', 'live.js', 'live-config.js',
+  'protection-board-2024.html', 'protection-board-2026.html', 'live.js?v=3', 'live-config.js?v=3',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
